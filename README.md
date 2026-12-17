@@ -12,6 +12,8 @@ The first planned boss is **ZLOVATNIK (ЗЛОВАТНИК)**, based directly on 
 
 The design takes broad inspiration from classic 16-bit mascot platformers: momentum-based movement, branching routes, secrets, collectibles, stage themes and memorable bosses. All characters, art, music, enemies, layouts and branding are original to FOREST KILLER.
 
+The second planned boss concept is **ЗЛОЙ СОЛОВЕЙ**, a sinister human-form propagandist/showman who uses small VATANCHIK-like minions as part of his attacks. His final design and encounter are still to be specified. Frequent breakable CRT **Z TVs** are also planned as bonus monitors throughout the stages.
+
 ## Current prototype
 
 The C prototype currently contains:
