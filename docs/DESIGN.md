@@ -92,6 +92,19 @@ The opening stage teaches movement safely:
 
 The first level should feel fun at low speed and become exciting when replayed at full speed. Do not fill every screen with hazards.
 
+## Approved opening / loading sequence
+
+The approved signature opening sequence is a short, animated 16-bit Mega Drive-style scene:
+1. The FOREST KILLER title/logo appears.
+2. A clear drink is poured into a glass; the liquid level rises with small highlights and bubbles.
+3. A **LOADING...** indicator appears while the glass fills.
+4. FOREST rushes in from the side at high speed.
+5. FOREST performs a powerful **Tiger Kick**, smashing the glass.
+6. Pixel-art glass fragments and a stylized splash fly outward.
+7. FOREST lands in a confident victory pose and the screen displays **PRESS START**.
+
+This sequence is an approved part of the game's identity. The glass-and-drink gag is cartoonish and symbolic; keep the action readable and non-realistic. If loading finishes before the animation, hold at a brief ready state or let the player press Start to trigger the smash early. Do not make the player wait through a long unskippable sequence. All artwork, animation frames, effects and logo treatment must be original and suitable for Mega Drive hardware limits.
+
 ## Visual and audio direction
 
 - Original chunky pixel art designed for Mega Drive hardware constraints.
