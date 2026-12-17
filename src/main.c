@@ -5,9 +5,9 @@
  * Hero: FOREST, the cartoon tiger
  * Target: Sega Mega Drive / Genesis (SGDK)
  *
- * Text characters are temporary placeholders. This prototype exercises
- * momentum, jumping, a spring launcher, collectible energy orbs and a
- * close-range spin attack and a speed-gated Tiger Kick before the sprite/tilemap production pass.
+ * First graphics/gameplay integration pass: colored VDP tilemap plus a
+ * 32x32 hardware-sprite FOREST with separate run, airborne and kick poses.
+ * Production sprite-sheet integration and detailed art are still pending.
  */
 
 #define SCREEN_COLS 40
@@ -127,7 +127,7 @@ static void drawNumber(u16 value, u16 x, u16 y)
 #define T_ENEMY 12
 #define T_SPRING 13
 
-/* 32x32 FOREST animation: four 4x4 hardware-sprite frames.
+/* 32x32 FOREST pose set: two run poses, one airborne pose, one kick pose.
    Palette indices: 0 transparent, 6 orange, 7 stripe/outline,
    8 cream, 9 red. Tile order is column-major (top-to-bottom, then left-to-right), as required by the Mega Drive VDP sprite pattern layout. */
 static const u32 forestTigerAnimTiles[4 * 16 * 8] = {
@@ -353,7 +353,9 @@ static void drawScene(void)
             if (++animTick >= 5)
             {
                 animTick = 0;
-                runFrame = (runFrame + 1) & 3;
+                /* Frames 0-1 are the two usable run poses.
+                   Frame 2 is reserved for airborne; frame 3 for Tiger Kick. */
+                runFrame = (runFrame + 1) & 1;
             }
             frame = runFrame;
         }
