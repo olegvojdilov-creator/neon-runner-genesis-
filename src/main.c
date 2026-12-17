@@ -261,6 +261,8 @@ static void updateHorizontal(u16 joy)
 
 static void updateVertical(u16 joy)
 {
+    s16 previousY = player.y;
+    s16 px = playerColumn();
     bool jumpPressed = (joy & (BUTTON_UP | BUTTON_A)) != 0;
     bool jumpWasHeld = (previousJoy & (BUTTON_UP | BUTTON_A)) != 0;
 
@@ -276,7 +278,15 @@ static void updateVertical(u16 joy)
         player.y += player.vy;
         player.vy += GRAVITY;
 
-        if (player.y >= PLAYER_ROW)
+        /* Land on the raised platform only while descending through its top. */
+        if (player.vy > 0 && previousY < PLATFORM_ROW &&
+            player.y >= PLATFORM_ROW && px >= PLATFORM_START && px <= PLATFORM_END)
+        {
+            player.y = PLATFORM_ROW;
+            player.vy = 0;
+            player.grounded = TRUE;
+        }
+        else if (player.y >= PLAYER_ROW)
         {
             player.y = PLAYER_ROW;
             player.vy = 0;
