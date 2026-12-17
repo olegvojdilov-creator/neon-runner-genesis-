@@ -68,9 +68,10 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 
 ## Technical limitations and warnings
 
-- No validated ROM has been produced.
-- The current C code has not been confirmed to compile with SGDK or run in MDemo/an emulator.
-- SGDK toolchain is not available in the current assistant build environment: `GDK` is unset and `m68k-elf-gcc` is not installed. `make` and Java are present, but that is not enough to build a Genesis ROM. The repository has a root `Makefile` wrapper and Windows `build.bat`; neither substitutes for the SGDK compiler. There is still no `.res` resource file because production assets are not integrated yet.
+- A first SGDK ROM has now been successfully compiled in GitHub Actions (SGDK v2.11) and uploaded as the `forest-killer-rom` artifact. This confirms compilation and ROM packaging for the current text-rendered prototype.
+- The ROM has NOT yet been boot-tested in MDemo or another Mega Drive emulator; compatibility and gameplay behavior remain unverified.
+- The assistant's local environment still lacks `GDK` and `m68k-elf-gcc`, so builds are performed by the repository's Windows GitHub Actions workflow.
+- There is still no `.res` resource file because production assets are not integrated yet.
 - The current camera is a text-prototype camera, not a VDP tilemap scrolling implementation.
 - Current collisions are coarse cell/proximity checks, not proper sprite hitboxes.
 - Do not claim features are complete until compiled and tested.
@@ -106,7 +107,7 @@ Set up an SGDK-enabled build environment, then build and boot the current Act 1 
 - Added `docs/BUILDING.md` and updated README build instructions.
 - These files follow the official SGDK project layout and usage guide. This is build scaffolding only: the current environment still lacks SGDK, so no compilation or ROM validation has occurred.
 - No `.res` file was added because the project has no integrated production image/audio assets yet; avoid broken resource references.
-- Next: run the build in an SGDK-enabled environment, fix compiler errors if any, then test the resulting ROM in MDemo/emulator before beginning graphical conversion.
+- First automated build is now successful; next: download the artifact and boot it in MDemo or another Mega Drive emulator. Record any black screen, crash, input, or display issues before graphical conversion.
 
 
 ## Automated SGDK build workflow
@@ -117,3 +118,13 @@ Set up an SGDK-enabled build environment, then build and boot the current Act 1 
 - The archive URL and asset name were confirmed from the official SGDK GitHub release metadata.
 - Workflow creation is complete, but a successful build is NOT yet confirmed. The first Actions run must be inspected; archive extraction, SGDK setup, or C compiler errors may still need fixes.
 - Current code remains a text-rendered prototype. A successful ROM build would prove compilation/packaging, not gameplay correctness or emulator compatibility.
+
+
+## First successful ROM build
+
+- GitHub Actions run: https://github.com/olegvojdilov-creator/neon-runner-genesis-/actions/runs/49999789377
+- Result: success. SGDK v2.11 archive extraction, Java setup, 68000 C compilation, linking, ROM binary generation, checksum/size processing, and artifact upload all completed successfully.
+- Artifact: `forest-killer-rom` (contains `out/rom.bin`), 33,236 bytes uploaded.
+- Artifact download page: https://github.com/olegvojdilov-creator/neon-runner-genesis-/actions/runs/49999789377
+- This is a genuine Mega Drive ROM build, but emulator boot and gameplay have not yet been verified.
+- Current presentation is still text-mode placeholder rendering, not the final FOREST sprite/tilemap art.
