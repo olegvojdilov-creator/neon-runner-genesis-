@@ -192,6 +192,9 @@ static void resetGame(void)
 {
     u16 i;
 
+    checkpointActive = FALSE;
+    checkpointX = 4;
+
     player.x = checkpointX * 8;
     player.vx = 0;
     player.y = PLAYER_ROW;
@@ -221,8 +224,6 @@ static void resetGame(void)
     for (i = 0; i < TV_COUNT; i++)
         tvActive[i] = TRUE;
 
-    checkpointActive = FALSE;
-    checkpointX = 4;
 }
 
 static void updateHorizontal(u16 joy)
