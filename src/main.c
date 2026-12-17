@@ -200,11 +200,18 @@ static void updateVertical(u16 joy)
         }
     }
 
-    /* A grounded player touching the spring is launched automatically. */
-    if (player.grounded && playerColumn() == SPRING_X)
+    /* Use a one-cell trigger window so high horizontal speed cannot skip it. */
+    if (player.grounded)
     {
-        player.vy = SPRING_VELOCITY;
-        player.grounded = FALSE;
+        s16 springDistance = playerColumn() - SPRING_X;
+        if (springDistance < 0)
+            springDistance = -springDistance;
+
+        if (springDistance <= 1)
+        {
+            player.vy = SPRING_VELOCITY;
+            player.grounded = FALSE;
+        }
     }
 
     if (player.y < 7)
@@ -294,7 +301,7 @@ static void updateEnemy(void)
     if (distance < 0)
         distance = -distance;
 
-    if (distance <= SPIN_RANGE && spinActive)
+    if (distance <= SPIN_RANGE && spinActive && player.y >= FLOOR_ROW - 4)
     {
         enemyX = ENEMY_START;
         score += 100;
