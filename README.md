@@ -1,16 +1,35 @@
-# NEON RUNNER — Sega Mega Drive / Genesis
+# FOREST KILLER — Sega Mega Drive / Genesis
 
-A homebrew arcade platform-action prototype for Sega Mega Drive / Genesis, written in C with SGDK.
+An original high-speed action platformer for Sega Mega Drive / Genesis, written in C with SGDK.
+
+## Game concept
+
+You play as **DRIVER**, a stylish orange cartoon tiger in red sneakers. Race through forests, jungles, waterfalls and ancient ruins, build momentum, jump across hazards, launch from springs, collect energy orbs and defeat hostile creatures with a spinning claw attack.
+
+The design takes broad inspiration from classic 16-bit mascot platformers: momentum-based movement, branching routes, secrets, collectibles, stage themes and memorable bosses. All characters, art, music, enemies, layouts and branding are original to FOREST KILLER.
 
 ## Current prototype
 
-- Player movement and jumping
-- A basic enemy
-- Projectile firing
-- Collision detection and score
-- Restart after game over
+The C prototype currently contains:
+- Acceleration, momentum and friction
+- Jumping and a spring launcher
+- Energy orb collectibles and score
+- A timed close-range spin attack
+- A moving enemy and lives/restart logic
 
-This first milestone uses SGDK's text plane for a deliberately simple playable prototype. Custom 16-bit sprites, tile art, sound effects, music, scrolling levels and bosses are planned for later milestones.
+The current prototype still draws text placeholders. It is not yet a finished scrolling platformer and has not been compiled or tested in an emulator.
+
+## First campaign plan
+
+Six original zones are planned, with two acts per zone:
+1. Deep Green Forest
+2. Crystal Waterfall
+3. Dark Jungle
+4. Ancient Temple
+5. Ember Mountain
+6. Ironwood Fortress
+
+See [the full design direction](docs/DESIGN.md), [the first level blueprint](docs/FIRST_LEVEL.md), and [DRIVER's sprite production specification](docs/DRIVER_SPRITE_SPEC.md).
 
 ## Build
 
@@ -28,19 +47,22 @@ This first milestone uses SGDK's text plane for a deliberately simple playable p
 
 | Mega Drive button | Action |
 | --- | --- |
-| D-pad Left / Right | Move |
+| D-pad Left / Right | Accelerate left / right |
 | D-pad Up or A | Jump |
-| B or C | Fire |
+| B or C | Claw Spin |
 | Start | Restart after game over |
 
 ## Repository layout
 
-- `src/main.c` — game loop and prototype gameplay
-- `res/README.md` — notes for future graphics/audio resources
+- `src/main.c` — current movement and combat prototype
+- `res/` — SGDK graphics/audio resources (not integrated yet)
+- `docs/DESIGN.md` — game identity and campaign direction
+- `docs/FIRST_LEVEL.md` — Deep Green Forest Act 1 blueprint
+- `docs/DRIVER_SPRITE_SPEC.md` — production sprite sheet specification
 
 ## Status
 
-Early prototype. It has not yet been compiled or tested on real Mega Drive hardware or in MDemo. Build and emulator testing are the next validation steps.
+Early prototype. No validated ROM has been produced yet. The next technical milestones are the real DRIVER sprite, SGDK sprite resource integration, a scrolling tilemap level, and emulator validation.
 
 ## License
 
