@@ -46,3 +46,17 @@ These are the first three small enemies approved for the game. They are fictiona
 ## Not approved for the initial trio
 
 The previously suggested **VATNY SHIELD-BEARER** is on hold. It may be reconsidered for a later stage, but it is not part of the first three.
+
+
+## Breakable object: Z TV
+
+- **Role:** frequent breakable bonus monitor, not a walking enemy.
+- **Look:** an old, bulky CRT television with a large Z on the screen; worn casing, simple readable silhouette.
+- **Placement:** regularly along the main route, on raised platforms and in secret/optional paths.
+- **Interaction:** broken by a jump/attack, Claw Spin or Tiger Kick; exact hit rules to be tuned in playtesting.
+- **Possible contents:** score, extra life, shield, temporary Tiger Dash boost, or a small avoidable propaganda puff in selected trap variants.
+- **Effects:** quick screen/electronics burst and clear pickup feedback.
+
+## Other proposed props — not yet approved
+
+A running wooden table enemy and a living vodka bottle enemy were discussed as possible comic enemies. They are not part of the approved initial enemy roster yet. Keep them out of the first playable slice unless explicitly promoted later.
