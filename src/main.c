@@ -2,12 +2,12 @@
 
 /*
  * FOREST KILLER — core gameplay prototype
- * Hero: DRIVER, the cartoon tiger
+ * Hero: FOREST, the cartoon tiger
  * Target: Sega Mega Drive / Genesis (SGDK)
  *
  * Text characters are temporary placeholders. This prototype exercises
  * momentum, jumping, a spring launcher, collectible energy orbs and a
- * close-range spin attack before the sprite/tilemap production pass.
+ * close-range spin attack and a speed-gated Tiger Kick before the sprite/tilemap production pass.
  */
 
 #define SCREEN_COLS 40
@@ -29,6 +29,10 @@
 #define ORB_COUNT       6
 #define SPIN_DURATION  12
 #define SPIN_RANGE      2
+#define KICK_DURATION   8
+#define KICK_MIN_SPEED  6
+#define KICK_SUPER_SPEED 10
+#define KICK_RANGE      3
 
 typedef struct
 {
@@ -48,6 +52,11 @@ static u16 orbCount;
 static bool gameOver;
 static bool spinActive;
 static u8 spinTimer;
+static bool kickActive;
+static bool kickSuper;
+static bool kickHit;
+static s8 kickDirection;
+static u8 kickTimer;
 static u16 previousJoy;
 
 static const s16 orbPositions[ORB_COUNT] = {8, 11, 14, 25, 28, 35};
@@ -76,6 +85,7 @@ static void drawScene(void)
 
     VDP_drawText("FOREST KILLER", 13, 1);
     VDP_drawText("MOVE: LEFT/RIGHT  JUMP: UP/A  SPIN: B/C", 0, 3);
+    VDP_drawText("TIGER KICK: DOWN+B WHILE RUNNING FAST", 2, 4);
     VDP_drawText("SCORE:", 1, 5);
     drawNumber(score, 8, 5);
     VDP_drawText("ORBS:", 17, 5);
@@ -96,7 +106,9 @@ static void drawScene(void)
             VDP_drawText("*", orbPositions[i], FLOOR_ROW - 1);
     }
 
-    VDP_drawText(spinActive ? "@" : "D", px, player.y);
+    VDP_drawText(kickActive ? (kickSuper ? "!" : ">") : (spinActive ? "@" : "F"), px, player.y);
+    if (kickActive)
+        VDP_drawText(kickSuper ? "SUPER TIGER KICK!" : "TIGER KICK!", 12, 8);
     VDP_drawText("X", enemyX, FLOOR_ROW - 1);
 
     if (gameOver)
@@ -125,6 +137,11 @@ static void resetGame(void)
     gameOver = FALSE;
     spinActive = FALSE;
     spinTimer = 0;
+    kickActive = FALSE;
+    kickSuper = FALSE;
+    kickHit = FALSE;
+    kickDirection = 1;
+    kickTimer = 0;
     previousJoy = 0;
 
     for (i = 0; i < ORB_COUNT; i++)
@@ -145,7 +162,7 @@ static void updateHorizontal(u16 joy)
         if (player.vx > MAX_SPEED)
             player.vx = MAX_SPEED;
     }
-    else
+    else if (!kickActive)
     {
         if (player.vx > 0)
         {
@@ -226,8 +243,32 @@ static void updateAttack(u16 joy)
 {
     bool attackNow = (joy & (BUTTON_B | BUTTON_C)) != 0;
     bool attackWasHeld = (previousJoy & (BUTTON_B | BUTTON_C)) != 0;
+    bool kickRequested = ((joy & BUTTON_DOWN) != 0) &&
+                         ((joy & BUTTON_B) != 0) &&
+                         ((previousJoy & BUTTON_B) == 0);
+    s16 speed = player.vx;
 
-    if (attackNow && !attackWasHeld)
+    if (speed < 0)
+        speed = -speed;
+
+    if (kickRequested && player.grounded && !kickActive && speed >= KICK_MIN_SPEED)
+    {
+        kickActive = TRUE;
+        kickSuper = (speed >= KICK_SUPER_SPEED);
+        kickHit = FALSE;
+        kickTimer = KICK_DURATION;
+        kickDirection = (player.vx >= 0) ? 1 : -1;
+        spinActive = FALSE;
+        spinTimer = 0;
+
+        /* A committed forward burst makes the kick feel weighty. */
+        if (kickSuper)
+            player.vx = kickDirection * MAX_SPEED;
+        else if (speed < MAX_SPEED - 2)
+            player.vx = kickDirection * (MAX_SPEED - 2);
+    }
+    else if (attackNow && !attackWasHeld && !kickActive &&
+             (joy & BUTTON_DOWN) == 0)
     {
         spinActive = TRUE;
         spinTimer = SPIN_DURATION;
@@ -238,6 +279,18 @@ static void updateAttack(u16 joy)
         spinTimer--;
         if (spinTimer == 0)
             spinActive = FALSE;
+    }
+
+    if (kickTimer > 0)
+    {
+        kickTimer--;
+        if (kickTimer == 0 && kickActive)
+        {
+            kickActive = FALSE;
+            /* A missed kick costs momentum and briefly slows FOREST. */
+            if (!kickHit)
+                player.vx = kickDirection * 2;
+        }
     }
 }
 
@@ -283,6 +336,9 @@ static void damagePlayer(void)
     player.grounded = TRUE;
     spinActive = FALSE;
     spinTimer = 0;
+    kickActive = FALSE;
+    kickTimer = 0;
+    kickHit = FALSE;
 }
 
 static void updateEnemy(void)
@@ -301,12 +357,24 @@ static void updateEnemy(void)
     if (distance < 0)
         distance = -distance;
 
-    if (distance <= SPIN_RANGE && spinActive && player.y >= FLOOR_ROW - 4)
+    if (kickActive && !kickHit && player.y >= FLOOR_ROW - 2 &&
+        ((enemyX - px) * kickDirection) >= 0 &&
+        distance <= KICK_RANGE)
+    {
+        kickHit = TRUE;
+        kickActive = FALSE;
+        kickTimer = 0;
+        enemyX = ENEMY_START;
+        score += kickSuper ? 400 : 200;
+        /* Rebound on impact rewards a clean hit and preserves the run. */
+        player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2);
+    }
+    else if (distance <= SPIN_RANGE && spinActive && player.y >= FLOOR_ROW - 4)
     {
         enemyX = ENEMY_START;
         score += 100;
     }
-    else if (distance == 0 && player.y >= FLOOR_ROW - 2)
+    else if (distance == 0 && player.y >= FLOOR_ROW - 2 && !kickActive)
     {
         damagePlayer();
     }
