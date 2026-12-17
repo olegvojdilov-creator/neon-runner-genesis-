@@ -127,6 +127,28 @@ static void drawNumber(u16 value, u16 x, u16 y)
 #define T_ENEMY 12
 #define T_SPRING 13
 
+/* 32x32 hand-pixelled FOREST tiger, 4x4 hardware sprite tiles.
+   Palette indices: 0 transparent, 6 orange, 7 stripe/outline,
+   8 cream, 9 red. Tile order is row-major for a 4x4 VDP sprite. */
+static const u32 forestTigerTiles[16 * 8] = {
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000007, 0x00000007,
+    0x00000000, 0x00000000, 0x00000000, 0x00000077, 0x07777766, 0x76776766, 0x67666676, 0x67666676,
+    0x00000000, 0x00000000, 0x00000000, 0x77700000, 0x67677777, 0x67666776, 0x67667667, 0x67667667,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x70000000, 0x67000000, 0x67000000,
+    0x00000007, 0x00000007, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
+    0x76666676, 0x76667666, 0x76688869, 0x76888899, 0x78888899, 0x08888889, 0x07888886, 0x00788866,
+    0x67667666, 0x66667666, 0x99688866, 0x99988886, 0x99988888, 0x99888888, 0x66888887, 0x66688870,
+    0x77000000, 0x77000000, 0x70000000, 0x70000000, 0x70000000, 0x00000000, 0x00000000, 0x00000000,
+    0x00000077, 0x00000788, 0x00007888, 0x00007888, 0x00000788, 0x00000077, 0x00000000, 0x00000000,
+    0x07777766, 0x77677777, 0x87667778, 0x87688788, 0x76688888, 0x76678888, 0x07777888, 0x07667778,
+    0x66677770, 0x77767770, 0x88886777, 0x88888677, 0x88888667, 0x88887667, 0x88877770, 0x88866777,
+    0x07700000, 0x78870000, 0x88887000, 0x88887670, 0x78876670, 0x07700667, 0x70007667, 0x67706667,
+    0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000009, 0x00000009, 0x00000009, 0x00000000,
+    0x06766788, 0x06677666, 0x06666777, 0x06666600, 0x88888890, 0x99999990, 0x99999990, 0x00000000,
+    0x88666770, 0x66677660, 0x77766660, 0x00666660, 0x09888888, 0x09999999, 0x09999999, 0x00000000,
+    0x66676670, 0x00666670, 0x00006700, 0x00000000, 0x90000000, 0x90000000, 0x90000000, 0x00000000
+};
+
 static void tileAt(u16 x, u16 y, u16 pal, u16 tile)
 {
     if (x < 40 && y < 28)
@@ -188,6 +210,9 @@ static void initGraphics(void)
     };
     for (u16 t = 0; t <= T_SPRING; t++)
         VDP_loadTileData(art[t], GFX_BASE + t, 1, DMA);
+
+    /* Reserve the next 16 tiles for FOREST's 32x32 hardware sprite. */
+    VDP_loadTileData(forestTigerTiles, GFX_BASE + 16, 16, DMA);
 }
 
 static void drawScene(void)
@@ -264,13 +289,20 @@ static void drawScene(void)
     if (sx >= 0 && sx < 40)
         tileAt((u16)sx, FLOOR_ROW - 2, PAL0, T_ENEMY);
 
-    sx = playerColumn() - camera;
-    if (sx >= 0 && sx < 39)
+    /* FOREST is now a real 32x32 Mega Drive hardware sprite, not BG tiles. */
+    VDP_clearSprites();
     {
-        tileAt((u16)sx, player.y - 2, PAL0, T_TIGER);
-        tileAt((u16)(sx + 1), player.y - 2, PAL0, T_STRIPE);
-        tileAt((u16)sx, player.y - 1, PAL0, T_MUZZLE);
-        tileAt((u16)(sx + 1), player.y - 1, PAL0, T_SHOE);
+        s16 playerScreenX = player.x - camera * 8 - 16;
+        s16 playerScreenY = player.y * 8 - 24;
+        if (playerScreenX > -32 && playerScreenX < 320 &&
+            playerScreenY > -32 && playerScreenY < 224)
+        {
+            VDP_setSprite(0, playerScreenX, playerScreenY, SPRITE_SIZE(4, 4),
+                          TILE_ATTR_FULL(PAL0, TRUE, FALSE, player.vx < 0, GFX_BASE + 16));
+            VDP_updateSprites(1, DMA);
+        }
+        else
+            VDP_updateSprites(0, DMA);
     }
 
     sx = GATE_X - camera;
