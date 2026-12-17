@@ -54,7 +54,7 @@ The forest is threatened by a fictional propaganda-and-militarist faction: vatni
 The first approved small-enemy concepts are:
 1. **VATANCHIK (ВАТАНЧИК)** — a squat bundle of worn gray quilted clothing with tiny legs. It shuffles forward and makes a short head-first bump. A basic enemy defeated by one clean attack.
 2. **VATNY KOLOBOK (ВАТНЫЙ КОЛОБОК)** — a lump of old mattress stuffing and quilted fabric that curls into a roll and rushes along the ground. The player can jump over it or counterattack when it uncurls.
-3. **LOUDSPEAKER (ГРОМКОГОВОРИТЕЛЬ)** — a small padded minion carrying an oversized megaphone. It emits a slow, clearly telegraphed propaganda-cloud puff that travels toward FOREST. The puff is a dodgeable projectile, not a persistent screen-covering effect.
+3. **PROPAGANDA HORN (РУПОР ПРОПАГАНДЫ)** — a small padded minion carrying an oversized propaganda horn. It emits a slow, clearly telegraphed propaganda-cloud puff that travels toward FOREST. The puff is a dodgeable projectile, not a persistent screen-covering effect.
 
 All three should read as fictional, exaggerated propaganda minions through their shabby quilted materials and absurd props. Keep them small, expressive and visually distinct from ZLOVATNIK. The fourth proposed shield-bearer is not part of the approved initial trio and remains optional for later.
 
