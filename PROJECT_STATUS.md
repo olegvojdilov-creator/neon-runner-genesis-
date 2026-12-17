@@ -49,8 +49,10 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 - Twelve Energy Orb positions distributed along the test route.
 - World-space horizontal player/object positions and a camera offset that follows the player after a lead distance.
 - Test route length is 120 character columns.
-- Rendering still uses text characters; floor is a continuous text line.
-- One text-rendered raised platform spans world columns 42–54 at row 18; descending player motion can land on its top. No terrain gaps, checkpoint, stage-clear trigger, real sprite/tilemap art or final level yet.
+- Rendering still uses text characters; the floor is drawn as a text line with a deliberate gap.
+- One text-rendered raised platform spans world columns 42–54 at row 18; descending player motion can land on its top.
+- A ground gap spans world columns 68–75. The floor is omitted there; falling beyond the safety threshold costs a life and respawns FOREST at the start. This is coarse prototype collision, not final physics.
+- No checkpoint, stage-clear trigger, real sprite/tilemap art or final level yet.
 
 ### Documentation
 - docs/DESIGN.md — game direction and campaign.
@@ -82,7 +84,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 
 ## Next implementation step
 
-Add a deliberate floor gap and robust fall/death handling while preserving the raised platform. Then add a checkpoint. Only then replace text rendering with SGDK tilemaps/sprites.
+Add a checkpoint and stage-clear trigger, then test/tune the gap and platform physics in an SGDK build and emulator. Only then replace text rendering with SGDK tilemaps/sprites.
 
 ## Minimum playable slice acceptance criteria
 
