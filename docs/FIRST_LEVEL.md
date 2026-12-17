@@ -1,0 +1,47 @@
+# FOREST KILLER — First Level Blueprint
+
+## Deep Green Forest — Act 1
+
+**Purpose:** teach the player the controls, establish DRIVER's personality, and let the player discover the difference between a safe route and a fast route.
+
+### Stage flow
+
+1. **Canopy Run** — safe ground, long straightaway and gentle slopes for acceleration.
+2. **Root Hops** — low roots and a wide gap teach jumping without demanding precision.
+3. **Spring Fork** — a spring launches DRIVER to an upper path with extra Energy Orbs; the lower path remains safe.
+4. **Patrol Clearing** — introduce one slow patrol enemy with a clear approach animation.
+5. **Hidden Hollow** — an optional side route contains a Wild Token and a short platform challenge.
+6. **Waterway Dash** — a flowing downhill section rewards keeping momentum.
+7. **Forest Gate** — checkpoint and a short stage-clear run, ending with a clear goal marker.
+
+### First-act design rules
+
+- Every new mechanic gets a safe introduction before it is combined with hazards.
+- The critical path must be completable without collecting optional items.
+- Upper routes are faster but require confident jumping; lower routes are safer and more exploratory.
+- Avoid blind jumps and hazards hidden by foreground decoration.
+- Place a checkpoint before the final challenge.
+- Keep the first enemy encounter simple: one enemy, one obvious attack opportunity.
+
+### Minimum playable slice
+
+The first real level is ready for an internal playtest when it has:
+- a scrolling camera following DRIVER
+- ground collision and at least one raised platform
+- acceleration, braking, jumping and spring launch
+- one collectible type with a visible counter
+- one enemy with a readable hit response
+- a checkpoint and a stage-clear trigger
+- a restart flow that does not require resetting the emulator
+
+## Build and validation checklist
+
+- [ ] SGDK project builds without compiler errors.
+- [ ] ROM boots in an emulator.
+- [ ] Controller input works as documented.
+- [ ] DRIVER cannot fall through solid ground.
+- [ ] Jump and spring arcs are consistent at 50/60 Hz.
+- [ ] Camera does not reveal uninitialized map data.
+- [ ] Collectibles cannot be collected repeatedly.
+- [ ] Damage and checkpoint behavior are deterministic.
+- [ ] No borrowed copyrighted art, music or level layouts are present.
