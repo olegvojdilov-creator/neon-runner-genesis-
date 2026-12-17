@@ -73,7 +73,7 @@ See [docs/BUILDING.md](docs/BUILDING.md) for the full setup and validation notes
 
 ## Status
 
-Early prototype. No validated ROM has been produced yet. The next technical milestones are Tiger Kick tuning and animation, the real FOREST sprite, SGDK sprite resource integration, a scrolling tilemap level, and emulator validation.
+Early prototype. SGDK build entry points and setup instructions are now in the repository, but no validated ROM has been produced yet. The immediate milestone is to build with an installed SGDK toolchain and validate Act 1 in an emulator. After that: replace text rendering with a reusable tilemap/sprite foundation, then implement the Act 1-to-Act 2 transition and ZLOVATNIK boss finale.
 
 ## License
 
