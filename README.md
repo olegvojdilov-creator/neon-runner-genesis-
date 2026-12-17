@@ -8,7 +8,9 @@ You play as **FOREST**, a stylish orange cartoon tiger in red sneakers. Race thr
 
 The story satirizes a fictional propaganda-and-militarist faction, including vatnik- and Z-themed caricature enemies. Its target is pro-war propaganda and authoritarian ideology, not people based on nationality or ethnicity.
 
-The first planned boss is **ZLOVATNIK (ЗЛОВАТНИК)**, based directly on the supplied reference: a battered gray quilted cotton-mattress character with patches, tears, mismatched eyes, a red nose and a grumpy expression. Preserve this silhouette and personality when creating the original 16-bit boss sprite; do not redesign it as a generic robot or creature.
+The first zone, **Deep Green Forest**, is split into two acts: **Act 1** is a traversal run with a checkpoint and Forest Gate finish; **Act 2** is a second traversal section that ends with the first boss fight against **ZLOVATNIK (ЗЛОВАТНИК)**. The boss is the finale of Act 2, not Act 1.
+
+ZLOVATNIK is based directly on the supplied reference: a battered gray quilted cotton-mattress character with patches, tears, mismatched eyes, a red nose and a grumpy expression. Preserve this silhouette and personality when creating the original 16-bit boss sprite; do not redesign it as a generic robot or creature.
 
 The design takes broad inspiration from classic 16-bit mascot platformers: momentum-based movement, branching routes, secrets, collectibles, stage themes and memorable bosses. All characters, art, music, enemies, layouts and branding are original to FOREST KILLER.
 
@@ -29,7 +31,7 @@ Tiger Kick now has an initial gameplay prototype, but it is not yet visually ani
 
 ## First campaign plan
 
-Six original zones are planned, with two acts per zone:
+Six original zones are planned, with two acts per zone. The first zone follows this structure: Act 1 traversal and finish, then Act 2 traversal and boss finale:
 1. Deep Green Forest
 2. Crystal Waterfall
 3. Dark Jungle
