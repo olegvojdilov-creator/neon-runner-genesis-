@@ -39,22 +39,21 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 ## Current implementation — facts from repository
 
 ### src/main.c
-- SGDK C source with text placeholders, not real sprites.
-- Horizontal momentum now uses 8.8 fixed-point pixel coordinates and velocity, preserving sub-pixel movement. Ground acceleration, reduced air acceleration, reverse-input braking, friction and the 6 px/frame speed cap are separate tunable parameters.
-- Jump and spring-launch logic remain coarse: vertical position is still measured in 8-pixel rows with integer gravity/velocity. A unified sub-pixel vertical physics pass and playtesting are still required.
+- SGDK C source with a first colored VDP tilemap pass and a 32×32 embedded FOREST hardware sprite.
+- Horizontal position/velocity use 8.8 fixed-point pixels, with separate ground/air acceleration, reverse-input braking, friction and a 6 px/frame speed cap.
+- Vertical position/velocity now also use 8.8 fixed-point pixels. Gravity is 0.1875 px/frame²; jump launch is -5 px/frame and spring launch is -6 px/frame. Platform and floor landings use descending surface-crossing checks; leaving the raised platform starts a fall.
 - Claw Spin timer and speed-gated Tiger Kick prototype.
 - One moving placeholder enemy, score/lives and restart.
 - Energy Orb collection.
-- Eight Z TV objects at world columns 6, 16, 27, 35, 48, 63, 82 and 104; current collision is approximate proximity/text-prototype logic.
+- Eight Z TV objects at world columns 6, 16, 27, 35, 48, 63, 82 and 104; their current hit checks still use coarse proximity windows, not full sprite hitboxes.
 - Twelve Energy Orb positions distributed along the test route.
 - World-space horizontal player/object positions and a camera offset that follows the player after a lead distance.
 - Test route length is 120 character columns.
-- Rendering still uses text characters; the floor is drawn as a text line with a deliberate gap.
-- One text-rendered raised platform spans world columns 42–54 at row 18; descending player motion can land on its top. A follow-up source fix now starts a fall when FOREST walks off either platform edge, allowing him to drop to the ground below; this is static source-reviewed but not compiled or emulator-tested.
-- A ground gap spans world columns 68–75. The floor is omitted there; falling beyond the safety threshold costs a life. This is coarse prototype collision, not final physics.
-- A checkpoint marker at world column 60 activates when FOREST reaches it while grounded. After activation, a fall respawns FOREST at column 60 and resets the patrol enemy; lives are still deducted. This is implemented but not emulator-tested.
-- Act 1 Forest Gate is marked at world column 116. Reaching it while grounded freezes the current prototype and displays a LEVEL CLEAR screen with a Start-to-replay prompt. This is a placeholder for the Act 1 completion/transition; it is implemented but not emulator-tested. Act 2 and its ZLOVATNIK boss finale are not implemented.
-- The first palette-reduced FOREST sheet now exists (256×128, eight 64×64 poses, 15 visible colors plus transparency). It is not yet in the repository/build or displayed in the ROM. Real SGDK sprite integration, forest tileset polish and the final level remain outstanding.
+- The tilemap draws a blue sky, green canopy, tree trunks, grass/soil, raised platform, gap and placeholder object tiles. FOREST is drawn as a 32×32 hardware sprite with four embedded poses.
+- One raised platform spans world columns 42–54 at row 18. A ground gap spans columns 68–75; falling below the safety threshold costs a life.
+- A checkpoint at world column 60 activates when FOREST reaches it while grounded. A fall respawns FOREST at the checkpoint and resets the patrol enemy; lives are deducted.
+- Act 1 Forest Gate is at world column 116. Reaching it while grounded displays an ACT 1 CLEAR / PRESS START placeholder. Act 2 and the ZLOVATNIK boss finale are not implemented.
+- The approved 256×128 production FOREST sheet (eight 64×64 poses) is not integrated into the ROM. The embedded 32×32 sprite remains placeholder-quality art.
 
 ### Documentation
 - docs/DESIGN.md — game direction and campaign.
@@ -198,3 +197,12 @@ Commit: aa9fcd63aae1b7033156fbdfcc75f10486156822
 
 - `src/main.c` commit `1937cef1f878ed93655dfea1cb30fbd874e872f1` introduced fixed-point horizontal position/velocity and separate ground/air acceleration, braking and friction. Follow-up commit `0ddb0fa3f48cd5e0979a10e6bf7265d6ab714e1b` corrected fixed-point Tiger Kick thresholds and checkpoint respawn coordinates.
 - This is a focused first physics pass, not a complete Sonic-style physics port. Vertical movement, platform/gap collision and enemy/object hit detection still use coarse row/column or proximity checks. The change must pass GitHub Actions and be tested in MD.emu before it is treated as verified.
+
+
+## Vertical fixed-point physics pass — 2026-12-17
+
+- Commit `fbbae9b5a7ef4df132e83a2da324889ae18d1ad5` converted the player vertical position and velocity to 8.8 fixed-point world pixels.
+- Commit `388397cbb2dedd4e05d7d25cc05e48bda3fad42f` corrected the remaining enemy/attack vertical thresholds to use pixel-space units.
+- Gravity, jump launch and spring launch are now tuned in pixel units. Landing on the raised platform and main floor uses descending surface-crossing tests; platform-edge departure, gap fall and ceiling clamp use the same coordinate system.
+- Rendering, respawn, orb collection, Z TV interactions and enemy checks were updated for the new vertical units.
+- This is source-level implementation only until the new ROM is built and tested in MD.emu. In particular, jump height, spring height, platform landing, gap recovery, enemy hit timing and the visual sprite baseline need emulator validation. Enemy/object checks remain approximate proximity tests, not complete hitboxes.
