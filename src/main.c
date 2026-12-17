@@ -27,6 +27,7 @@
 #define SPRING_VELOCITY (-8)
 
 #define ORB_COUNT       6
+#define TV_COUNT        4
 #define SPIN_DURATION  12
 #define SPIN_RANGE      2
 #define KICK_DURATION   8
@@ -61,6 +62,9 @@ static u16 previousJoy;
 
 static const s16 orbPositions[ORB_COUNT] = {8, 11, 14, 25, 28, 35};
 static bool orbActive[ORB_COUNT];
+static const s16 tvPositions[TV_COUNT] = {6, 16, 27, 35};
+static bool tvActive[TV_COUNT];
+static u16 tvsBroken;
 
 static s16 playerColumn(void)
 {
@@ -92,6 +96,8 @@ static void drawScene(void)
     drawNumber(orbCount, 23, 5);
     VDP_drawText("LIVES:", 29, 5);
     drawNumber(lives, 36, 5);
+    VDP_drawText("TV:", 1, 6);
+    drawNumber(tvsBroken, 5, 6);
 
     for (i = 0; i < SCREEN_COLS; i++)
         line[i] = '=';
@@ -99,6 +105,12 @@ static void drawScene(void)
     VDP_drawText(line, 0, FLOOR_ROW);
 
     VDP_drawText("^", SPRING_X, FLOOR_ROW - 1);
+
+    for (i = 0; i < TV_COUNT; i++)
+    {
+        if (tvActive[i])
+            VDP_drawText("[Z]", tvPositions[i], FLOOR_ROW - 1);
+    }
 
     for (i = 0; i < ORB_COUNT; i++)
     {
@@ -146,6 +158,10 @@ static void resetGame(void)
 
     for (i = 0; i < ORB_COUNT; i++)
         orbActive[i] = TRUE;
+
+    tvsBroken = 0;
+    for (i = 0; i < TV_COUNT; i++)
+        tvActive[i] = TRUE;
 }
 
 static void updateHorizontal(u16 joy)
@@ -329,6 +345,53 @@ static void updateCollectibles(void)
     }
 }
 
+
+static void updateZTelevisions(void)
+{
+    u16 i;
+    s16 px = playerColumn();
+
+    for (i = 0; i < TV_COUNT; i++)
+    {
+        s16 distance;
+
+        if (!tvActive[i])
+            continue;
+
+        distance = px - tvPositions[i];
+        if (distance < 0)
+            distance = -distance;
+
+        /*
+         * Z TVs are breakable bonus monitors. A spin or committed Tiger Kick
+         * breaks them at close range; a jump landing on one also counts.
+         * This text prototype uses proximity; sprite collision comes later.
+         */
+        if ((spinActive || kickActive) && distance <= 2 &&
+            player.y >= FLOOR_ROW - 4)
+        {
+            tvActive[i] = FALSE;
+            tvsBroken++;
+            score += 150;
+            if (kickActive)
+            {
+                kickHit = TRUE;
+                kickActive = FALSE;
+                kickTimer = 0;
+                player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2);
+            }
+        }
+        else if (!player.grounded && player.vy > 0 &&
+                 distance <= 1 && player.y >= PLAYER_ROW - 1)
+        {
+            tvActive[i] = FALSE;
+            tvsBroken++;
+            score += 150;
+            player.vy = JUMP_VELOCITY;
+        }
+    }
+}
+
 static void damagePlayer(void)
 {
     if (lives > 0)
@@ -420,6 +483,7 @@ int main(bool hardReset)
             updatePlayer(joy);
             updateCollectibles();
             updateEnemy();
+            updateZTelevisions();
         }
 
         drawScene();
