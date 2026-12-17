@@ -6,8 +6,9 @@
  * Target: Sega Mega Drive / Genesis (SGDK)
  *
  * First graphics/gameplay integration pass: colored VDP tilemap plus a
- * 32x32 hardware-sprite FOREST with separate run, airborne and kick poses.
- * Production sprite-sheet integration and detailed art are still pending.
+ * 32x32 hardware-sprite FOREST. Horizontal motion uses 8.8 fixed-point
+ * pixels so acceleration, braking, air control and friction can be tuned
+ * independently without discarding sub-pixel movement.
  */
 
 #define SCREEN_COLS 40
@@ -30,9 +31,13 @@
 #define CHECKPOINT_X   60
 #define GATE_X         116
 
-#define MOVE_ACCEL  1
-#define MAX_SPEED   12
-#define FRICTION    1
+#define FIX_SHIFT 8
+#define FIX_ONE   (1L << FIX_SHIFT)
+#define MOVE_ACCEL_GROUND 48  /* 0.1875 px/frame^2 */
+#define MOVE_ACCEL_AIR    24  /* 0.09375 px/frame^2 */
+#define MOVE_BRAKE        96  /* 0.375 px/frame^2 */
+#define FRICTION          32  /* 0.125 px/frame^2 */
+#define MAX_SPEED       (6L * FIX_ONE)
 
 #define GRAVITY          1
 #define JUMP_VELOCITY   (-5)
@@ -43,15 +48,15 @@
 #define SPIN_DURATION  12
 #define SPIN_RANGE      2
 #define KICK_DURATION   8
-#define KICK_MIN_SPEED  6
-#define KICK_SUPER_SPEED 10
+#define KICK_MIN_SPEED    (3L * FIX_ONE)
+#define KICK_SUPER_SPEED  (5L * FIX_ONE)
 #define KICK_RANGE      3
 
 typedef struct
 {
-    s16 x;       /* Horizontal position in 1/8 character-cell units. */
-    s16 vx;
-    s16 y;
+    s32 x;       /* Horizontal position, 8.8 fixed-point pixels. */
+    s32 vx;      /* Horizontal velocity, 8.8 fixed-point pixels/frame. */
+    s16 y;       /* Vertical position remains in 8-pixel world rows in this pass. */
     s16 vy;
     bool grounded;
 } Player;
@@ -92,7 +97,7 @@ static bool isOverGap(s16 worldColumn)
 
 static s16 playerColumn(void)
 {
-    return player.x >> 3;
+    return (s16)((player.x >> FIX_SHIFT) >> 3);
 }
 
 static s16 cameraColumn(void)
@@ -343,12 +348,12 @@ static void drawScene(void)
         static u8 runFrame = 0;
         static u8 animTick = 0;
         u16 frame = 0;
-        s16 playerScreenX = player.x - camera * 8 - 16;
+        s16 playerScreenX = (s16)((player.x >> FIX_SHIFT) - camera * 8 - 16);
         s16 playerScreenY = player.y * 8 - 24;
 
         if (kickActive) frame = 3;                 /* extended kick pose */
         else if (!player.grounded) frame = 2;     /* airborne tuck pose */
-        else if (player.vx > 1 || player.vx < -1)
+        else if (player.vx > FIX_ONE || player.vx < -FIX_ONE)
         {
             if (++animTick >= 5)
             {
@@ -402,7 +407,7 @@ static void resetGame(void)
     checkpointActive = FALSE;
     checkpointX = 4;
 
-    player.x = checkpointX * 8;
+    player.x = (s32)checkpointX * 8 * FIX_ONE;
     player.vx = 0;
     player.y = PLAYER_ROW;
     player.vy = 0;
@@ -438,55 +443,54 @@ static void resetGame(void)
 static void updateHorizontal(u16 joy)
 {
     /* A committed Tiger Kick locks horizontal steering until impact/recovery. */
+    s32 accel = player.grounded ? MOVE_ACCEL_GROUND : MOVE_ACCEL_AIR;
+    s32 leftBound = (s32)PLAYER_MIN * 8 * FIX_ONE;
+    s32 rightBound = (s32)LEVEL_END * 8 * FIX_ONE;
+
+    /* A committed Tiger Kick locks steering until impact/recovery. */
     if (kickActive)
     {
         player.x += player.vx;
-        if (player.x < PLAYER_MIN * 8) player.x = PLAYER_MIN * 8;
-        if (player.x > LEVEL_END * 8) player.x = LEVEL_END * 8;
+        if (player.x < leftBound) player.x = leftBound;
+        if (player.x > rightBound) player.x = rightBound;
         return;
     }
 
-    if (joy & BUTTON_LEFT)
+    /* Reverse input brakes first; it does not instantly reverse momentum. */
+    if ((joy & BUTTON_LEFT) && player.vx > 0)
+        player.vx -= (player.vx < MOVE_BRAKE) ? player.vx : MOVE_BRAKE;
+    else if ((joy & BUTTON_RIGHT) && player.vx < 0)
+        player.vx += (-player.vx < MOVE_BRAKE) ? -player.vx : MOVE_BRAKE;
+    else if (joy & BUTTON_LEFT)
     {
-        player.vx -= MOVE_ACCEL;
-        if (player.vx < -MAX_SPEED)
-            player.vx = -MAX_SPEED;
+        player.vx -= accel;
+        if (player.vx < -MAX_SPEED) player.vx = -MAX_SPEED;
     }
     else if (joy & BUTTON_RIGHT)
     {
-        player.vx += MOVE_ACCEL;
-        if (player.vx > MAX_SPEED)
-            player.vx = MAX_SPEED;
+        player.vx += accel;
+        if (player.vx > MAX_SPEED) player.vx = MAX_SPEED;
     }
-    else if (!kickActive)
+    else if (player.vx > 0)
     {
-        if (player.vx > 0)
-        {
-            player.vx -= FRICTION;
-            if (player.vx < 0)
-                player.vx = 0;
-        }
-        else if (player.vx < 0)
-        {
-            player.vx += FRICTION;
-            if (player.vx > 0)
-                player.vx = 0;
-        }
+        player.vx -= (player.vx < FRICTION) ? player.vx : FRICTION;
+    }
+    else if (player.vx < 0)
+    {
+        player.vx += (-player.vx < FRICTION) ? -player.vx : FRICTION;
     }
 
     player.x += player.vx;
 
-    if (player.x < PLAYER_MIN * 8)
+    if (player.x < leftBound)
     {
-        player.x = PLAYER_MIN * 8;
-        if (player.vx < 0)
-            player.vx = 0;
+        player.x = leftBound;
+        if (player.vx < 0) player.vx = 0;
     }
-    else if (player.x > LEVEL_END * 8)
+    else if (player.x > rightBound)
     {
-        player.x = LEVEL_END * 8;
-        if (player.vx > 0)
-            player.vx = 0;
+        player.x = rightBound;
+        if (player.vx > 0) player.vx = 0;
     }
 }
 
@@ -595,7 +599,7 @@ static void updateAttack(u16 joy)
         if (kickSuper)
             player.vx = kickDirection * MAX_SPEED;
         else if (speed < MAX_SPEED - 2)
-            player.vx = kickDirection * (MAX_SPEED - 2);
+            player.vx = kickDirection * (MAX_SPEED - 2 * FIX_ONE);
     }
     else if (attackNow && !attackWasHeld && !kickActive &&
              (joy & BUTTON_DOWN) == 0)
@@ -619,7 +623,7 @@ static void updateAttack(u16 joy)
             kickActive = FALSE;
             /* A missed kick costs momentum and briefly slows FOREST. */
             if (!kickHit)
-                player.vx = kickDirection * 2;
+                player.vx = kickDirection * (2 * FIX_ONE);
         }
     }
 }
@@ -706,7 +710,7 @@ static void updateZTelevisions(void)
                 kickHit = TRUE;
                 kickActive = FALSE;
                 kickTimer = 0;
-                player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2);
+                player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2 * FIX_ONE);
             }
         }
         else if (!player.grounded && player.vy > 0 &&
