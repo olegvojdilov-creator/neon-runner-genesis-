@@ -37,7 +37,7 @@ The first real level is ready for an internal playtest when it has:
 
 ## Current prototype layout implementation
 
-The code prototype now uses world-space horizontal positions and a camera offset that follows FOREST after a short lead distance. The test route is extended to 120 character columns, with collectible orbs and Z TVs distributed beyond the initial screen. This is a scrolling-camera foundation only: the floor is still text-rendered, and proper tilemap terrain, platform collision, checkpoint logic and stage-clear logic remain to be implemented and tested.
+The code prototype uses world-space horizontal positions and a camera offset that follows FOREST after a short lead distance. The test route is extended to 120 character columns, with collectible orbs and Z TVs distributed beyond the initial screen. A first raised platform spans world columns 42–54 at text row 18; the player can land on it while descending from above. This remains a text-rendered prototype: terrain gaps, checkpoint logic, stage-clear logic, proper tilemap rendering and emulator validation are still outstanding.
 
 ## Build and validation checklist
 
