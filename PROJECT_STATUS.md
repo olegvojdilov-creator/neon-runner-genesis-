@@ -206,3 +206,12 @@ Commit: aa9fcd63aae1b7033156fbdfcc75f10486156822
 - Gravity, jump launch and spring launch are now tuned in pixel units. Landing on the raised platform and main floor uses descending surface-crossing tests; platform-edge departure, gap fall and ceiling clamp use the same coordinate system.
 - Rendering, respawn, orb collection, Z TV interactions and enemy checks were updated for the new vertical units.
 - This is source-level implementation only until the new ROM is built and tested in MD.emu. In particular, jump height, spring height, platform landing, gap recovery, enemy hit timing and the visual sprite baseline need emulator validation. Enemy/object checks remain approximate proximity tests, not complete hitboxes.
+
+
+### Vertical physics build verification
+
+- Source commit: `388397cbb2dedd4e05d7d25cc05e48bda3fad42f`.
+- GitHub Actions run #31: https://github.com/olegvojdilov-creator/neon-runner-genesis-/actions/runs/50015098050
+- Result: success. SGDK v2.11 setup, C compilation/linking, ROM generation and artifact upload all passed.
+- Artifact: `forest-killer-rom`, 34,251 bytes; artifact ID `17095514886`; expires 2026-12-31.
+- This verifies that the new source compiles and packages into a ROM. It does not verify jump feel, spring height, landing, collisions or emulator behavior; those still need a focused MD.emu test.
