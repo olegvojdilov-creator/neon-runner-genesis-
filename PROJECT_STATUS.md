@@ -70,7 +70,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 
 - No validated ROM has been produced.
 - The current C code has not been confirmed to compile with SGDK or run in MDemo/an emulator.
-- SGDK toolchain is not available in the current assistant build environment: `GDK` is unset and `m68k-elf-gcc` is not installed. `make` and Java are present, but that is not enough to build a Genesis ROM. The repository currently has no root Makefile or `.res` resource file; `res/README.md` explicitly defers resource declarations until real assets exist.
+- SGDK toolchain is not available in the current assistant build environment: `GDK` is unset and `m68k-elf-gcc` is not installed. `make` and Java are present, but that is not enough to build a Genesis ROM. The repository has a root `Makefile` wrapper and Windows `build.bat`; neither substitutes for the SGDK compiler. There is still no `.res` resource file because production assets are not integrated yet.
 - The current camera is a text-prototype camera, not a VDP tilemap scrolling implementation.
 - Current collisions are coarse cell/proximity checks, not proper sprite hitboxes.
 - Do not claim features are complete until compiled and tested.
@@ -107,3 +107,13 @@ Set up an SGDK-enabled build environment, then build and boot the current Act 1 
 - These files follow the official SGDK project layout and usage guide. This is build scaffolding only: the current environment still lacks SGDK, so no compilation or ROM validation has occurred.
 - No `.res` file was added because the project has no integrated production image/audio assets yet; avoid broken resource references.
 - Next: run the build in an SGDK-enabled environment, fix compiler errors if any, then test the resulting ROM in MDemo/emulator before beginning graphical conversion.
+
+
+## Automated SGDK build workflow
+
+- Added `.github/workflows/build.yml` (commit `1786b70e448f027e56931816364ca0afbd03abbb`).
+- The workflow runs on pushes and pull requests to `main`, and can also be started manually.
+- It downloads the verified official SGDK v2.11 Windows archive (`sgdk211.7z`), installs Java 17, extracts SGDK, invokes the official `makefile.gen`, checks for `out/rom.bin`, and uploads the ROM as a 14-day Actions artifact.
+- The archive URL and asset name were confirmed from the official SGDK GitHub release metadata.
+- Workflow creation is complete, but a successful build is NOT yet confirmed. The first Actions run must be inspected; archive extraction, SGDK setup, or C compiler errors may still need fixes.
+- Current code remains a text-rendered prototype. A successful ROM build would prove compilation/packaging, not gameplay correctness or emulator compatibility.
