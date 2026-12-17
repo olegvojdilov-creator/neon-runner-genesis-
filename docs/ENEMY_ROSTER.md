@@ -20,13 +20,13 @@ These are the first three small enemies approved for the game. They are fictiona
 - **Counterplay:** jump over the roll or attack during its uncurl recovery.
 - **Animation needs:** idle, curl-up, rolling loop, deceleration, uncurl, defeat burst.
 
-### 3. LOUDSPEAKER (ГРОМКОГОВОРИТЕЛЬ)
+### 3. PROPAGANDA HORN (РУПОР ПРОПАГАНДЫ)
 
 - **Role:** slow ranged enemy.
-- **Look:** a small padded minion carrying an oversized, battered megaphone.
-- **Behavior:** stops, raises the megaphone, telegraphs briefly, then emits a small drifting propaganda-cloud puff toward FOREST.
+- **Look:** a small padded minion carrying an oversized, battered propaganda horn/megaphone. The horn is its defining prop and silhouette.
+- **Behavior:** stops, raises the horn, telegraphs briefly, then emits a small drifting propaganda-cloud puff toward FOREST.
 - **Counterplay:** jump over or outrun the puff, then close distance and attack the minion.
-- **Animation needs:** idle, aim/raise megaphone, shout, recoil, defeat.
+- **Animation needs:** idle, aim/raise horn, shout, recoil, defeat.
 
 ## Visual rules
 
@@ -40,7 +40,7 @@ These are the first three small enemies approved for the game. They are fictiona
 
 - Introduce VATANCHIK alone first.
 - Introduce VATNY KOLOBOK after the player understands basic enemy spacing and jumping.
-- Introduce LOUDSPEAKER in a safe area with enough room to dodge its slow projectile.
+- Introduce PROPAGANDA HORN in a safe area with enough room to dodge its slow projectile.
 - Combine the three only after each has been taught individually.
 
 ## Not approved for the initial trio
