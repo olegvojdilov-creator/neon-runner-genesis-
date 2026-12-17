@@ -21,6 +21,9 @@
 #define PLATFORM_START 42
 #define PLATFORM_END   54
 #define PLATFORM_ROW   18
+#define GAP_START      68
+#define GAP_END        75
+#define FALL_LIMIT     (PLAYER_ROW + 6)
 
 #define MOVE_ACCEL  1
 #define MAX_SPEED   12
@@ -70,6 +73,13 @@ static const s16 tvPositions[TV_COUNT] = {6, 16, 27, 35, 48, 63, 82, 104};
 static bool tvActive[TV_COUNT];
 static u16 tvsBroken;
 
+static void damagePlayer(void);
+
+static bool isOverGap(s16 worldColumn)
+{
+    return worldColumn >= GAP_START && worldColumn <= GAP_END;
+}
+
 static s16 playerColumn(void)
 {
     return player.x >> 3;
@@ -114,7 +124,10 @@ static void drawScene(void)
     drawNumber(tvsBroken, 5, 6);
 
     for (i = 0; i < SCREEN_COLS; i++)
-        line[i] = '=';
+    {
+        s16 worldX = camera + i;
+        line[i] = isOverGap(worldX) ? ' ' : '=';
+    }
     line[SCREEN_COLS] = 0;
     VDP_drawText(line, 0, FLOOR_ROW);
 
@@ -265,6 +278,14 @@ static void updateVertical(u16 joy)
     s16 px = playerColumn();
     bool jumpPressed = (joy & (BUTTON_UP | BUTTON_A)) != 0;
     bool jumpWasHeld = (previousJoy & (BUTTON_UP | BUTTON_A)) != 0;
+    bool overGap = isOverGap(px);
+
+    /* Leaving solid ground starts a fall; there is no invisible floor in the pit. */
+    if (player.grounded && overGap)
+    {
+        player.grounded = FALSE;
+        player.vy = 0;
+    }
 
     /* Jump is edge-triggered: holding the button cannot auto-hop on landing. */
     if (player.grounded && jumpPressed && !jumpWasHeld)
@@ -286,11 +307,17 @@ static void updateVertical(u16 joy)
             player.vy = 0;
             player.grounded = TRUE;
         }
-        else if (player.y >= PLAYER_ROW)
+        /* Solid ground exists only outside the gap. */
+        else if (!overGap && player.y >= PLAYER_ROW)
         {
             player.y = PLAYER_ROW;
             player.vy = 0;
             player.grounded = TRUE;
+        }
+        else if (overGap && player.y > FALL_LIMIT)
+        {
+            damagePlayer();
+            return;
         }
     }
 
