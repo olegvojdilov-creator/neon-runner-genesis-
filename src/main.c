@@ -365,11 +365,19 @@ static void drawScene(void)
 
     for (x = 0; x < 40; x++)
     {
-        if (!isOverGap(camera + x))
+        s16 worldX = camera + x;
+        if (!isOverGap(worldX))
         {
-            tileAt(x, FLOOR_ROW - 1, PAL0, T_GRASS);
+            /* Break up the ruler-straight grass edge with occasional dark
+               leaf clumps; vary soil flecks by world position, not screen. */
+            tileAt(x, FLOOR_ROW - 1, PAL0,
+                   ((worldX % 7) == 0) ? T_CANOPY_SHADE : T_GRASS);
             for (y = FLOOR_ROW; y < 28; y++)
-                tileAt(x, y, PAL0, T_SOIL);
+            {
+                u16 soilTile = (((worldX + y * 3) % 11) == 0) ?
+                               T_TRUNK_SHADE : T_SOIL;
+                tileAt(x, y, PAL0, soilTile);
+            }
         }
     }
 
