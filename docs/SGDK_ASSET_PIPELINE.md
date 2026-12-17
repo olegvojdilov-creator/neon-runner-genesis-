@@ -1,6 +1,6 @@
 # SGDK Asset Integration Plan
 
-This is the implementation checklist for moving from the current text-only prototype to real Mega Drive graphics.
+This is the implementation checklist for moving from the current tile-placeholder prototype to real Mega Drive sprite and tile graphics.
 
 ## Current asset status
 
@@ -11,12 +11,16 @@ This is the implementation checklist for moving from the current text-only proto
 
 ## FOREST sprite pipeline
 
-1. Draw a 128×128 PNG sheet: 4 columns × 4 rows, each frame 32×32.
-2. Keep the background transparent and use no more than 15 visible colors plus transparency.
-3. Validate every frame's alignment and silhouette; keep the feet on a consistent baseline.
-4. Add the PNG under res/gfx/.
-5. Add an SGDK .res declaration only after the PNG exists. A 32×32 frame corresponds to 4×4 SGDK 8×8 tiles.
-6. Build with ResComp/SGDK and inspect the generated resource header before using its generated symbol in C.
+The first approved character sheet is prepared as a 256×128 PNG with 4 columns × 2 rows of 64×64 poses. The palette-reduced export contains 15 visible colors plus transparency and removes semi-transparent edge pixels.
+
+1. Add the approved export as `res/gfx/forest_character_spritesheet.png`.
+2. Inspect all eight 64×64 cells at native size; preserve transparent background and consistent character proportions.
+3. A 64×64 frame is larger than one Mega Drive hardware sprite. Implement it as a 2×2 group of 32×32 hardware sprites (or use a downscaled alternative) and verify sprite-engine support and per-scanline limits.
+4. Define the actual frame/animation resource in a `.res` file only after the PNG is present. Verify ResComp syntax against SGDK 2.11 rather than assuming an example from another version.
+5. Inspect the generated resource header, then connect idle/run/jump/kick poses to gameplay state.
+6. Keep the existing tilemap art separate from the character sprite resource.
+
+Pose order in the current sheet: four run poses, standing, crouch/wind-up, jump, kick extension. The current sheet does not yet include a complete idle blink, spin loop, hurt animation or a six-frame Tiger Kick sequence; these can be added after the first character is visible and controllable.
 
 ## Sprite engine API verified against SGDK headers
 
