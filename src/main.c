@@ -136,6 +136,13 @@ static void drawScene(void)
     VDP_drawText("PAD:", 25, 6);
     drawNumber(currentJoy, 30, 6);
 
+    /* Temporary diagnostics: world tile and horizontal speed.
+       VX is displayed with an offset of MAX_SPEED to avoid signed formatting. */
+    VDP_drawText("X:", 1, 7);
+    drawNumber(playerColumn(), 4, 7);
+    VDP_drawText("VX+12:", 12, 7);
+    drawNumber(player.vx + MAX_SPEED, 19, 7);
+
     for (i = 0; i < SCREEN_COLS; i++)
     {
         s16 worldX = camera + i;
