@@ -10,9 +10,10 @@
 2. **Root Hops** — low roots and a wide gap teach jumping without demanding precision.
 3. **Spring Fork** — a spring launches FOREST to an upper path with extra Energy Orbs; the lower path remains safe.
 4. **Patrol Clearing** — introduce one slow patrol enemy on a long, unobstructed approach. First show that Claw Spin works at ordinary speed; then place a second safe opportunity where the player can build speed and learn Tiger Kick. The enemy's hit reaction must clearly communicate the stronger kick.
-5. **Hidden Hollow** — an optional side route contains a Wild Token and a short platform challenge.
-6. **Waterway Dash** — a flowing downhill section rewards keeping momentum.
-7. **Forest Gate** — checkpoint and a short stage-clear run, ending with a clear goal marker.
+5. **Z Monitor Row** — place several breakable CRT televisions marked with a bold Z. Put one on the main path, one on a raised/alternate route and one near a small collectible trail. Breaking them with Claw Spin or Tiger Kick gives clear feedback and a score reward; later variants may contain shield, extra-life or speed pickups.
+6. **Hidden Hollow** — an optional side route contains a Wild Token and a short platform challenge.
+7. **Waterway Dash** — a flowing downhill section rewards keeping momentum.
+8. **Forest Gate** — checkpoint and a short stage-clear run, ending with a clear goal marker.
 
 ### First-act design rules
 
