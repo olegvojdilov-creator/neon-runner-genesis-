@@ -155,3 +155,32 @@ Set up an SGDK-enabled build environment, then build and boot the current Act 1 
 - Run cadence advances from the main VBlank-driven game loop (five rendered game frames per animation frame), not emulator wall-clock time.
 - Horizontal flip remains tied to movement direction.
 - This is an initial animation integration pass. It must be visually checked in Sega MD Emu; the current frame artwork is a rough lower-body gait variation, not final production-quality animation.
+
+
+## Emulator verification update — 2026-12-17
+
+The user supplied a 28-second gameplay recording captured in MD.emu and confirmed that the prototype has been tested. The recording visibly supports these observations:
+- The ROM boots and displays the colored playfield.
+- FOREST is visible as a hardware sprite.
+- Horizontal movement and jumping are demonstrated.
+- The camera/scene scrolls as the character progresses.
+- A raised platform and a ground pit are present in the visible route.
+- Energy Orb / object markers are visible.
+
+This is evidence of a successful boot and a basic movement/visual smoke test, not a complete gameplay acceptance test. The recording does not establish that checkpoint activation and respawn, enemy damage/attack hit logic, all Z TV interactions, the spring, or the Act 1 finish have been tested successfully. Ask for focused results before marking those checks complete.
+
+### Current source supersedes older notes above
+
+The current `src/main.c` is no longer text-rendered: it contains a first colored VDP tilemap pass and a 32×32 embedded FOREST hardware sprite with four initial animation frames (run cycle, airborne pose and kick pose). Older statements in this file describing text-only rendering and an unbooted ROM are historical notes and are superseded by this update.
+
+The separate approved production sheet `forest_character_spritesheet_md.png` is documented as 256×128, eight 64×64 poses, 15 visible colors plus transparency. It has not yet been integrated into the ROM. A 64×64 pose cannot be treated as one Mega Drive hardware sprite; plan a 2×2 composition of 32×32 sprites or a tested downscaled alternative.
+
+### Next implementation step
+
+1. Run focused MD.emu tests for spring launch, checkpoint activation and fall respawn, enemy contact and attack response, Z TV break conditions, and the Forest Gate / Act 1 clear-restart flow.
+2. Record any reproducible defects before changing physics.
+3. Add and inspect the approved production FOREST sheet in the repository; verify frame alignment and palette, then integrate it using SGDK-compatible resources or a hardware-limit-aware composite.
+4. Polish the tilemap and stage scenery after the player sprite integration is stable.
+5. Implement Act 2 and the ZLOVATNIK boss only after Act 1 behavior is reliable.
+
+The README was refreshed to remove outdated claims that the ROM has not been built or booted.
