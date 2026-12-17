@@ -4,7 +4,7 @@ This is the implementation checklist for moving from the current text-only proto
 
 ## Current asset status
 
-- FOREST's visual identity and sprite-sheet requirements are documented in FOREST_SPRITE_SPEC.md.
+- FOREST's visual identity and sprite-sheet requirements are documented in DRIVER_SPRITE_SPEC.md.
 - The current C prototype still uses text characters as placeholders.
 - No production PNG, .res file, generated resource header, or validated ROM is present yet.
 - Do not add a resource declaration that references a missing PNG; ResComp must be able to resolve every referenced asset.
