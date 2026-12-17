@@ -50,7 +50,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 - World-space horizontal player/object positions and a camera offset that follows the player after a lead distance.
 - Test route length is 120 character columns.
 - Rendering still uses text characters; the floor is drawn as a text line with a deliberate gap.
-- One text-rendered raised platform spans world columns 42–54 at row 18; descending player motion can land on its top.
+- One text-rendered raised platform spans world columns 42–54 at row 18; descending player motion can land on its top. A follow-up source fix now starts a fall when FOREST walks off either platform edge, allowing him to drop to the ground below; this is static source-reviewed but not compiled or emulator-tested.
 - A ground gap spans world columns 68–75. The floor is omitted there; falling beyond the safety threshold costs a life. This is coarse prototype collision, not final physics.
 - A checkpoint marker at world column 60 activates when FOREST reaches it while grounded. After activation, a fall respawns FOREST at column 60 and resets the patrol enemy; lives are still deducted. This is implemented but not emulator-tested.
 - Act 1 Forest Gate is marked at world column 116. Reaching it while grounded freezes the current prototype and displays a LEVEL CLEAR screen with a Start-to-replay prompt. This is a placeholder for the Act 1 completion/transition; it is implemented but not emulator-tested. Act 2 and its ZLOVATNIK boss finale are not implemented.
@@ -70,7 +70,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 
 - No validated ROM has been produced.
 - The current C code has not been confirmed to compile with SGDK or run in MDemo/an emulator.
-- SGDK toolchain availability has not been established. Check before claiming a build.
+- SGDK toolchain is not available in the current assistant build environment: `GDK` is unset and `m68k-elf-gcc` is not installed. `make` and Java are present, but that is not enough to build a Genesis ROM. The repository currently has no root Makefile or `.res` resource file; `res/README.md` explicitly defers resource declarations until real assets exist.
 - The current camera is a text-prototype camera, not a VDP tilemap scrolling implementation.
 - Current collisions are coarse cell/proximity checks, not proper sprite hitboxes.
 - Do not claim features are complete until compiled and tested.
@@ -86,7 +86,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 
 ## Next implementation step
 
-Build and boot the current Act 1 prototype with SGDK, then test/tune the checkpoint, gap, platform physics and Act 1 finish/transition flow in an emulator. After that, build Act 2 and the ZLOVATNIK boss finale. Only then replace text rendering with SGDK tilemaps/sprites.
+Set up an SGDK-enabled build environment, then build and boot the current Act 1 prototype. Test/tune the checkpoint, gap, platform edge/fall behavior, physics and Act 1 finish/transition flow in an emulator. After that, build Act 2 and the ZLOVATNIK boss finale. Only then replace text rendering with SGDK tilemaps/sprites.
 
 ## Minimum playable slice acceptance criteria
 
