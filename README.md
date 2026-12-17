@@ -14,10 +14,12 @@ The C prototype currently contains:
 - Acceleration, momentum and friction
 - Jumping and a spring launcher
 - Energy orb collectibles and score
-- A timed close-range spin attack
+- A timed close-range Claw Spin attack
+- A speed-gated Tiger Kick prototype (`Down + B` while grounded and moving fast)
+- A stronger Super Tiger Kick at maximum run speed, with hit rebound and miss slowdown
 - A moving enemy and lives/restart logic
 
-Tiger Kick is a planned signature mechanic and is not implemented in the current prototype. The current prototype still draws text placeholders. It is not yet a finished scrolling platformer and has not been compiled or tested in an emulator.
+Tiger Kick now has an initial gameplay prototype, but it is not yet visually animated or playtested. The current prototype still draws text placeholders. It is not yet a finished scrolling platformer and has not been compiled or tested in an emulator.
 
 ## First campaign plan
 
@@ -50,7 +52,7 @@ See [the full design direction](docs/DESIGN.md), [the first level blueprint](doc
 | D-pad Left / Right | Accelerate left / right |
 | D-pad Up or A | Jump |
 | B or C | Claw Spin |
-| Down + B while moving fast | Tiger Kick (planned; not implemented yet) |
+| Down + B while grounded and moving fast | Tiger Kick / Super Tiger Kick |
 | Start | Restart after game over |
 
 ## Repository layout
@@ -64,7 +66,7 @@ See [the full design direction](docs/DESIGN.md), [the first level blueprint](doc
 
 ## Status
 
-Early prototype. No validated ROM has been produced yet. The next technical milestones are the real FOREST sprite, SGDK sprite resource integration, a scrolling tilemap level, and emulator validation.
+Early prototype. No validated ROM has been produced yet. The next technical milestones are Tiger Kick tuning and animation, the real FOREST sprite, SGDK sprite resource integration, a scrolling tilemap level, and emulator validation.
 
 ## License
 
