@@ -1,0 +1,56 @@
+name: Build FOREST KILLER ROM
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java for SGDK resource compiler
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Download official SGDK release
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'sgdk211.7z'
+          Invoke-WebRequest -Uri 'https://github.com/Stephane-D/SGDK/releases/download/v2.11/sgdk211.7z' -OutFile $archive
+          if (-not (Get-Command 7z -ErrorAction SilentlyContinue)) {
+            choco install 7zip --no-progress -y
+          }
+          7z x $archive "-o$env:RUNNER_TEMP\sgdk" -y
+          if ($LASTEXITCODE -ne 0) { throw 'Failed to extract SGDK archive.' }
+          $makefile = Get-ChildItem -Path (Join-Path $env:RUNNER_TEMP 'sgdk') -Filter 'makefile.gen' -Recurse | Select-Object -First 1
+          if (-not $makefile) { throw 'SGDK makefile.gen was not found in the release archive.' }
+          $sgdk = $makefile.Directory.FullName
+          "GDK_WIN=$sgdk" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "GDK=$($sgdk -replace '\\','/')" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "$sgdk\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Build Mega Drive ROM
+        shell: pwsh
+        run: |
+          & "$env:GDK_WIN\bin\make.exe" -f "$env:GDK_WIN\makefile.gen" release
+          if ($LASTEXITCODE -ne 0) { throw 'SGDK build failed.' }
+          if (-not (Test-Path 'out\rom.bin')) { throw 'Build finished without producing out/rom.bin.' }
+
+      - name: Upload ROM
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-killer-rom
+          path: out/rom.bin
+          if-no-files-found: error
+          retention-days: 14
