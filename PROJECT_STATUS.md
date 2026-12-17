@@ -40,8 +40,8 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 
 ### src/main.c
 - SGDK C source with text placeholders, not real sprites.
-- Acceleration/friction and horizontal momentum.
-- Jump and spring-launch logic.
+- Horizontal momentum now uses 8.8 fixed-point pixel coordinates and velocity, preserving sub-pixel movement. Ground acceleration, reduced air acceleration, reverse-input braking, friction and the 6 px/frame speed cap are separate tunable parameters.
+- Jump and spring-launch logic remain coarse: vertical position is still measured in 8-pixel rows with integer gravity/velocity. A unified sub-pixel vertical physics pass and playtesting are still required.
 - Claw Spin timer and speed-gated Tiger Kick prototype.
 - One moving placeholder enemy, score/lives and restart.
 - Energy Orb collection.
@@ -192,3 +192,9 @@ A source review found that the four embedded 32×32 frames had distinct intended
 The selector now alternates only between frames 0 and 1. The source comments were corrected to describe the actual pose allocation. This is a targeted animation-state fix; it does not create new artwork or change physics. It has been committed but still requires a successful SGDK build and a visual check in MD.emu.
 
 Commit: aa9fcd63aae1b7033156fbdfcc75f10486156822
+
+
+## Latest implementation note — 2026-12-17
+
+- `src/main.c` commit `1937cef1f878ed93655dfea1cb30fbd874e872f1` introduced fixed-point horizontal position/velocity and separate ground/air acceleration, braking and friction. Follow-up commit `0ddb0fa3f48cd5e0979a10e6bf7265d6ab714e1b` corrected fixed-point Tiger Kick thresholds and checkpoint respawn coordinates.
+- This is a focused first physics pass, not a complete Sonic-style physics port. Vertical movement, platform/gap collision and enemy/object hit detection still use coarse row/column or proximity checks. The change must pass GitHub Actions and be tested in MD.emu before it is treated as verified.
