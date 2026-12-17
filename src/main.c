@@ -306,6 +306,14 @@ static void updateVertical(u16 joy)
     bool jumpWasHeld = (previousJoy & (BUTTON_UP | BUTTON_A)) != 0;
     bool overGap = isOverGap(px);
 
+    /* Leaving the raised platform edge starts a fall toward the ground below. */
+    if (player.grounded && player.y == PLATFORM_ROW &&
+        (px < PLATFORM_START || px > PLATFORM_END))
+    {
+        player.grounded = FALSE;
+        player.vy = 0;
+    }
+
     /* Leaving solid ground starts a fall; there is no invisible floor in the pit. */
     if (player.grounded && overGap)
     {
