@@ -64,6 +64,20 @@ ZLOVATNIK is the first boss planned for FOREST KILLER. The user's supplied refer
 
 Boss behavior, arena, attack phases and exact stage placement remain to be designed. Do not treat those details as finalized yet.
 
+## Breakable propaganda monitors: Z TVs
+
+**Z TVs** are frequent breakable stage objects, inspired by the readable bonus monitors of classic platformers but with original FOREST KILLER artwork. They are old, bulky CRT televisions with a large, unmistakable **Z** displayed on the screen. FOREST can smash them with a jump/attack, Claw Spin or Tiger Kick. They should appear regularly along the main route, on platforms, and in optional/secret paths so breaking them becomes a recurring part of stage play.
+
+A broken TV produces a brief screen-glass/electronics effect and reveals a pickup or effect. Initial possible contents: score bonus, extra life, protective shield, temporary Tiger Dash boost, or (for selected trap variants) a small avoidable propaganda puff. The exact drop table and attack interactions need implementation and balancing. The Z is a fictional in-world propaganda symbol; the satire targets the propaganda machine and militarism, not people by identity.
+
+
+## Second boss concept: THE EVIL NIGHTINGALE
+
+The second planned boss is **ЗЛОЙ СОЛОВЕЙ** — a sinister, human-form character built around the satirical idea of a propagandist/showman. He belongs to the same fictional propaganda faction as ZLOVATNIK, but must have a clearly different silhouette and personality: upright human figure, theatrical presence, expressive face and a distinctive nightingale-inspired visual motif. Do not turn him into a literal realistic person or a generic bird monster.
+
+The encounter should use small VATANCHIK-like minions as part of his attack pattern: he can call, direct, or deploy little quilted vatnik minions to pressure FOREST while he attacks from a distance or changes position. The exact meaning and choreography of the minion interaction, his appearance, attacks, arena and boss placement are not locked yet and must be designed before implementation. Keep the action cartoonish and make all attacks readable and avoidable.
+
+
 ## World and tone
 
 A colorful anti-propaganda satire set across forests, jungles, waterways, ancient ruins and industrial hideouts. The tone is energetic, mischievous and anti-authoritarian, with cartoon action rather than realistic violence. The story's target is the propaganda machine, militarism and coercive ideology—not Russian people or any nationality as a whole.
