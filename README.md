@@ -6,32 +6,28 @@ An original high-speed action platformer for Sega Mega Drive / Genesis, written 
 
 You play as **FOREST**, a stylish orange cartoon tiger in red sneakers. Race through forests, jungles, waterfalls and ancient ruins, build momentum, jump across hazards, launch from springs, collect energy orbs, use the Claw Spin and unleash the signature speed-powered Tiger Kick.
 
-The story satirizes a fictional propaganda-and-militarist faction, including vatnik- and Z-themed caricature enemies. Its target is pro-war propaganda and authoritarian ideology, not people based on nationality or ethnicity.
+The story satirizes a fictional propaganda-and-militarist faction. Its target is pro-war propaganda and authoritarian ideology, not people based on nationality or ethnicity.
 
-The first zone, **Deep Green Forest**, is split into two acts: **Act 1** is a traversal run with a checkpoint and Forest Gate finish; **Act 2** is a second traversal section that ends with the first boss fight against **ZLOVATNIK (ЗЛОВАТНИК)**. The boss is the finale of Act 2, not Act 1.
-
-ZLOVATNIK is based directly on the supplied reference: a battered gray quilted cotton-mattress character with patches, tears, mismatched eyes, a red nose and a grumpy expression. Preserve this silhouette and personality when creating the original 16-bit boss sprite; do not redesign it as a generic robot or creature.
-
-The design takes broad inspiration from classic 16-bit mascot platformers: momentum-based movement, branching routes, secrets, collectibles, stage themes and memorable bosses. All characters, art, music, enemies, layouts and branding are original to FOREST KILLER.
-
-The second planned boss concept is **ЗЛОЙ СОЛОВЕЙ**, a sinister human-form propagandist/showman who uses small VATANCHIK-like minions as part of his attacks. His final design and encounter are still to be specified. Frequent breakable CRT **Z TVs** are also planned as bonus monitors throughout the stages.
+The first zone, **Deep Green Forest**, is split into two acts. Act 1 is a traversal run with a checkpoint and Forest Gate finish. Act 2 ends with the first boss fight against **ZLOVATNIK (ЗЛОВАТНИК)**.
 
 ## Current prototype
 
-The C prototype currently contains:
-- Acceleration, momentum and friction
-- Jumping and a spring launcher
-- Energy orb collectibles and score
-- A timed close-range Claw Spin attack
-- A speed-gated Tiger Kick prototype (`Down + B` while grounded and moving fast)
-- A stronger Super Tiger Kick at maximum run speed, with hit rebound and miss slowdown
-- A moving enemy and lives/restart logic
+The current SGDK source includes:
+- Momentum-based horizontal movement, jumping and spring launch
+- A scrolling world/camera with a ground route, raised platform and pit
+- Energy Orbs, breakable Z TV bonus objects, score and lives
+- Claw Spin and speed-gated Tiger Kick / Super Tiger Kick prototypes
+- A moving patrol enemy, checkpoint, fall recovery and Act 1 clear/restart flow
+- A colored VDP tilemap pass for sky, canopy, trunks, ground and placeholder objects
+- FOREST rendered as a Mega Drive hardware sprite, with initial run, airborne and kick poses
 
-Tiger Kick now has an initial gameplay prototype, but it is not yet visually animated or playtested. The current prototype still draws text placeholders. It is not yet a finished scrolling platformer and has not been compiled or tested in an emulator.
+The ROM has been built successfully with SGDK 2.11 and has been launched in MD.emu, as shown in the user's gameplay recording. The recording visibly demonstrates the game booting, FOREST on screen, movement, jumping, scrolling scenery, the raised platform and the pit. It does **not** by itself verify every collision, enemy interaction, checkpoint/recovery or the Act 1 finish. Those still need focused playtesting.
+
+The current graphics are a first-pass tile/sprite prototype, not final production art. The separate 256×128 approved FOREST sheet (eight 64×64 poses) still needs to be added to the repository, inspected, split/composited within Mega Drive hardware limits and integrated through the SGDK resource pipeline. Do not claim that production sprite integration is complete.
 
 ## First campaign plan
 
-Six original zones are planned, with two acts per zone. The first zone follows this structure: Act 1 traversal and finish, then Act 2 traversal and boss finale:
+Six original zones are planned:
 1. Deep Green Forest
 2. Crystal Waterfall
 3. Dark Jungle
@@ -48,7 +44,7 @@ See [the full design direction](docs/DESIGN.md), [the first level blueprint](doc
 3. On Windows, run `build.bat`. On an environment with GNU make and the SGDK tools on `PATH`, run `make release`.
 4. For a debug build use `build.bat debug` or `make debug`. The SGDK build normally creates `out/rom.bin`.
 
-See [docs/BUILDING.md](docs/BUILDING.md) for the full setup and validation notes.
+See [docs/BUILDING.md](docs/BUILDING.md) for setup details.
 
 ## Controls
 
@@ -58,12 +54,11 @@ See [docs/BUILDING.md](docs/BUILDING.md) for the full setup and validation notes
 | D-pad Up or A | Jump |
 | B or C | Claw Spin |
 | Down + B while grounded and moving fast | Tiger Kick / Super Tiger Kick |
-| Start | Restart after game over |
+| Start | Restart after game over or Act 1 clear |
 
 ## Repository layout
 
-- `src/main.c` — current movement and combat prototype
-- `res/` — SGDK graphics/audio resources (not integrated yet)
+- `src/main.c` — current movement, rendering and combat prototype
 - `docs/DESIGN.md` — game identity and campaign direction
 - `docs/OPENING_SEQUENCE.md` — approved animated title/loading sequence
 - `docs/FIRST_LEVEL.md` — Deep Green Forest Act 1 blueprint
@@ -73,7 +68,7 @@ See [docs/BUILDING.md](docs/BUILDING.md) for the full setup and validation notes
 
 ## Status
 
-Early prototype. SGDK build entry points and setup instructions are now in the repository, but no validated ROM has been produced yet. The immediate milestone is to build with an installed SGDK toolchain and validate Act 1 in an emulator. After that: replace text rendering with a reusable tilemap/sprite foundation, then implement the Act 1-to-Act 2 transition and ZLOVATNIK boss finale.
+A successful SGDK 2.11 ROM build exists, and the user has confirmed the ROM boots in MD.emu. The immediate milestone is focused emulator testing of movement/collisions, checkpoint recovery, attacks, collectibles and the Act 1 finish. After that, replace the rough embedded FOREST animation with the approved sprite sheet and polish the reusable tilemap/level presentation. Act 2 and the ZLOVATNIK boss are not implemented yet.
 
 ## License
 
