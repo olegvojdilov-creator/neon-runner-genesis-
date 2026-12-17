@@ -150,6 +150,15 @@ static void resetGame(void)
 
 static void updateHorizontal(u16 joy)
 {
+    /* A committed Tiger Kick locks horizontal steering until impact/recovery. */
+    if (kickActive)
+    {
+        player.x += player.vx;
+        if (player.x < PLAYER_MIN * 8) player.x = PLAYER_MIN * 8;
+        if (player.x > PLAYER_MAX * 8) player.x = PLAYER_MAX * 8;
+        return;
+    }
+
     if (joy & BUTTON_LEFT)
     {
         player.vx -= MOVE_ACCEL;
@@ -197,8 +206,10 @@ static void updateHorizontal(u16 joy)
 static void updateVertical(u16 joy)
 {
     bool jumpPressed = (joy & (BUTTON_UP | BUTTON_A)) != 0;
+    bool jumpWasHeld = (previousJoy & (BUTTON_UP | BUTTON_A)) != 0;
 
-    if (player.grounded && jumpPressed)
+    /* Jump is edge-triggered: holding the button cannot auto-hop on landing. */
+    if (player.grounded && jumpPressed && !jumpWasHeld)
     {
         player.vy = JUMP_VELOCITY;
         player.grounded = FALSE;
@@ -365,6 +376,7 @@ static void updateEnemy(void)
         kickActive = FALSE;
         kickTimer = 0;
         enemyX = ENEMY_START;
+        enemyDirection = -1;
         score += kickSuper ? 400 : 200;
         /* Rebound on impact rewards a clean hit and preserves the run. */
         player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2);
@@ -372,6 +384,7 @@ static void updateEnemy(void)
     else if (distance <= SPIN_RANGE && spinActive && player.y >= FLOOR_ROW - 4)
     {
         enemyX = ENEMY_START;
+        enemyDirection = -1;
         score += 100;
     }
     else if (distance == 0 && player.y >= FLOOR_ROW - 2 && !kickActive)
