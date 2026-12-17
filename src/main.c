@@ -134,12 +134,20 @@ static s16 playerColumn(void)
     return (s16)((player.x >> FIX_SHIFT) >> 3);
 }
 
+/* Camera position in world pixels. Keeping the sub-tile remainder lets
+   the VDP scroll smoothly instead of snapping eight pixels at a time. */
+static s32 cameraPixel(void)
+{
+    s32 camera = (player.x >> FIX_SHIFT) - (CAMERA_LEAD * 8);
+    const s32 maxCamera = (LEVEL_END - SCREEN_COLS) * 8;
+    if (camera < 0) camera = 0;
+    if (camera > maxCamera) camera = maxCamera;
+    return camera;
+}
+
 static s16 cameraColumn(void)
 {
-    s16 camera = playerColumn() - CAMERA_LEAD;
-    if (camera < 0) camera = 0;
-    if (camera > LEVEL_END - SCREEN_COLS) camera = LEVEL_END - SCREEN_COLS;
-    return camera;
+    return (s16)(cameraPixel() >> 3);
 }
 
 static void drawNumber(u16 value, u16 x, u16 y)
@@ -305,8 +313,14 @@ static void initGraphics(void)
 static void drawScene(void)
 {
     u16 x, y, i;
-    s16 camera = cameraColumn();
+    s32 cameraX = cameraPixel();
+    s16 camera = (s16)(cameraX >> 3);
+    s16 cameraSubpixel = (s16)(cameraX & 7);
     s16 sx;
+
+    /* BG_A is rebuilt in whole 8px cells; the plane scroll supplies the
+       remaining pixels so the scenery and foreground move continuously. */
+    VDP_setHorizontalScroll(BG_A, -cameraSubpixel);
 
     for (y = 0; y < 28; y++)
         for (x = 0; x < 40; x++)
@@ -382,7 +396,7 @@ static void drawScene(void)
         static u8 runFrame = 0;
         static u8 animTick = 0;
         u16 frame = 0;
-        s16 playerScreenX = (s16)((player.x >> FIX_SHIFT) - camera * 8 - 16);
+        s16 playerScreenX = (s16)((player.x >> FIX_SHIFT) - cameraX - 16);
         s16 playerScreenY = (s16)((player.y >> FIX_SHIFT) - 24);
 
         if (kickActive) frame = 3;                 /* extended kick pose */
