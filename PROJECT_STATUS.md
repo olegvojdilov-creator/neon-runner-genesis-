@@ -97,3 +97,13 @@ Set up an SGDK-enabled build environment, then build and boot the current Act 1 
 - One enemy with clear hit response and a safe Tiger Kick test opportunity.
 - Checkpoint, stage-clear trigger and restart without emulator reset.
 - SGDK build succeeds and ROM boots in an emulator before calling the slice playable.
+
+
+## SGDK build scaffolding update
+
+- Added a root `Makefile` wrapper that delegates release/debug/clean targets to SGDK's official `makefile.gen` when `GDK` is configured.
+- Added `build.bat` for the official Windows SGDK environment using `GDK` and `GDK_WIN`.
+- Added `docs/BUILDING.md` and updated README build instructions.
+- These files follow the official SGDK project layout and usage guide. This is build scaffolding only: the current environment still lacks SGDK, so no compilation or ROM validation has occurred.
+- No `.res` file was added because the project has no integrated production image/audio assets yet; avoid broken resource references.
+- Next: run the build in an SGDK-enabled environment, fix compiler errors if any, then test the resulting ROM in MDemo/emulator before beginning graphical conversion.
