@@ -54,7 +54,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 - A ground gap spans world columns 68–75. The floor is omitted there; falling beyond the safety threshold costs a life. This is coarse prototype collision, not final physics.
 - A checkpoint marker at world column 60 activates when FOREST reaches it while grounded. After activation, a fall respawns FOREST at column 60 and resets the patrol enemy; lives are still deducted. This is implemented but not emulator-tested.
 - Act 1 Forest Gate is marked at world column 116. Reaching it while grounded freezes the current prototype and displays a LEVEL CLEAR screen with a Start-to-replay prompt. This is a placeholder for the Act 1 completion/transition; it is implemented but not emulator-tested. Act 2 and its ZLOVATNIK boss finale are not implemented.
-- Real sprite/tilemap art and the final level are still outstanding.
+- The first palette-reduced FOREST sheet now exists (256×128, eight 64×64 poses, 15 visible colors plus transparency). It is not yet in the repository/build or displayed in the ROM. Real SGDK sprite integration, forest tileset polish and the final level remain outstanding.
 
 ### Documentation
 - docs/DESIGN.md — game direction and campaign.
