@@ -128,3 +128,12 @@ Set up an SGDK-enabled build environment, then build and boot the current Act 1 
 - Artifact download page: https://github.com/olegvojdilov-creator/neon-runner-genesis-/actions/runs/49999789377
 - This is a genuine Mega Drive ROM build, but emulator boot and gameplay have not yet been verified.
 - Current presentation is still text-mode placeholder rendering, not the final FOREST sprite/tilemap art.
+
+
+## First colored graphics prototype
+
+- Replaced the text-only playfield in `src/main.c` with a first VDP tilemap pass using SGDK tile attributes and Mega Drive CRAM colors.
+- Added a blue sky, layered green canopy, tree trunks, grass/soil ground, the existing pit and raised platform, plus colored placeholder tiles for FOREST, the patrol enemy, energy orbs, Z televisions and the spring.
+- Moved the compact score/lives HUD to BG_B; removed the PAD/X/VX diagnostics from the visible gameplay screen.
+- This is deliberately a coarse first graphics pass built from solid 8x8 color tiles, not the final detailed sprite art or production tileset. Next visual pass should replace the blocky character/object tiles with original pixel-art tiles and hardware sprites.
+- Build verification is running through GitHub Actions for commit `5133f5c9049dc037385668fe3ea2d799a9433686`.
