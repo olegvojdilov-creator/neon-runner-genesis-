@@ -215,3 +215,12 @@ Commit: aa9fcd63aae1b7033156fbdfcc75f10486156822
 - Result: success. SGDK v2.11 setup, C compilation/linking, ROM generation and artifact upload all passed.
 - Artifact: `forest-killer-rom`, 34,251 bytes; artifact ID `17095514886`; expires 2026-12-31.
 - This verifies that the new source compiles and packages into a ROM. It does not verify jump feel, spring height, landing, collisions or emulator behavior; those still need a focused MD.emu test.
+
+
+## Hitbox and damage implementation — 2026-12-17
+
+- Source commit `33a47f3aab8d449ecd347a791de38adf1476aab3` adds world-pixel AABB hitboxes for FOREST, the patrol enemy, Energy Orbs and Z TVs. Tiger Kick uses a forward attack box; Claw Spin expands the player box. Enemy contact now uses body-box overlap, and successful attacks reset the placeholder patrol and award score.
+- Player damage now grants 90 frames of temporary invulnerability with sprite blinking, preventing repeated damage during the recovery window.
+- Follow-up source commit `d09cd0474889736c5959ea700a898fe416b06b10` corrects the main-floor landing anchor. The floor surface is at row `FLOOR_ROW - 1`; because `player.y` is the feet anchor and the sprite bottom is `y + 8`, the grounded anchor remains `PLAYER_ROW * 8`. The raised platform surface uses `PLATFORM_ROW * 8 - 8`.
+- GitHub Actions run #34 for the hitbox commit completed successfully: https://github.com/olegvojdilov-creator/neon-runner-genesis-/actions/runs/50016494480
+- The floor-anchor correction is a separate commit and its own build must be checked. Hitbox geometry and damage timing still require focused MD.emu gameplay tests; compile success alone does not establish correct in-game behavior.
