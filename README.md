@@ -31,7 +31,7 @@ Six original zones are planned, with two acts per zone:
 5. Ember Mountain
 6. Ironwood Fortress
 
-See [the full design direction](docs/DESIGN.md), [the first level blueprint](docs/FIRST_LEVEL.md), and [FOREST's sprite production specification](docs/FOREST_SPRITE_SPEC.md).
+See [the full design direction](docs/DESIGN.md), [the first level blueprint](docs/FIRST_LEVEL.md), and [FOREST's sprite production specification](docs/DRIVER_SPRITE_SPEC.md).
 
 ## Build
 
@@ -61,7 +61,7 @@ See [the full design direction](docs/DESIGN.md), [the first level blueprint](doc
 - `res/` — SGDK graphics/audio resources (not integrated yet)
 - `docs/DESIGN.md` — game identity and campaign direction
 - `docs/FIRST_LEVEL.md` — Deep Green Forest Act 1 blueprint
-- `docs/FOREST_SPRITE_SPEC.md` — production sprite sheet specification
+- `docs/DRIVER_SPRITE_SPEC.md` — production sprite sheet specification
 - `docs/SGDK_ASSET_PIPELINE.md` — SGDK sprite, tilemap and scrolling integration plan
 
 ## Status
