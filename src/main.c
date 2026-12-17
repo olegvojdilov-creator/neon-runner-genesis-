@@ -14,7 +14,8 @@
 #define FLOOR_ROW   24
 #define PLAYER_ROW  22
 #define PLAYER_MIN  1
-#define PLAYER_MAX  37
+#define LEVEL_END   120
+#define CAMERA_LEAD 12
 #define ENEMY_START 32
 #define SPRING_X    20
 
@@ -26,8 +27,8 @@
 #define JUMP_VELOCITY   (-5)
 #define SPRING_VELOCITY (-8)
 
-#define ORB_COUNT       6
-#define TV_COUNT        4
+#define ORB_COUNT       12
+#define TV_COUNT        8
 #define SPIN_DURATION  12
 #define SPIN_RANGE      2
 #define KICK_DURATION   8
@@ -60,15 +61,23 @@ static s8 kickDirection;
 static u8 kickTimer;
 static u16 previousJoy;
 
-static const s16 orbPositions[ORB_COUNT] = {8, 11, 14, 25, 28, 35};
+static const s16 orbPositions[ORB_COUNT] = {8, 11, 14, 25, 28, 35, 46, 49, 52, 72, 76, 91};
 static bool orbActive[ORB_COUNT];
-static const s16 tvPositions[TV_COUNT] = {6, 16, 27, 35};
+static const s16 tvPositions[TV_COUNT] = {6, 16, 27, 35, 48, 63, 82, 104};
 static bool tvActive[TV_COUNT];
 static u16 tvsBroken;
 
 static s16 playerColumn(void)
 {
     return player.x >> 3;
+}
+
+static s16 cameraColumn(void)
+{
+    s16 camera = playerColumn() - CAMERA_LEAD;
+    if (camera < 0) camera = 0;
+    if (camera > LEVEL_END - SCREEN_COLS) camera = LEVEL_END - SCREEN_COLS;
+    return camera;
 }
 
 static void drawNumber(u16 value, u16 x, u16 y)
@@ -83,6 +92,8 @@ static void drawScene(void)
     char line[SCREEN_COLS + 1];
     u16 i;
     s16 px = playerColumn();
+    s16 camera = cameraColumn();
+    s16 screenX;
 
     VDP_clearPlane(BG_A, TRUE);
     VDP_clearPlane(BG_B, TRUE);
@@ -104,24 +115,35 @@ static void drawScene(void)
     line[SCREEN_COLS] = 0;
     VDP_drawText(line, 0, FLOOR_ROW);
 
-    VDP_drawText("^", SPRING_X, FLOOR_ROW - 1);
+    VDP_drawText("^", SPRING_X - camera, FLOOR_ROW - 1);
 
     for (i = 0; i < TV_COUNT; i++)
     {
         if (tvActive[i])
-            VDP_drawText("[Z]", tvPositions[i], FLOOR_ROW - 1);
+        {
+            screenX = tvPositions[i] - camera;
+            if (screenX >= 0 && screenX < SCREEN_COLS - 2)
+                VDP_drawText("[Z]", screenX, FLOOR_ROW - 1);
+        }
     }
 
     for (i = 0; i < ORB_COUNT; i++)
     {
         if (orbActive[i])
-            VDP_drawText("*", orbPositions[i], FLOOR_ROW - 1);
+        {
+            screenX = orbPositions[i] - camera;
+            if (screenX >= 0 && screenX < SCREEN_COLS)
+                VDP_drawText("*", screenX, FLOOR_ROW - 1);
+        }
     }
 
-    VDP_drawText(kickActive ? (kickSuper ? "!" : ">") : (spinActive ? "@" : "F"), px, player.y);
+    screenX = px - camera;
+    VDP_drawText(kickActive ? (kickSuper ? "!" : ">") : (spinActive ? "@" : "F"), screenX, player.y);
     if (kickActive)
         VDP_drawText(kickSuper ? "SUPER TIGER KICK!" : "TIGER KICK!", 12, 8);
-    VDP_drawText("X", enemyX, FLOOR_ROW - 1);
+    screenX = enemyX - camera;
+    if (screenX >= 0 && screenX < SCREEN_COLS)
+        VDP_drawText("X", screenX, FLOOR_ROW - 1);
 
     if (gameOver)
     {
@@ -171,7 +193,7 @@ static void updateHorizontal(u16 joy)
     {
         player.x += player.vx;
         if (player.x < PLAYER_MIN * 8) player.x = PLAYER_MIN * 8;
-        if (player.x > PLAYER_MAX * 8) player.x = PLAYER_MAX * 8;
+        if (player.x > LEVEL_END * 8) player.x = LEVEL_END * 8;
         return;
     }
 
@@ -211,9 +233,9 @@ static void updateHorizontal(u16 joy)
         if (player.vx < 0)
             player.vx = 0;
     }
-    else if (player.x > PLAYER_MAX * 8)
+    else if (player.x > LEVEL_END * 8)
     {
-        player.x = PLAYER_MAX * 8;
+        player.x = LEVEL_END * 8;
         if (player.vx > 0)
             player.vx = 0;
     }
@@ -424,7 +446,7 @@ static void updateEnemy(void)
 
     if (enemyX <= 2)
         enemyDirection = 1;
-    else if (enemyX >= SCREEN_COLS - 3)
+    else if (enemyX >= LEVEL_END - 3)
         enemyDirection = -1;
 
     distance = px - enemyX;
