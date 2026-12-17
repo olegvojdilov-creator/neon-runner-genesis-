@@ -158,7 +158,9 @@ static void updateShot(void)
         return;
     }
 
-    if (shot.y >= FLOOR_ROW - 2 && shot.x == enemyX)
+    /* Use a small hit window so moving targets are not skipped between frames. */
+    if (shot.y >= FLOOR_ROW - 2 &&
+        shot.x >= enemyX - 2 && shot.x <= enemyX + 2)
     {
         shot.active = FALSE;
         enemyX = ENEMY_START;
