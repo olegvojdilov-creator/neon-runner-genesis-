@@ -18,7 +18,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 - Title: FOREST KILLER.
 - Hero: FOREST, a stylish orange cartoon tiger with black stripes, white muzzle/chest, expressive eyes/forelock, white gloves, red sneakers and striped tail. Preserve the user-approved reference design.
 - Platform/feel: original 16-bit Mega Drive high-speed action platformer, inspired by broad genre principles of classic mascot platformers, not copied characters, art, music, layouts or branding.
-- First zone: Deep Green Forest.
+- First zone: Deep Green Forest, split into two acts: Act 1 is traversal with a checkpoint and Forest Gate finish; Act 2 is traversal ending in the first boss fight against ZLOVATNIK.
 - Planned zones: Crystal Waterfall, Dark Jungle, Ancient Temple, Ember Mountain, Ironwood Fortress.
 - Satire targets fictional propaganda, militarism and authoritarian ideology, not nationality or ethnicity.
 
@@ -32,7 +32,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 - Energy Orbs.
 - Frequent breakable CRT bonus monitors marked with a large Z ("Z TVs").
 - First approved small enemy trio: VATANCHIK, VATNY KOLOBOK, PROPAGANDA HORN (РУПОР ПРОПАГАНДЫ).
-- First boss concept: ZLOVATNIK (ЗЛОВАТНИК), faithful to the supplied old gray quilted mattress reference. Its proposed attacks and three-hit structure are not finalized.
+- First boss: ZLOVATNIK (ЗЛОВАТНИК), the finale of Deep Green Forest Act 2, faithful to the supplied old gray quilted mattress reference. Its proposed attacks and three-hit structure are not finalized.
 - Second boss concept: ЗЛОЙ СОЛОВЕЙ, fictional human-form propagandist/showman using small vatnik-like minions; exact encounter is not finalized.
 - Approved opening sequence: FOREST KILLER logo, drink filling a glass, LOADING, FOREST rushes in and Tiger Kicks the glass, pixel fragments, victory pose and PRESS START. Short and skippable; defer implementation until core gameplay works.
 
@@ -53,7 +53,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 - One text-rendered raised platform spans world columns 42–54 at row 18; descending player motion can land on its top.
 - A ground gap spans world columns 68–75. The floor is omitted there; falling beyond the safety threshold costs a life. This is coarse prototype collision, not final physics.
 - A checkpoint marker at world column 60 activates when FOREST reaches it while grounded. After activation, a fall respawns FOREST at column 60 and resets the patrol enemy; lives are still deducted. This is implemented but not emulator-tested.
-- Forest Gate is marked at world column 116. Reaching it while grounded freezes gameplay and displays a LEVEL CLEAR screen with a Start-to-replay prompt. This is implemented but not emulator-tested.
+- Act 1 Forest Gate is marked at world column 116. Reaching it while grounded freezes the current prototype and displays a LEVEL CLEAR screen with a Start-to-replay prompt. This is a placeholder for the Act 1 completion/transition; it is implemented but not emulator-tested. Act 2 and its ZLOVATNIK boss finale are not implemented.
 - Real sprite/tilemap art and the final level are still outstanding.
 
 ### Documentation
@@ -86,7 +86,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 
 ## Next implementation step
 
-Build and boot the current prototype with SGDK, then test/tune the checkpoint, gap, platform physics and stage-clear flow in an emulator. Only then replace text rendering with SGDK tilemaps/sprites.
+Build and boot the current Act 1 prototype with SGDK, then test/tune the checkpoint, gap, platform physics and Act 1 finish/transition flow in an emulator. After that, build Act 2 and the ZLOVATNIK boss finale. Only then replace text rendering with SGDK tilemaps/sprites.
 
 ## Minimum playable slice acceptance criteria
 
