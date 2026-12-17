@@ -58,6 +58,10 @@ The first approved small-enemy concepts are:
 
 All three should read as fictional, exaggerated propaganda minions through their shabby quilted materials and absurd props. Keep them small, expressive and visually distinct from ZLOVATNIK. The fourth proposed shield-bearer is not part of the approved initial trio and remains optional for later.
 
+## Additional enemy concept: WHITE-HELMET FOREMEN
+
+Small cartoon human-like mobs wearing oversized white safety helmets, work jackets and boots, designed as pompous petty bosses within the fictional faction. They are a later-game enemy concept, separate from the approved first trio and not yet assigned to the first level. Possible future behavior includes whistling for reinforcements or directing nearby minions; these are ideas to prototype, not finalized mechanics. Their satire targets coercive command culture and petty authoritarianism—not ordinary workers or people by identity. Keep their appearance fictional, expressive and non-realistic.
+
 ## First boss: ZLOVATNIK (ЗЛОВАТНИК)
 
 ZLOVATNIK is the first boss planned for FOREST KILLER. The user's supplied reference image is the primary visual concept and must guide the game sprite. Preserve its defining features: an old gray quilted cotton-mattress body, visible patches and tears, worn fabric, mismatched gray and purple eyes, a red nose, a grumpy mouth, and oversized padded lower body/feet. Translate the reference into original Mega Drive-era pixel art without replacing its identity with a generic monster or robot.
