@@ -580,7 +580,7 @@ static void updateAttack(u16 joy)
     bool kickRequested = ((joy & BUTTON_DOWN) != 0) &&
                          ((joy & BUTTON_B) != 0) &&
                          ((previousJoy & BUTTON_B) == 0);
-    s16 speed = player.vx;
+    s32 speed = player.vx;
 
     if (speed < 0)
         speed = -speed;
@@ -598,7 +598,7 @@ static void updateAttack(u16 joy)
         /* A committed forward burst makes the kick feel weighty. */
         if (kickSuper)
             player.vx = kickDirection * MAX_SPEED;
-        else if (speed < MAX_SPEED - 2)
+        else if (speed < MAX_SPEED - 2 * FIX_ONE)
             player.vx = kickDirection * (MAX_SPEED - 2 * FIX_ONE);
     }
     else if (attackNow && !attackWasHeld && !kickActive &&
@@ -735,7 +735,7 @@ static void damagePlayer(void)
         return;
     }
 
-    player.x = checkpointX * 8;
+    player.x = (s32)checkpointX * 8 * FIX_ONE;
     player.vx = 0;
     player.y = PLAYER_ROW;
     player.vy = 0;
@@ -785,7 +785,7 @@ static void updateEnemy(void)
         enemyDirection = -1;
         score += kickSuper ? 400 : 200;
         /* Rebound on impact rewards a clean hit and preserves the run. */
-        player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2);
+        player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2 * FIX_ONE);
     }
     else if (distance <= SPIN_RANGE && spinActive && player.y >= FLOOR_ROW - 4)
     {
