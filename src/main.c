@@ -54,6 +54,11 @@
 
 typedef struct
 {
+    s32 left, top, right, bottom;
+} HitBox;
+
+typedef struct
+{
     s32 x;       /* Horizontal position, 8.8 fixed-point pixels. */
     s32 vx;      /* Horizontal velocity, 8.8 fixed-point pixels/frame. */
     s32 y;       /* Vertical position, 8.8 fixed-point world pixels. */
@@ -87,12 +92,41 @@ static bool tvActive[TV_COUNT];
 static u16 tvsBroken;
 static bool checkpointActive;
 static s16 checkpointX;
+static u8 invulnerabilityTimer;
+static u8 blinkTimer;
 
 static void damagePlayer(void);
 
 static bool isOverGap(s16 worldColumn)
 {
     return worldColumn >= GAP_START && worldColumn <= GAP_END;
+}
+
+/* player.x is the horizontal center; player.y is the feet anchor. The
+   visible 32px sprite extends from y-24 to y+8. Use inset gameplay bounds. */
+static HitBox playerHitBox(void)
+{
+    HitBox b;
+    s32 x = player.x >> FIX_SHIFT;
+    s32 y = player.y >> FIX_SHIFT;
+    b.left = x - 11; b.right = x + 11;
+    b.top = y - 20; b.bottom = y + 4;
+    return b;
+}
+
+static HitBox objectHitBox(s16 column, s16 row, s16 width, s16 height)
+{
+    HitBox b;
+    b.left = (s32)column * 8; b.top = (s32)row * 8;
+    b.right = b.left + (s32)width * 8;
+    b.bottom = b.top + (s32)height * 8;
+    return b;
+}
+
+static bool boxesOverlap(HitBox a, HitBox b)
+{
+    return a.left < b.right && a.right > b.left &&
+           a.top < b.bottom && a.bottom > b.top;
 }
 
 static s16 playerColumn(void)
@@ -372,7 +406,8 @@ static void drawScene(void)
         }
 
         if (playerScreenX > -32 && playerScreenX < 320 &&
-            playerScreenY > -32 && playerScreenY < 224)
+            playerScreenY > -32 && playerScreenY < 224 &&
+            (invulnerabilityTimer == 0 || (blinkTimer & 4) == 0))
         {
             VDP_setSprite(0, playerScreenX, playerScreenY, SPRITE_SIZE(4, 4),
                           TILE_ATTR_FULL(PAL0, TRUE, FALSE, player.vx < 0,
@@ -430,6 +465,8 @@ static void resetGame(void)
     kickDirection = 1;
     kickTimer = 0;
     previousJoy = 0;
+    invulnerabilityTimer = 0;
+    blinkTimer = 0;
 
     for (i = 0; i < ORB_COUNT; i++)
         orbActive[i] = TRUE;
@@ -501,8 +538,9 @@ static void updateVertical(u16 joy)
     bool jumpPressed = (joy & (BUTTON_UP | BUTTON_A)) != 0;
     bool jumpWasHeld = (previousJoy & (BUTTON_UP | BUTTON_A)) != 0;
     bool overGap = isOverGap(px);
-    const s32 platformY = (s32)PLATFORM_ROW * 8 * FIX_ONE;
-    const s32 floorY = (s32)PLAYER_ROW * 8 * FIX_ONE;
+    /* The anchor is at the feet; surface rows are 8px above sprite anchor. */
+    const s32 platformY = ((s32)PLATFORM_ROW * 8 - 8) * FIX_ONE;
+    const s32 floorY = ((s32)FLOOR_ROW * 8 - 8) * FIX_ONE;
     const s32 ceilingY = (s32)7 * 8 * FIX_ONE;
 
     /* Walking off a platform or solid ground starts a real pixel-space fall. */
@@ -667,12 +705,11 @@ static void updateStageClear(void)
 static void updateCollectibles(void)
 {
     u16 i;
-    s16 px = playerColumn();
-
+    HitBox p = playerHitBox();
     for (i = 0; i < ORB_COUNT; i++)
     {
-        if (orbActive[i] && px >= orbPositions[i] - 1 &&
-            px <= orbPositions[i] + 1 && player.y >= (s32)(FLOOR_ROW - 3) * 8 * FIX_ONE)
+        HitBox orb = objectHitBox(orbPositions[i], FLOOR_ROW - 2, 1, 1);
+        if (orbActive[i] && boxesOverlap(p, orb))
         {
             orbActive[i] = FALSE;
             orbCount++;
@@ -681,48 +718,41 @@ static void updateCollectibles(void)
     }
 }
 
-
 static void updateZTelevisions(void)
 {
     u16 i;
-    s16 px = playerColumn();
-
+    HitBox p = playerHitBox();
     for (i = 0; i < TV_COUNT; i++)
     {
-        s16 distance;
-
-        if (!tvActive[i])
-            continue;
-
-        distance = px - tvPositions[i];
-        if (distance < 0)
-            distance = -distance;
-
-        /*
-         * Z TVs are breakable bonus monitors. A spin or committed Tiger Kick
-         * breaks them at close range; a jump landing on one also counts.
-         * This text prototype uses proximity; sprite collision comes later.
-         */
-        if ((spinActive || kickActive) && distance <= 2 &&
-            player.y >= (s32)(FLOOR_ROW - 4) * 8 * FIX_ONE)
+        HitBox tv = objectHitBox(tvPositions[i], FLOOR_ROW - 3, 2, 2);
+        HitBox attack = p;
+        bool hit = FALSE;
+        if (!tvActive[i]) continue;
+        if (kickActive)
         {
-            tvActive[i] = FALSE;
-            tvsBroken++;
-            score += 150;
+            if (kickDirection > 0) { attack.left = p.right - 2; attack.right = p.right + 18; }
+            else { attack.left = p.left - 18; attack.right = p.left + 2; }
+            hit = boxesOverlap(attack, tv);
+        }
+        else if (spinActive)
+        {
+            attack.left -= 8; attack.right += 8;
+            attack.top -= 8; attack.bottom += 8;
+            hit = boxesOverlap(attack, tv);
+        }
+        if (hit)
+        {
+            tvActive[i] = FALSE; tvsBroken++; score += 150;
             if (kickActive)
             {
-                kickHit = TRUE;
-                kickActive = FALSE;
-                kickTimer = 0;
+                kickHit = TRUE; kickActive = FALSE; kickTimer = 0;
                 player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2 * FIX_ONE);
             }
         }
-        else if (!player.grounded && player.vy > 0 &&
-                 distance <= 1 && player.y >= (s32)(PLAYER_ROW - 1) * 8 * FIX_ONE)
+        else if (!player.grounded && player.vy > 0 && boxesOverlap(p, tv) &&
+                 p.bottom <= tv.top + 8)
         {
-            tvActive[i] = FALSE;
-            tvsBroken++;
-            score += 150;
+            tvActive[i] = FALSE; tvsBroken++; score += 150;
             player.vy = JUMP_VELOCITY;
         }
     }
@@ -730,6 +760,7 @@ static void updateZTelevisions(void)
 
 static void damagePlayer(void)
 {
+    if (invulnerabilityTimer > 0 || gameOver) return;
     if (lives > 0)
         lives--;
 
@@ -744,6 +775,8 @@ static void damagePlayer(void)
     player.y = (s32)PLAYER_ROW * 8 * FIX_ONE;
     player.vy = 0;
     player.grounded = TRUE;
+    invulnerabilityTimer = 90;
+    blinkTimer = 0;
     spinActive = FALSE;
     spinTimer = 0;
     kickActive = FALSE;
@@ -758,49 +791,43 @@ static void damagePlayer(void)
 
 static void updateEnemy(void)
 {
-    s16 px = playerColumn();
-    s16 distance = px - enemyX;
-
-    /* Move the patrol in measured steps, not one full tile every frame. */
+    HitBox p, enemy, attack;
+    bool attackHit = FALSE;
     enemyMoveTimer++;
     if (enemyMoveTimer >= ENEMY_STEP_FRAMES)
     {
         enemyMoveTimer = 0;
         enemyX += enemyDirection;
-
-        if (enemyX <= ENEMY_MIN)
-            enemyDirection = 1;
-        else if (enemyX >= ENEMY_MAX)
-            enemyDirection = -1;
+        if (enemyX <= ENEMY_MIN) enemyDirection = 1;
+        else if (enemyX >= ENEMY_MAX) enemyDirection = -1;
     }
-
-    distance = px - enemyX;
-    if (distance < 0)
-        distance = -distance;
-
-    if (kickActive && !kickHit && player.y >= (s32)(FLOOR_ROW - 2) * 8 * FIX_ONE &&
-        ((enemyX - px) * kickDirection) >= 0 &&
-        distance <= KICK_RANGE)
+    p = playerHitBox();
+    enemy = objectHitBox(enemyX, FLOOR_ROW - 2, 1, 1);
+    if (kickActive && !kickHit)
     {
-        kickHit = TRUE;
-        kickActive = FALSE;
-        kickTimer = 0;
-        enemyX = ENEMY_START;
-        enemyDirection = -1;
-        score += kickSuper ? 400 : 200;
-        /* Rebound on impact rewards a clean hit and preserves the run. */
-        player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2 * FIX_ONE);
+        attack = p;
+        if (kickDirection > 0) { attack.left = p.right - 2; attack.right = p.right + 20; }
+        else { attack.left = p.left - 20; attack.right = p.left + 2; }
+        attackHit = boxesOverlap(attack, enemy);
     }
-    else if (distance <= SPIN_RANGE && spinActive && player.y >= (s32)(FLOOR_ROW - 4) * 8 * FIX_ONE)
+    else if (spinActive)
     {
-        enemyX = ENEMY_START;
-        enemyDirection = -1;
-        score += 100;
+        attack = p;
+        attack.left -= 8; attack.right += 8;
+        attack.top -= 8; attack.bottom += 8;
+        attackHit = boxesOverlap(attack, enemy);
     }
-    else if (distance == 0 && player.y >= (s32)(FLOOR_ROW - 2) * 8 * FIX_ONE && !kickActive)
+    if (attackHit)
     {
-        damagePlayer();
+        bool wasKick = kickActive;
+        if (wasKick) kickHit = TRUE;
+        kickActive = FALSE; kickTimer = 0;
+        enemyX = ENEMY_START; enemyDirection = -1;
+        score += wasKick ? (kickSuper ? 400 : 200) : 100;
+        if (wasKick)
+            player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2 * FIX_ONE);
     }
+    else if (boxesOverlap(p, enemy)) damagePlayer();
 }
 
 int main(bool hardReset)
@@ -829,6 +856,7 @@ int main(bool hardReset)
         }
         else
         {
+            if (invulnerabilityTimer > 0) { invulnerabilityTimer--; blinkTimer++; }
             updatePlayer(joy);
             updateCheckpoint();
             updateStageClear();
