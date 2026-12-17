@@ -3,16 +3,16 @@
 ## Game identity
 
 - **Title:** FOREST KILLER
-- **Hero:** DRIVER, a stylish cartoon tiger
+- **Hero:** FOREST, a stylish cartoon tiger
 - **Platform:** Sega Mega Drive / Genesis
 - **Genre:** Fast side-scrolling action platformer
 - **Design goal:** combine the strongest broad ideas of classic mascot platformers into one cohesive, original game.
 
 The inspirations are genre-level principles: momentum-based movement, readable platforming, branching exploration, satisfying collectibles, expressive animation, memorable stage themes, secrets, and boss encounters. FOREST KILLER has its own characters, art, animations, enemies, music, interface, level layouts and visual identity. Do not copy Sonic characters, sprites, logos, music, distinctive level designs or other protected assets.
 
-## Hero: DRIVER
+## Hero: FOREST
 
-DRIVER is an energetic, cheeky cartoon tiger:
+FOREST is an energetic, cheeky cartoon tiger:
 - bright orange fur with clear black stripes
 - expressive eyes and a confident grin
 - oversized red sneakers
@@ -24,7 +24,7 @@ DRIVER is an energetic, cheeky cartoon tiger:
 1. **Tiger Dash:** build speed by running; momentum carries through the stage.
 2. **Pounce:** a responsive jump with limited air steering.
 3. **Claw Spin:** a compact spinning attack that can break certain enemies and obstacles.
-4. **Spring Launch:** bounce pads launch DRIVER onto high routes.
+4. **Spring Launch:** bounce pads launch FOREST onto high routes.
 5. **Charge Burst:** a short ground charge that releases into a fast burst; unlock/tune only after the basic movement feels good.
 
 Keep controls simple and consistent. Advanced moves should add depth without making the basic run-and-jump difficult to learn.
@@ -47,7 +47,7 @@ Keep controls simple and consistent. Advanced moves should add depth without mak
 
 ## Enemies and combat
 
-The forest is threatened by hostile wildlife corrupted by machinery, patrol robots and larger guardians. DRIVER defeats threats with jumps and the Claw Spin. Combat should be quick, readable and integrated into movement, not turn the game into a slow beat-'em-up.
+The forest is threatened by hostile wildlife corrupted by machinery, patrol robots and larger guardians. FOREST defeats threats with jumps and the Claw Spin. Combat should be quick, readable and integrated into movement, not turn the game into a slow beat-'em-up.
 
 ## World and tone
 
@@ -90,7 +90,7 @@ The first level should feel fun at low speed and become exciting when replayed a
 1. **Movement prototype:** tune acceleration, braking, jump arc, air control and spring launch.
 2. **Core loop:** add collectibles, one enemy type, damage/recovery and a checkpoint.
 3. **Camera and stage:** scrolling camera, solid platforms, gaps and a small branching route.
-4. **Art pass:** DRIVER sprite sheet, enemy sprites, tiles and hardware-friendly palettes.
+4. **Art pass:** FOREST sprite sheet, enemy sprites, tiles and hardware-friendly palettes.
 5. **Combat and progression:** Claw Spin, pickups, score, stage clear and boss prototype.
 6. **Content:** build the remaining zones one at a time, reusing systems rather than copying layouts.
 7. **Audio and polish:** original music, sound effects, animation timing and difficulty tuning.
