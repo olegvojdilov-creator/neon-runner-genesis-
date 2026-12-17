@@ -1,8 +1,8 @@
-# DRIVER — Sprite Production Specification
+# FOREST — Sprite Production Specification
 
 ## Purpose
 
-This document defines the first production sprite sheet for DRIVER, the orange cartoon tiger hero in FOREST KILLER. The current game code still uses text placeholders; this asset is a production target, not an integrated or tested game resource.
+This document defines the first production sprite sheet for FOREST, the orange cartoon tiger hero in FOREST KILLER. The current game code still uses text placeholders; this asset is a production target, not an integrated or tested game resource.
 
 ## Character lock
 
@@ -38,7 +38,7 @@ The first playable version can use fewer frames per animation if memory or sched
 When the indexed PNG has been drawn and checked, define it in a `.res` file using SGDK's sprite resource syntax. For a 32×32 cell, the resource dimensions are `4 4` tiles. A typical declaration is:
 
 ```text
-SPRITE driver_sprite "gfx/driver.png" 4 4 FAST 5
+SPRITE forest_sprite "gfx/forest.png" 4 4 FAST 5
 ```
 
 The `.res` file should be added only after the referenced PNG exists. The C program then includes the generated resource header, initializes the sprite engine with `SPR_init()`, creates the sprite with `SPR_addSprite()`, changes animations with `SPR_setAnim()`, updates its screen position, and calls `SPR_update()` each frame.
