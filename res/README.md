@@ -11,3 +11,8 @@ This directory holds graphics, tilemaps, palettes, music, sound effects and `.re
 The current C prototype still uses temporary tile placeholders and does not yet load the character sheet as a hardware sprite. Do not add a `.res` declaration that points to a missing image: it would break the SGDK build.
 
 See [DRIVER sprite production specification](../docs/DRIVER_SPRITE_SPEC.md) for the frame layout, palette budget and integration plan.
+
+
+## First connected character sprite
+
+The current prototype now embeds a compact 32×32 FOREST hardware sprite directly in `src/main.c` as 16 4bpp tiles. It is loaded into VRAM after the background tiles and displayed through SGDK's low-level VDP sprite API. This avoids a missing-file dependency while validating the hardware-sprite path. It is a temporary single-pose sprite, not yet the approved 256×128 eight-frame sheet; the latter still needs to be added as a binary asset and converted through ResComp for the full animation set.
