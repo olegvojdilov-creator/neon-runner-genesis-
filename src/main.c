@@ -17,6 +17,9 @@
 #define LEVEL_END   120
 #define CAMERA_LEAD 12
 #define ENEMY_START 32
+#define ENEMY_MIN   24
+#define ENEMY_MAX   40
+#define ENEMY_STEP_FRAMES 8
 #define SPRING_X    20
 #define PLATFORM_START 42
 #define PLATFORM_END   54
@@ -56,6 +59,8 @@ typedef struct
 static Player player;
 static s16 enemyX;
 static s16 enemyDirection;
+static u8 enemyMoveTimer;
+static u16 currentJoy;
 static u16 score;
 static u16 lives;
 static u16 orbCount;
@@ -128,6 +133,8 @@ static void drawScene(void)
     VDP_drawText("TV:", 1, 6);
     drawNumber(tvsBroken, 5, 6);
     VDP_drawText(checkpointActive ? "CP: ON" : "CP: --", 12, 6);
+    VDP_drawText("PAD:", 25, 6);
+    drawNumber(currentJoy, 30, 6);
 
     for (i = 0; i < SCREEN_COLS; i++)
     {
@@ -219,6 +226,7 @@ static void resetGame(void)
 
     enemyX = ENEMY_START;
     enemyDirection = -1;
+    enemyMoveTimer = 0;
 
     score = 0;
     lives = 3;
@@ -553,6 +561,7 @@ static void damagePlayer(void)
     /* Restore the patrol to a predictable position after a fall. */
     enemyX = ENEMY_START;
     enemyDirection = -1;
+    enemyMoveTimer = 0;
 }
 
 static void updateEnemy(void)
@@ -560,12 +569,18 @@ static void updateEnemy(void)
     s16 px = playerColumn();
     s16 distance = px - enemyX;
 
-    enemyX += enemyDirection;
+    /* Move the patrol in measured steps, not one full tile every frame. */
+    enemyMoveTimer++;
+    if (enemyMoveTimer >= ENEMY_STEP_FRAMES)
+    {
+        enemyMoveTimer = 0;
+        enemyX += enemyDirection;
 
-    if (enemyX <= 2)
-        enemyDirection = 1;
-    else if (enemyX >= LEVEL_END - 3)
-        enemyDirection = -1;
+        if (enemyX <= ENEMY_MIN)
+            enemyDirection = 1;
+        else if (enemyX >= ENEMY_MAX)
+            enemyDirection = -1;
+    }
 
     distance = px - enemyX;
     if (distance < 0)
@@ -612,6 +627,7 @@ int main(bool hardReset)
     while (TRUE)
     {
         joy = JOY_readJoypad(JOY_1);
+        currentJoy = joy;
 
         if (gameOver || stageClear)
         {
