@@ -184,3 +184,11 @@ The separate approved production sheet `forest_character_spritesheet_md.png` is 
 5. Implement Act 2 and the ZLOVATNIK boss only after Act 1 behavior is reliable.
 
 The README was refreshed to remove outdated claims that the ROM has not been built or booted.
+
+## Sprite animation correction — 2026-12-17
+
+A source review found that the four embedded 32×32 frames had distinct intended roles: frames 0–1 are the available run poses, frame 2 is airborne, and frame 3 is the Tiger Kick extension. The run-cycle selector previously iterated through all four frames, unintentionally showing the airborne and kick poses during ordinary running.
+
+The selector now alternates only between frames 0 and 1. The source comments were corrected to describe the actual pose allocation. This is a targeted animation-state fix; it does not create new artwork or change physics. It has been committed but still requires a successful SGDK build and a visual check in MD.emu.
+
+Commit: aa9fcd63aae1b7033156fbdfcc75f10486156822
