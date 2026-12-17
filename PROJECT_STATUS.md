@@ -1,0 +1,95 @@
+# FOREST KILLER — Project Status & Recovery Passport
+
+Last updated: 2026-12-17
+Repository: https://github.com/olegvojdilov-creator/neon-runner-genesis-
+Default branch: main
+Target: Sega Mega Drive / Genesis, C + SGDK
+
+## How to resume after losing the chat
+
+1. Open a new ChatGPT conversation.
+2. Share this repository URL: https://github.com/olegvojdilov-creator/neon-runner-genesis-
+3. Ask the assistant to read this file (PROJECT_STATUS.md), then inspect the current source files before making changes.
+4. Continue from "Next implementation step" below.
+5. Treat GitHub as the source of truth. Do not rely on old chat summaries over the current repository.
+
+## Game identity and approved direction
+
+- Title: FOREST KILLER.
+- Hero: FOREST, a stylish orange cartoon tiger with black stripes, white muzzle/chest, expressive eyes/forelock, white gloves, red sneakers and striped tail. Preserve the user-approved reference design.
+- Platform/feel: original 16-bit Mega Drive high-speed action platformer, inspired by broad genre principles of classic mascot platformers, not copied characters, art, music, layouts or branding.
+- First zone: Deep Green Forest.
+- Planned zones: Crystal Waterfall, Dark Jungle, Ancient Temple, Ember Mountain, Ironwood Fortress.
+- Satire targets fictional propaganda, militarism and authoritarian ideology, not nationality or ethnicity.
+
+## Approved gameplay
+
+- Momentum-based Tiger Dash: acceleration, braking and inertia.
+- Jump with limited air control (air control still needs implementation/tuning).
+- Spring launch.
+- Claw Spin.
+- Tiger Kick: Down + B while grounded and moving fast; stronger Super Tiger Kick at higher speed. Hit rebounds and preserves momentum; a miss costs speed. Current code is only an early text prototype, not playtested.
+- Energy Orbs.
+- Frequent breakable CRT bonus monitors marked with a large Z ("Z TVs").
+- First approved small enemy trio: VATANCHIK, VATNY KOLOBOK, PROPAGANDA HORN (РУПОР ПРОПАГАНДЫ).
+- First boss concept: ZLOVATNIK (ЗЛОВАТНИК), faithful to the supplied old gray quilted mattress reference. Its proposed attacks and three-hit structure are not finalized.
+- Second boss concept: ЗЛОЙ СОЛОВЕЙ, fictional human-form propagandist/showman using small vatnik-like minions; exact encounter is not finalized.
+- Approved opening sequence: FOREST KILLER logo, drink filling a glass, LOADING, FOREST rushes in and Tiger Kicks the glass, pixel fragments, victory pose and PRESS START. Short and skippable; defer implementation until core gameplay works.
+
+## Current implementation — facts from repository
+
+### src/main.c
+- SGDK C source with text placeholders, not real sprites.
+- Acceleration/friction and horizontal momentum.
+- Jump and spring-launch logic.
+- Claw Spin timer and speed-gated Tiger Kick prototype.
+- One moving placeholder enemy, score/lives and restart.
+- Energy Orb collection.
+- Eight Z TV objects at world columns 6, 16, 27, 35, 48, 63, 82 and 104; current collision is approximate proximity/text-prototype logic.
+- Twelve Energy Orb positions distributed along the test route.
+- World-space horizontal player/object positions and a camera offset that follows the player after a lead distance.
+- Test route length is 120 character columns.
+- Rendering still uses text characters; floor is a continuous text line.
+- No raised-platform collision, terrain gaps, checkpoint, stage-clear trigger, real sprite/tilemap art or final level yet.
+
+### Documentation
+- docs/DESIGN.md — game direction and campaign.
+- docs/FIRST_LEVEL.md — Deep Green Forest Act 1 blueprint and playable-slice checklist.
+- docs/DRIVER_SPRITE_SPEC.md — FOREST sprite production specification (filename is historical; hero name is FOREST).
+- docs/SGDK_ASSET_PIPELINE.md — intended asset integration path; verify API signatures against the actual SGDK version before coding against it.
+- docs/ENEMY_ROSTER.md — approved enemy trio and Z TV.
+- docs/BOSS_ZLOVATNIK.md — first boss concept, with open design decisions.
+- docs/OPENING_SEQUENCE.md — approved opening sequence and production checklist.
+- README.md — project overview/build notes.
+
+## Technical limitations and warnings
+
+- No validated ROM has been produced.
+- The current C code has not been confirmed to compile with SGDK or run in MDemo/an emulator.
+- SGDK toolchain availability has not been established. Check before claiming a build.
+- The current camera is a text-prototype camera, not a VDP tilemap scrolling implementation.
+- Current collisions are coarse cell/proximity checks, not proper sprite hitboxes.
+- Do not claim features are complete until compiled and tested.
+- Avoid adding resource declarations that point to nonexistent art files.
+- Keep writes to the same GitHub file sequential; fetch the latest SHA before updating.
+
+## Last known source commits
+
+- src/main.c scrolling-camera/world-coordinate foundation: dfc5c0ba6a8c36ad66844ab7caa1a8e760dca464
+- docs/FIRST_LEVEL.md camera status note: 6c6ce8e634e3dd8a2b7c4f5a01a57e18f5a36565
+- Earlier Z TV code: 8269ad2dd9c01a2203fb9191ac52ed23e20cb79d
+- Earlier first-level Z monitor placement note: 735abba568194c738a38e7c0fa200bde15b9347d
+
+## Next implementation step
+
+Build the first raised platform into the current prototype, then add reliable vertical collision against it while preserving the continuous safe floor. Keep the platform coordinates in world space and render them relative to the camera. After that, add a deliberate floor gap, fall/death handling and a checkpoint. Only then replace text rendering with SGDK tilemaps/sprites.
+
+## Minimum playable slice acceptance criteria
+
+- Scrolling camera following FOREST.
+- Continuous ground plus at least one raised platform and one gap.
+- Acceleration, braking, jump and spring launch.
+- One collectible type and visible counter.
+- One enemy with clear hit response and a safe Tiger Kick test opportunity.
+- Checkpoint, stage-clear trigger and restart without emulator reset.
+- SGDK build succeeds and ROM boots in an emulator before calling the slice playable.
