@@ -6,7 +6,11 @@ An original high-speed action platformer for Sega Mega Drive / Genesis, written 
 
 You play as **FOREST**, a stylish orange cartoon tiger in red sneakers. Race through forests, jungles, waterfalls and ancient ruins, build momentum, jump across hazards, launch from springs, collect energy orbs, use the Claw Spin and unleash the signature speed-powered Tiger Kick.
 
-The first planned boss is **ZLOVATNIK (ЗЛОВАТНИК)**, based directly on the user's supplied reference: a battered gray quilted cotton-mattress character with patches, tears, mismatched eyes, a red nose and a grumpy expression. Preserve this silhouette and personality when creating the original 16-bit boss sprite; do not redesign it as a generic robot or creature.\n\nThe design takes broad inspiration from classic 16-bit mascot platformers: momentum-based movement, branching routes, secrets, collectibles, stage themes and memorable bosses. All characters, art, music, enemies, layouts and branding are original to FOREST KILLER.
+The story satirizes a fictional propaganda-and-militarist faction, including vatnik- and Z-themed caricature enemies. Its target is pro-war propaganda and authoritarian ideology, not people based on nationality or ethnicity.
+
+The first planned boss is **ZLOVATNIK (ЗЛОВАТНИК)**, based directly on the supplied reference: a battered gray quilted cotton-mattress character with patches, tears, mismatched eyes, a red nose and a grumpy expression. Preserve this silhouette and personality when creating the original 16-bit boss sprite; do not redesign it as a generic robot or creature.
+
+The design takes broad inspiration from classic 16-bit mascot platformers: momentum-based movement, branching routes, secrets, collectibles, stage themes and memorable bosses. All characters, art, music, enemies, layouts and branding are original to FOREST KILLER.
 
 ## Current prototype
 
