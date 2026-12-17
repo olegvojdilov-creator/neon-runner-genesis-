@@ -49,6 +49,15 @@ Keep controls simple and consistent. Advanced moves should add depth without mak
 
 The forest is threatened by a fictional propaganda-and-militarist faction: vatnik- and Z-themed caricature enemies, propaganda constructs, patrol machines and larger guardians. FOREST fights the faction's authoritarian, pro-war ideology and its machinery of intimidation—not people for their nationality, ethnicity or ordinary background. Enemy designs should satirize propaganda, militarism and blind obedience. FOREST defeats threats with jumps, the Claw Spin and the speed-gated Tiger Kick. Combat stays quick, readable and cartoonish.
 
+## First enemy trio: ZLOVATNIK's small minions
+
+The first approved small-enemy concepts are:
+1. **VATANCHIK (ВАТАНЧИК)** — a squat bundle of worn gray quilted clothing with tiny legs. It shuffles forward and makes a short head-first bump. A basic enemy defeated by one clean attack.
+2. **VATNY KOLOBOK (ВАТНЫЙ КОЛОБОК)** — a lump of old mattress stuffing and quilted fabric that curls into a roll and rushes along the ground. The player can jump over it or counterattack when it uncurls.
+3. **LOUDSPEAKER (ГРОМКОГОВОРИТЕЛЬ)** — a small padded minion carrying an oversized megaphone. It emits a slow, clearly telegraphed propaganda-cloud puff that travels toward FOREST. The puff is a dodgeable projectile, not a persistent screen-covering effect.
+
+All three should read as fictional, exaggerated propaganda minions through their shabby quilted materials and absurd props. Keep them small, expressive and visually distinct from ZLOVATNIK. The fourth proposed shield-bearer is not part of the approved initial trio and remains optional for later.
+
 ## First boss: ZLOVATNIK (ЗЛОВАТНИК)
 
 ZLOVATNIK is the first boss planned for FOREST KILLER. The user's supplied reference image is the primary visual concept and must guide the game sprite. Preserve its defining features: an old gray quilted cotton-mattress body, visible patches and tears, worn fabric, mismatched gray and purple eyes, a red nose, a grumpy mouth, and oversized padded lower body/feet. Translate the reference into original Mega Drive-era pixel art without replacing its identity with a generic monster or robot.
