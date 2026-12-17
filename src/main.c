@@ -540,7 +540,7 @@ static void updateVertical(u16 joy)
     bool overGap = isOverGap(px);
     /* The anchor is at the feet; surface rows are 8px above sprite anchor. */
     const s32 platformY = ((s32)PLATFORM_ROW * 8 - 8) * FIX_ONE;
-    const s32 floorY = ((s32)FLOOR_ROW * 8 - 8) * FIX_ONE;
+    const s32 floorY = (s32)PLAYER_ROW * 8 * FIX_ONE;
     const s32 ceilingY = (s32)7 * 8 * FIX_ONE;
 
     /* Walking off a platform or solid ground starts a real pixel-space fall. */
