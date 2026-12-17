@@ -4,12 +4,12 @@ This is the implementation checklist for moving from the current text-only proto
 
 ## Current asset status
 
-- DRIVER's visual identity and sprite-sheet requirements are documented in DRIVER_SPRITE_SPEC.md.
+- FOREST's visual identity and sprite-sheet requirements are documented in FOREST_SPRITE_SPEC.md.
 - The current C prototype still uses text characters as placeholders.
 - No production PNG, .res file, generated resource header, or validated ROM is present yet.
 - Do not add a resource declaration that references a missing PNG; ResComp must be able to resolve every referenced asset.
 
-## DRIVER sprite pipeline
+## FOREST sprite pipeline
 
 1. Draw a 128×128 PNG sheet: 4 columns × 4 rows, each frame 32×32.
 2. Keep the background transparent and use no more than 15 visible colors plus transparency.
@@ -47,7 +47,7 @@ Upstream header: https://github.com/Stephane-D/SGDK/blob/master/inc/vdp_tile.h
 Implementation order:
 1. Create a small original tileset: grass top, soil, empty/sky, spring, orb and simple hazard.
 2. Create a short fixed-width test map and load it to BG_A.
-3. Add a camera offset based on DRIVER's world X coordinate.
+3. Add a camera offset based on FOREST's world X coordinate.
 4. Scroll the background plane and update the visible map columns as the camera advances.
 5. Add BG_B parallax scenery only after collision and foreground scrolling are reliable.
 
@@ -63,7 +63,7 @@ Implementation order:
 
 - [ ] ResComp successfully compiles the resource file.
 - [ ] Sprite definition is present in the generated header.
-- [ ] DRIVER appears with correct palette and transparent background.
+- [ ] FOREST appears with correct palette and transparent background.
 - [ ] Idle/run/jump animations switch correctly.
 - [ ] Sprite remains within visible hardware limits.
 - [ ] First tilemap renders without corrupt tiles.
