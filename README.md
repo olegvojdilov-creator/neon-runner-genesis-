@@ -4,7 +4,7 @@ An original high-speed action platformer for Sega Mega Drive / Genesis, written 
 
 ## Game concept
 
-You play as **FOREST**, a stylish orange cartoon tiger in red sneakers. Race through forests, jungles, waterfalls and ancient ruins, build momentum, jump across hazards, launch from springs, collect energy orbs and defeat hostile creatures with a spinning claw attack.
+You play as **FOREST**, a stylish orange cartoon tiger in red sneakers. Race through forests, jungles, waterfalls and ancient ruins, build momentum, jump across hazards, launch from springs, collect energy orbs, use the Claw Spin and unleash the signature speed-powered Tiger Kick.
 
 The design takes broad inspiration from classic 16-bit mascot platformers: momentum-based movement, branching routes, secrets, collectibles, stage themes and memorable bosses. All characters, art, music, enemies, layouts and branding are original to FOREST KILLER.
 
@@ -17,7 +17,7 @@ The C prototype currently contains:
 - A timed close-range spin attack
 - A moving enemy and lives/restart logic
 
-The current prototype still draws text placeholders. It is not yet a finished scrolling platformer and has not been compiled or tested in an emulator.
+Tiger Kick is a planned signature mechanic and is not implemented in the current prototype. The current prototype still draws text placeholders. It is not yet a finished scrolling platformer and has not been compiled or tested in an emulator.
 
 ## First campaign plan
 
@@ -50,6 +50,7 @@ See [the full design direction](docs/DESIGN.md), [the first level blueprint](doc
 | D-pad Left / Right | Accelerate left / right |
 | D-pad Up or A | Jump |
 | B or C | Claw Spin |
+| Down + B while moving fast | Tiger Kick (planned; not implemented yet) |
 | Start | Restart after game over |
 
 ## Repository layout
