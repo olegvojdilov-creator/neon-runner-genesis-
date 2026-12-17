@@ -47,7 +47,7 @@ Keep controls simple and consistent. Advanced moves should add depth without mak
 
 ## Enemies and combat
 
-The forest is threatened by hostile wildlife corrupted by machinery, patrol robots and larger guardians. FOREST defeats threats with jumps, the Claw Spin and the speed-gated Tiger Kick. Combat should be quick, readable and integrated into movement, not turn the game into a slow beat-'em-up.
+The forest is threatened by a fictional propaganda-and-militarist faction: vatnik- and Z-themed caricature enemies, propaganda constructs, patrol machines and larger guardians. FOREST fights the faction's authoritarian, pro-war ideology and its machinery of intimidation—not people for their nationality, ethnicity or ordinary background. Enemy designs should satirize propaganda, militarism and blind obedience. FOREST defeats threats with jumps, the Claw Spin and the speed-gated Tiger Kick. Combat stays quick, readable and cartoonish.
 
 ## First boss: ZLOVATNIK (ЗЛОВАТНИК)
 
@@ -57,7 +57,7 @@ Boss behavior, arena, attack phases and exact stage placement remain to be desig
 
 ## World and tone
 
-A colorful adventure through forests, jungles, waterways, ancient ruins and industrial hideouts. The tone is energetic, mischievous and adventurous, with cartoon action rather than realistic violence.
+A colorful anti-propaganda satire set across forests, jungles, waterways, ancient ruins and industrial hideouts. The tone is energetic, mischievous and anti-authoritarian, with cartoon action rather than realistic violence. The story's target is the propaganda machine, militarism and coercive ideology—not Russian people or any nationality as a whole.
 
 ## Zone plan
 
