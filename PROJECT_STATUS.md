@@ -51,8 +51,9 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 - Test route length is 120 character columns.
 - Rendering still uses text characters; the floor is drawn as a text line with a deliberate gap.
 - One text-rendered raised platform spans world columns 42–54 at row 18; descending player motion can land on its top.
-- A ground gap spans world columns 68–75. The floor is omitted there; falling beyond the safety threshold costs a life and respawns FOREST at the start. This is coarse prototype collision, not final physics.
-- No checkpoint, stage-clear trigger, real sprite/tilemap art or final level yet.
+- A ground gap spans world columns 68–75. The floor is omitted there; falling beyond the safety threshold costs a life. This is coarse prototype collision, not final physics.
+- A checkpoint marker at world column 60 activates when FOREST reaches it while grounded. After activation, a fall respawns FOREST at column 60 and resets the patrol enemy; lives are still deducted. This is implemented but not emulator-tested.
+- No stage-clear trigger, real sprite/tilemap art or final level yet.
 
 ### Documentation
 - docs/DESIGN.md — game direction and campaign.
@@ -84,7 +85,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 
 ## Next implementation step
 
-Add a checkpoint and stage-clear trigger, then test/tune the gap and platform physics in an SGDK build and emulator. Only then replace text rendering with SGDK tilemaps/sprites.
+Add a stage-clear trigger, then test/tune the checkpoint, gap and platform physics in an SGDK build and emulator. Only then replace text rendering with SGDK tilemaps/sprites.
 
 ## Minimum playable slice acceptance criteria
 
