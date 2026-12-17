@@ -154,20 +154,40 @@ static void initGraphics(void)
     PAL_setColor(17, RGB24_TO_VDPCOLOR(0xA8E858));
     PAL_setColor(18, RGB24_TO_VDPCOLOR(0xE0B878));
 
-    VDP_fillTileData(0x11, GFX_BASE + T_SKY, 1, TRUE);
-    VDP_fillTileData(0x22, GFX_BASE + T_CANOPY, 1, TRUE);
-    VDP_fillTileData(0x44, GFX_BASE + T_TRUNK, 1, TRUE);
-    VDP_fillTileData(0x33, GFX_BASE + T_GRASS, 1, TRUE);
-    VDP_fillTileData(0x55, GFX_BASE + T_SOIL, 1, TRUE);
-    VDP_fillTileData(0x66, GFX_BASE + T_TIGER, 1, TRUE);
-    VDP_fillTileData(0x77, GFX_BASE + T_STRIPE, 1, TRUE);
-    VDP_fillTileData(0x88, GFX_BASE + T_MUZZLE, 1, TRUE);
-    VDP_fillTileData(0x99, GFX_BASE + T_SHOE, 1, TRUE);
-    VDP_fillTileData(0xAA, GFX_BASE + T_ORB, 1, TRUE);
-    VDP_fillTileData(0xBB, GFX_BASE + T_TV, 1, TRUE);
-    VDP_fillTileData(0xCC, GFX_BASE + T_TVSCREEN, 1, TRUE);
-    VDP_fillTileData(0xDD, GFX_BASE + T_ENEMY, 1, TRUE);
-    VDP_fillTileData(0xEE, GFX_BASE + T_SPRING, 1, TRUE);
+    /* Hand-authored 8x8 4bpp pixel tiles. Each row packs eight color nibbles. */
+    static const u32 art[T_SPRING + 1][8] =
+    {
+        /* Sky */
+        {0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111},
+        /* Layered leafy canopy */
+        {0x00222200,0x02233220,0x22333322,0x23322332,0x22222222,0x22332222,0x23333222,0x22222222},
+        /* Tree trunk with bark grain */
+        {0x44444444,0x44454444,0x44454444,0x44444444,0x54444444,0x44444444,0x44454444,0x44444444},
+        /* Grass edge */
+        {0x33333333,0x23232323,0x33333333,0x33323333,0x33333333,0x33333333,0x33333333,0x33333333},
+        /* Earth with darker flecks */
+        {0x55555555,0x55545555,0x55555555,0x54555555,0x55555555,0x55555545,0x55555555,0x55555555},
+        /* FOREST orange body */
+        {0x00066000,0x00666660,0x06666666,0x06666666,0x00666660,0x00666600,0x00066000,0x00000000},
+        /* Black tiger stripes */
+        {0x00077000,0x00700700,0x07000070,0x07000070,0x00700700,0x00077000,0x00000000,0x00000000},
+        /* Cream muzzle / chest */
+        {0x00000000,0x00088000,0x00888800,0x08888880,0x00888800,0x00088000,0x00000000,0x00000000},
+        /* Red sneakers */
+        {0x00000000,0x00000000,0x00099000,0x00999990,0x09999990,0x09999900,0x00000000,0x00000000},
+        /* Golden energy orb */
+        {0x000AA000,0x00AAAA00,0x0AAAAAA0,0x0AAAAAA0,0x0AAAAAA0,0x00AAAA00,0x000AA000,0x00000000},
+        /* CRT cabinet */
+        {0x00BBBB00,0x0BBBBBB0,0xBB0000BB,0xBB0000BB,0xBBBBBBBB,0x0BBBBBB0,0x00B00B00,0x00000000},
+        /* Cyan screen with bright reflection */
+        {0x000CC000,0x00CCCC00,0x0CCCCCC0,0x0CCCCCC0,0x0CCCCCC0,0x00CCCC00,0x000CC000,0x00000000},
+        /* Small enemy silhouette */
+        {0x000DD000,0x00DDDDD0,0x0DD0DD00,0x0DDDDDD0,0x00DDDD00,0x000DD000,0x00D00D00,0x00000000},
+        /* Spring coils */
+        {0x000EE000,0x00E00E00,0x0EEEEEE0,0x00E00E00,0x0EEEEEE0,0x00E00E00,0x000EE000,0x00000000}
+    };
+    for (u16 t = 0; t <= T_SPRING; t++)
+        VDP_loadTileData(art[t], GFX_BASE + t, 1, DMA);
 }
 
 static void drawScene(void)
