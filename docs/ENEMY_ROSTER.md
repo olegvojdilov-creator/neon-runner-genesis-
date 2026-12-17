@@ -60,3 +60,14 @@ The previously suggested **VATNY SHIELD-BEARER** is on hold. It may be reconside
 ## Other proposed props — not yet approved
 
 A running wooden table enemy and a living vodka bottle enemy were discussed as possible comic enemies. They are not part of the approved initial enemy roster yet. Keep them out of the first playable slice unless explicitly promoted later.
+
+
+## Later enemy concept: WHITE-HELMET FOREMEN
+
+- **Status:** approved as an enemy idea for the wider game; not part of the initial trio and not yet assigned to Act 1.
+- **Look:** small cartoon human-like foremen in oversized white safety helmets, work jackets and boots. Give them bossy poses, exaggerated expressions and a distinct silhouette; avoid realistic uniforms or identifying insignia.
+- **Role:** mid-tier support/command mobs that make encounters more varied than the quilted minions.
+- **Possible behaviors (to prototype later):** point and whistle to call nearby minions, briefly direct a patrol, or toss a harmless-looking warning marker that becomes a clearly telegraphed hazard.
+- **Combat:** defeat them with the same readable, cartoonish attacks as other ordinary enemies. No realistic injury.
+- **Satirical target:** petty authoritarian bosses, coercive command culture and blind obedience—not workers, construction personnel or people based on nationality or identity.
+- **Open design decision:** exact attacks, health, placement and whether there are visual variants remain undecided.
