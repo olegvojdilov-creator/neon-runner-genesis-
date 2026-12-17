@@ -156,7 +156,7 @@ static void drawScene(void)
     VDP_drawText(checkpointActive ? "[C]" : " C ", CHECKPOINT_X - camera, FLOOR_ROW - 1);
 
     screenX = GATE_X - camera;
-    if (screenX >= 0 && screenX < SCREEN_COLS - 4)
+    if (screenX >= 1 && screenX <= SCREEN_COLS - 3)
     {
         VDP_drawText("|||", screenX, FLOOR_ROW - 1);
         VDP_drawText("GATE", screenX - 1, FLOOR_ROW - 2);
