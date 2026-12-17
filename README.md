@@ -43,15 +43,12 @@ See [the full design direction](docs/DESIGN.md), [the first level blueprint](doc
 
 ## Build
 
-1. Install SGDK and configure its environment as described in the [SGDK documentation](https://github.com/Stephane-D/SGDK/wiki/SGDK-Usage).
+1. Install SGDK and configure `GDK` (and on Windows, `GDK_WIN`) as described in the [SGDK setup guide](https://github.com/Stephane-D/SGDK/wiki/Setup-SGDK-basic).
 2. Open a terminal in the project root.
-3. Run the SGDK makefile:
+3. On Windows, run `build.bat`. On an environment with GNU make and the SGDK tools on `PATH`, run `make release`.
+4. For a debug build use `build.bat debug` or `make debug`. The SGDK build normally creates `out/rom.bin`.
 
-   ```sh
-   make -f "$GDK/makefile.gen"
-   ```
-
-4. The generated ROM is normally placed in the project's `out/` directory. The exact output depends on your SGDK version and configuration.
+See [docs/BUILDING.md](docs/BUILDING.md) for the full setup and validation notes.
 
 ## Controls
 
@@ -72,6 +69,7 @@ See [the full design direction](docs/DESIGN.md), [the first level blueprint](doc
 - `docs/FIRST_LEVEL.md` — Deep Green Forest Act 1 blueprint
 - `docs/DRIVER_SPRITE_SPEC.md` — production sprite sheet specification
 - `docs/SGDK_ASSET_PIPELINE.md` — SGDK sprite, tilemap and scrolling integration plan
+- `docs/BUILDING.md` — build setup and SGDK commands
 
 ## Status
 
