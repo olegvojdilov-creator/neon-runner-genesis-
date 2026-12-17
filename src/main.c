@@ -16,7 +16,6 @@
 #define PLAYER_MAX  37
 
 #define ENEMY_START 32
-#define SHOT_NONE   -1
 
 typedef struct
 {
@@ -88,7 +87,7 @@ static void resetGame(void)
     player.vy = 0;
     player.grounded = TRUE;
 
-    shot.x = SHOT_NONE;
+    shot.x = -1;
     shot.y = 0;
     shot.active = FALSE;
 
@@ -111,17 +110,11 @@ static void fireShot(void)
 
 static void updatePlayer(u16 joy)
 {
-    if (joy & BUTTON_LEFT)
-    {
-        if (player.x > PLAYER_MIN)
-            player.x--;
-    }
+    if ((joy & BUTTON_LEFT) && player.x > PLAYER_MIN)
+        player.x--;
 
-    if (joy & BUTTON_RIGHT)
-    {
-        if (player.x < PLAYER_MAX)
-            player.x++;
-    }
+    if ((joy & BUTTON_RIGHT) && player.x < PLAYER_MAX)
+        player.x++;
 
     if ((joy & (BUTTON_UP | BUTTON_A)) && player.grounded)
     {
@@ -184,7 +177,8 @@ static void updateEnemy(void)
 
     if (player.x == enemyX && player.y >= FLOOR_ROW - 2)
     {
-        lives--;
+        if (lives > 0)
+            lives--;
 
         if (lives == 0)
             gameOver = TRUE;
@@ -192,6 +186,8 @@ static void updateEnemy(void)
         {
             player.x = 4;
             player.y = PLAYER_ROW;
+            player.vy = 0;
+            player.grounded = TRUE;
         }
     }
 }
@@ -202,7 +198,7 @@ int main(bool hardReset)
 
     (void) hardReset;
 
-    VDP_setScreenWidth256();
+    /* Keep SGDK's default 320-pixel mode: the HUD uses 40 text columns. */
     VDP_setTextPlane(BG_A);
     VDP_setTextPalette(PAL0);
     VDP_setBackgroundColor(0);
