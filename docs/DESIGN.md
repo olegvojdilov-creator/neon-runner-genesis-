@@ -6,44 +6,96 @@
 - **Hero:** DRIVER, a stylish cartoon tiger
 - **Platform:** Sega Mega Drive / Genesis
 - **Genre:** Fast side-scrolling action platformer
-- **Gameplay reference:** The speed, momentum, exploration and stage-flow principles of classic 16-bit platformers such as Sonic 2 and Sonic 3.
+- **Design goal:** combine the strongest broad ideas of classic mascot platformers into one cohesive, original game.
 
-The reference is about broad gameplay feel only. FOREST KILLER must have its own characters, art, animations, enemies, music, interface, level layouts and visual identity. Do not copy Sonic characters, sprites, logos, music, distinctive level designs or other protected assets.
+The inspirations are genre-level principles: momentum-based movement, readable platforming, branching exploration, satisfying collectibles, expressive animation, memorable stage themes, secrets, and boss encounters. FOREST KILLER has its own characters, art, animations, enemies, music, interface, level layouts and visual identity. Do not copy Sonic characters, sprites, logos, music, distinctive level designs or other protected assets.
 
 ## Hero: DRIVER
 
-DRIVER is an energetic, cheeky cartoon tiger. Current visual direction:
+DRIVER is an energetic, cheeky cartoon tiger:
 - bright orange fur with clear black stripes
 - expressive eyes and a confident grin
 - oversized red sneakers
-- gloves suitable for close-range attacks
-- a bold, readable silhouette that works at Mega Drive sprite resolution
+- gloves for close-range attacks
+- a bold silhouette readable at small Mega Drive sprite sizes
 
-These are working design choices and can be refined before final sprite production.
+### Signature moves
+
+1. **Tiger Dash:** build speed by running; momentum carries through the stage.
+2. **Pounce:** a responsive jump with limited air steering.
+3. **Claw Spin:** a compact spinning attack that can break certain enemies and obstacles.
+4. **Spring Launch:** bounce pads launch DRIVER onto high routes.
+5. **Charge Burst:** a short ground charge that releases into a fast burst; unlock/tune only after the basic movement feels good.
+
+Keep controls simple and consistent. Advanced moves should add depth without making the basic run-and-jump difficult to learn.
+
+## Core gameplay pillars
+
+- **Speed with control:** acceleration, braking, momentum and terrain should feel satisfying rather than slippery.
+- **Two ways through a stage:** high-speed routes reward confident play; lower routes offer safer platforming, collectibles and secrets.
+- **Readable action:** hazards have clear silhouettes and telegraphs; attacks and collisions communicate cleanly.
+- **Rewarding exploration:** energy orbs, hidden rooms, alternate paths and checkpoints encourage replay.
+- **Strong stage identity:** each zone introduces a small number of new visual and gameplay ideas.
+- **Arcade replayability:** optional time targets, score bonuses and secrets reward mastery without blocking completion.
+
+## Collectibles and survival
+
+- **Energy Orbs:** common collectibles used for score and stage rewards.
+- **Wild Tokens:** rarer hidden items that unlock bonus challenges.
+- **Heart/Shield pickups:** temporary protection or an extra hit, tuned for fair difficulty.
+- Avoid punishing players for experimenting; checkpoints should keep retries brisk.
+
+## Enemies and combat
+
+The forest is threatened by hostile wildlife corrupted by machinery, patrol robots and larger guardians. DRIVER defeats threats with jumps and the Claw Spin. Combat should be quick, readable and integrated into movement, not turn the game into a slow beat-'em-up.
 
 ## World and tone
 
-The adventure takes place in forests, dense jungle paths, ancient overgrown ruins and other wild environments. The tone is colorful, adventurous and mischievous, with lively action rather than realistic violence.
+A colorful adventure through forests, jungles, waterways, ancient ruins and industrial hideouts. The tone is energetic, mischievous and adventurous, with cartoon action rather than realistic violence.
 
-## Core gameplay feel
+## Zone plan
 
-- **Acceleration and momentum:** DRIVER builds speed while running; movement should feel weighty and responsive.
-- **Slopes and terrain:** downhill runs build speed, while uphill sections challenge momentum.
-- **Jumping:** responsive jumps with enough airtime to clear gaps and reach alternate routes.
-- **Speed routes and exploration:** wide paths reward fast play, while branching paths, secrets and collectibles reward curiosity.
-- **Springs and launchers:** bounce pads and ramps create dramatic movement.
-- **Combat:** simple, readable attacks let DRIVER defeat hostile creatures, robots and other forest hazards.
-- **Fair hazards:** enemies and obstacles should be clearly telegraphed and avoid cheap hits.
+The initial campaign is planned as six original zones, each with two acts and a distinct boss or stage finale. Names and order can change as levels are built.
 
-## First level concept: DEEP GREEN FOREST
+1. **Deep Green Forest** — rolling paths, giant roots, streams, spring flowers and patrol bots.
+2. **Crystal Waterfall** — flowing water, slippery ledges, vertical climbs and hidden caves.
+3. **Dark Jungle** — dense canopy, moving vines, bioluminescent plants and ambush creatures.
+4. **Ancient Temple** — crumbling mechanisms, timed platforms, traps and secret chambers.
+5. **Ember Mountain** — hot vents, moving rock platforms and machinery built into the volcano.
+6. **Ironwood Fortress** — the enemy operation's stronghold, combining hazards from earlier zones for the final challenge.
 
-A bright, layered forest stage with rolling ground, giant roots, streams, waterfalls, wooden platforms, spring pads, collectible energy orbs, patrolling forest creatures and mechanical intruders. Include multiple routes so skilled players can maintain speed while explorers can discover secrets.
+## First level: DEEP GREEN FOREST — Act 1
 
-## Production milestones
+The opening stage teaches movement safely:
+- a broad, low-risk opening stretch for acceleration
+- gentle slopes to teach momentum
+- a gap with a clear jump tutorial
+- a spring that launches to an optional upper route
+- a few energy orb trails that guide the player
+- one simple enemy encounter that teaches the Claw Spin
+- a checkpoint before a short finale
 
-1. **Playable movement prototype:** acceleration, braking, jumping, attack and basic enemy collision.
-2. **Movement pass:** tune momentum, slopes, friction, jump arcs and camera behavior.
-3. **Art pass:** create original DRIVER, enemy, environment and effects sprites with Mega Drive-friendly palettes.
-4. **Level pass:** build the first forest stage with scrolling, branching routes, checkpoints and secrets.
-5. **Audio pass:** compose original chiptune music and sound effects.
-6. **ROM validation:** compile with SGDK and test in an emulator; do not call the ROM complete until it has actually been built and tested.
+The first level should feel fun at low speed and become exciting when replayed at full speed. Do not fill every screen with hazards.
+
+## Visual and audio direction
+
+- Original chunky pixel art designed for Mega Drive hardware constraints.
+- Bright layered environments, parallax scenery and strong foreground/background separation.
+- Distinct animation poses for idle, run, skid, jump, fall, spin attack, spring launch, hurt and victory.
+- Original chiptune soundtrack with a memorable motif for each zone.
+- Original sound effects for acceleration cues, collectibles, springs, attacks, damage and boss tells.
+
+## Production order
+
+1. **Movement prototype:** tune acceleration, braking, jump arc, air control and spring launch.
+2. **Core loop:** add collectibles, one enemy type, damage/recovery and a checkpoint.
+3. **Camera and stage:** scrolling camera, solid platforms, gaps and a small branching route.
+4. **Art pass:** DRIVER sprite sheet, enemy sprites, tiles and hardware-friendly palettes.
+5. **Combat and progression:** Claw Spin, pickups, score, stage clear and boss prototype.
+6. **Content:** build the remaining zones one at a time, reusing systems rather than copying layouts.
+7. **Audio and polish:** original music, sound effects, animation timing and difficulty tuning.
+8. **ROM validation:** compile with SGDK and test on an emulator and, if possible, real hardware. Never call a ROM complete until it has actually been built and tested.
+
+## Technical truth
+
+The repository currently contains an early text-based C prototype. It is not yet a finished game, and no validated ROM has been produced. Treat each milestone as complete only after building and testing it.
