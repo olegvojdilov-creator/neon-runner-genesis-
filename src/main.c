@@ -1,14 +1,13 @@
 #include <genesis.h>
 
 /*
- * FOREST KILLER — movement prototype
+ * FOREST KILLER — core gameplay prototype
  * Hero: DRIVER, the cartoon tiger
- * Target: Sega Mega Drive / Genesis
- * SDK: SGDK
+ * Target: Sega Mega Drive / Genesis (SGDK)
  *
- * This milestone uses text characters as temporary placeholders.
- * It tests acceleration, momentum, jumping and a spring launcher before
- * custom sprite and tile resources are added.
+ * Text characters are temporary placeholders. This prototype exercises
+ * momentum, jumping, a spring launcher, collectible energy orbs and a
+ * close-range spin attack before the sprite/tilemap production pass.
  */
 
 #define SCREEN_COLS 40
@@ -19,38 +18,40 @@
 #define ENEMY_START 32
 #define SPRING_X    20
 
-/* Horizontal position and velocity use 1/8 character-cell units. */
 #define MOVE_ACCEL  1
 #define MAX_SPEED   12
 #define FRICTION    1
 
-#define GRAVITY       1
-#define JUMP_VELOCITY (-5)
+#define GRAVITY          1
+#define JUMP_VELOCITY   (-5)
 #define SPRING_VELOCITY (-8)
+
+#define ORB_COUNT       6
+#define SPIN_DURATION  12
+#define SPIN_RANGE      2
 
 typedef struct
 {
-    s16 x;
+    s16 x;       /* Horizontal position in 1/8 character-cell units. */
     s16 vx;
     s16 y;
     s16 vy;
     bool grounded;
 } Player;
 
-typedef struct
-{
-    s16 x;
-    s16 y;
-    bool active;
-} Shot;
-
 static Player player;
-static Shot shot;
 static s16 enemyX;
 static s16 enemyDirection;
 static u16 score;
 static u16 lives;
+static u16 orbCount;
 static bool gameOver;
+static bool spinActive;
+static u8 spinTimer;
+static u16 previousJoy;
+
+static const s16 orbPositions[ORB_COUNT] = {8, 11, 14, 25, 28, 35};
+static bool orbActive[ORB_COUNT];
 
 static s16 playerColumn(void)
 {
@@ -74,9 +75,11 @@ static void drawScene(void)
     VDP_clearPlane(BG_B, TRUE);
 
     VDP_drawText("FOREST KILLER", 13, 1);
-    VDP_drawText("DRIVER: LEFT/RIGHT  JUMP: UP/A  ATTACK: B/C", 0, 3);
-    VDP_drawText("SCORE:", 2, 5);
-    drawNumber(score, 9, 5);
+    VDP_drawText("MOVE: LEFT/RIGHT  JUMP: UP/A  SPIN: B/C", 0, 3);
+    VDP_drawText("SCORE:", 1, 5);
+    drawNumber(score, 8, 5);
+    VDP_drawText("ORBS:", 17, 5);
+    drawNumber(orbCount, 23, 5);
     VDP_drawText("LIVES:", 29, 5);
     drawNumber(lives, 36, 5);
 
@@ -85,13 +88,16 @@ static void drawScene(void)
     line[SCREEN_COLS] = 0;
     VDP_drawText(line, 0, FLOOR_ROW);
 
-    /* Temporary markers: D = DRIVER, ^ = spring, X = enemy. */
     VDP_drawText("^", SPRING_X, FLOOR_ROW - 1);
-    VDP_drawText("D", px, player.y);
-    VDP_drawText("X", enemyX, FLOOR_ROW - 1);
 
-    if (shot.active)
-        VDP_drawText("-", shot.x, shot.y);
+    for (i = 0; i < ORB_COUNT; i++)
+    {
+        if (orbActive[i])
+            VDP_drawText("*", orbPositions[i], FLOOR_ROW - 1);
+    }
+
+    VDP_drawText(spinActive ? "@" : "D", px, player.y);
+    VDP_drawText("X", enemyX, FLOOR_ROW - 1);
 
     if (gameOver)
     {
@@ -102,31 +108,27 @@ static void drawScene(void)
 
 static void resetGame(void)
 {
+    u16 i;
+
     player.x = 4 * 8;
     player.vx = 0;
     player.y = PLAYER_ROW;
     player.vy = 0;
     player.grounded = TRUE;
 
-    shot.x = -1;
-    shot.y = 0;
-    shot.active = FALSE;
-
     enemyX = ENEMY_START;
     enemyDirection = -1;
+
     score = 0;
     lives = 3;
+    orbCount = 0;
     gameOver = FALSE;
-}
+    spinActive = FALSE;
+    spinTimer = 0;
+    previousJoy = 0;
 
-static void fireShot(void)
-{
-    if (!shot.active)
-    {
-        shot.active = TRUE;
-        shot.x = playerColumn() + 1;
-        shot.y = player.y;
-    }
+    for (i = 0; i < ORB_COUNT; i++)
+        orbActive[i] = TRUE;
 }
 
 static void updateHorizontal(u16 joy)
@@ -145,7 +147,6 @@ static void updateHorizontal(u16 joy)
     }
     else
     {
-        /* Friction gradually removes momentum when no direction is held. */
         if (player.vx > 0)
         {
             player.vx -= FRICTION;
@@ -165,12 +166,14 @@ static void updateHorizontal(u16 joy)
     if (player.x < PLAYER_MIN * 8)
     {
         player.x = PLAYER_MIN * 8;
-        player.vx = 0;
+        if (player.vx < 0)
+            player.vx = 0;
     }
     else if (player.x > PLAYER_MAX * 8)
     {
         player.x = PLAYER_MAX * 8;
-        player.vx = 0;
+        if (player.vx > 0)
+            player.vx = 0;
     }
 }
 
@@ -194,24 +197,16 @@ static void updateVertical(u16 joy)
             player.y = PLAYER_ROW;
             player.vy = 0;
             player.grounded = TRUE;
-
-            /* Landing on the spring launches DRIVER high into the air. */
-            if (playerColumn() == SPRING_X)
-            {
-                player.vy = SPRING_VELOCITY;
-                player.grounded = FALSE;
-            }
         }
     }
 
-    /* A grounded player standing on the spring is launched immediately. */
+    /* A grounded player touching the spring is launched automatically. */
     if (player.grounded && playerColumn() == SPRING_X)
     {
         player.vy = SPRING_VELOCITY;
         player.grounded = FALSE;
     }
 
-    /* Keep the prototype playfield bounded vertically. */
     if (player.y < 7)
     {
         player.y = 7;
@@ -220,34 +215,46 @@ static void updateVertical(u16 joy)
     }
 }
 
+static void updateAttack(u16 joy)
+{
+    bool attackNow = (joy & (BUTTON_B | BUTTON_C)) != 0;
+    bool attackWasHeld = (previousJoy & (BUTTON_B | BUTTON_C)) != 0;
+
+    if (attackNow && !attackWasHeld)
+    {
+        spinActive = TRUE;
+        spinTimer = SPIN_DURATION;
+    }
+
+    if (spinTimer > 0)
+    {
+        spinTimer--;
+        if (spinTimer == 0)
+            spinActive = FALSE;
+    }
+}
+
 static void updatePlayer(u16 joy)
 {
     updateHorizontal(joy);
     updateVertical(joy);
-
-    if (joy & (BUTTON_B | BUTTON_C))
-        fireShot();
+    updateAttack(joy);
 }
 
-static void updateShot(void)
+static void updateCollectibles(void)
 {
-    if (!shot.active)
-        return;
+    u16 i;
+    s16 px = playerColumn();
 
-    shot.x += 2;
-
-    if (shot.x >= SCREEN_COLS - 1)
+    for (i = 0; i < ORB_COUNT; i++)
     {
-        shot.active = FALSE;
-        return;
-    }
-
-    if (shot.y >= FLOOR_ROW - 2 &&
-        shot.x >= enemyX - 2 && shot.x <= enemyX + 2)
-    {
-        shot.active = FALSE;
-        enemyX = ENEMY_START;
-        score += 100;
+        if (orbActive[i] && px >= orbPositions[i] - 1 &&
+            px <= orbPositions[i] + 1 && player.y >= FLOOR_ROW - 3)
+        {
+            orbActive[i] = FALSE;
+            orbCount++;
+            score += 10;
+        }
     }
 }
 
@@ -257,20 +264,24 @@ static void damagePlayer(void)
         lives--;
 
     if (lives == 0)
-        gameOver = TRUE;
-    else
     {
-        player.x = 4 * 8;
-        player.vx = 0;
-        player.y = PLAYER_ROW;
-        player.vy = 0;
-        player.grounded = TRUE;
+        gameOver = TRUE;
+        return;
     }
+
+    player.x = 4 * 8;
+    player.vx = 0;
+    player.y = PLAYER_ROW;
+    player.vy = 0;
+    player.grounded = TRUE;
+    spinActive = FALSE;
+    spinTimer = 0;
 }
 
 static void updateEnemy(void)
 {
     s16 px = playerColumn();
+    s16 distance = px - enemyX;
 
     enemyX += enemyDirection;
 
@@ -279,8 +290,19 @@ static void updateEnemy(void)
     else if (enemyX >= SCREEN_COLS - 3)
         enemyDirection = -1;
 
-    if (px == enemyX && player.y >= FLOOR_ROW - 2)
+    distance = px - enemyX;
+    if (distance < 0)
+        distance = -distance;
+
+    if (distance <= SPIN_RANGE && spinActive)
+    {
+        enemyX = ENEMY_START;
+        score += 100;
+    }
+    else if (distance == 0 && player.y >= FLOOR_ROW - 2)
+    {
         damagePlayer();
+    }
 }
 
 int main(bool hardReset)
@@ -289,7 +311,6 @@ int main(bool hardReset)
 
     (void) hardReset;
 
-    /* Keep SGDK's default 320-pixel mode; the HUD uses 40 text columns. */
     VDP_setTextPlane(BG_A);
     VDP_setTextPalette(PAL0);
     VDP_setBackgroundColor(0);
@@ -303,17 +324,18 @@ int main(bool hardReset)
 
         if (gameOver)
         {
-            if (joy & BUTTON_START)
+            if ((joy & BUTTON_START) && !(previousJoy & BUTTON_START))
                 resetGame();
         }
         else
         {
             updatePlayer(joy);
-            updateShot();
+            updateCollectibles();
             updateEnemy();
         }
 
         drawScene();
+        previousJoy = joy;
         SYS_doVBlankProcess();
     }
 
