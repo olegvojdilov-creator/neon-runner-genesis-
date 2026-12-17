@@ -47,7 +47,7 @@ Keep controls simple and consistent. Advanced moves should add depth without mak
 
 ## Enemies and combat
 
-The forest is threatened by hostile wildlife corrupted by machinery, patrol robots and larger guardians. FOREST defeats threats with jumps and the Claw Spin. Combat should be quick, readable and integrated into movement, not turn the game into a slow beat-'em-up.
+The forest is threatened by hostile wildlife corrupted by machinery, patrol robots and larger guardians. FOREST defeats threats with jumps, the Claw Spin and the speed-gated Tiger Kick. Combat should be quick, readable and integrated into movement, not turn the game into a slow beat-'em-up.
 
 ## World and tone
 
@@ -81,7 +81,7 @@ The first level should feel fun at low speed and become exciting when replayed a
 
 - Original chunky pixel art designed for Mega Drive hardware constraints.
 - Bright layered environments, parallax scenery and strong foreground/background separation.
-- Distinct animation poses for idle, run, skid, jump, fall, spin attack, spring launch, hurt and victory.
+- Distinct animation poses for idle, run, skid, jump, fall, spin attack, Tiger Kick wind-up/impact/recovery, spring launch, hurt and victory.
 - Original chiptune soundtrack with a memorable motif for each zone.
 - Original sound effects for acceleration cues, collectibles, springs, attacks, damage and boss tells.
 
