@@ -1,38 +1,49 @@
-# NEON RUNNER — Art & Gameplay Direction
+# FOREST KILLER — Art & Gameplay Direction
 
-## Visual direction
+## Game identity
 
-A colorful, fast 16-bit platform game inspired by the broad feel of classic 1990s console platformers:
-- saturated sky, grass, ocean and sunset palettes
-- readable chunky pixel-art silhouettes
-- curved hills, floating platforms, springs and collectible rings
-- expressive original hero animation and lively enemy designs
-- parallax scenery and upbeat chiptune-style original music
+- **Title:** FOREST KILLER
+- **Hero:** DRIVER, a stylish cartoon tiger
+- **Platform:** Sega Mega Drive / Genesis
+- **Genre:** Fast side-scrolling action platformer
+- **Gameplay reference:** The speed, momentum, exploration and stage-flow principles of classic 16-bit platformers such as Sonic 2 and Sonic 3.
 
-## Original identity
+The reference is about broad gameplay feel only. FOREST KILLER must have its own characters, art, animations, enemies, music, interface, level layouts and visual identity. Do not copy Sonic characters, sprites, logos, music, distinctive level designs or other protected assets.
 
-NEON RUNNER will have its own hero, world, enemies, symbols, level layouts, music and interface. It will not use Sonic, other copyrighted characters, copied sprites, logos, music, or recognizable level designs.
+## Hero: DRIVER
 
-Working hero concept: a small, agile runner with a teal-and-orange outfit, oversized trainers and a bright energy scarf. This is a placeholder concept and can be refined before sprite production.
+DRIVER is an energetic, cheeky cartoon tiger. Current visual direction:
+- bright orange fur with clear black stripes
+- expressive eyes and a confident grin
+- oversized red sneakers
+- gloves suitable for close-range attacks
+- a bold, readable silhouette that works at Mega Drive sprite resolution
 
-## Core feel
+These are working design choices and can be refined before final sprite production.
 
-- Acceleration matters: the player builds speed while running.
-- Momentum carries through gentle slopes.
-- Jump height and airtime should feel responsive.
-- Collectibles reward exploration and route mastery.
-- Springs and ramps create spectacular movement.
-- Hazards are readable and fair.
+## World and tone
 
-## First level concept: SUNRISE COAST
+The adventure takes place in forests, dense jungle paths, ancient overgrown ruins and other wild environments. The tone is colorful, adventurous and mischievous, with lively action rather than realistic violence.
 
-A bright coastal opening stage with rolling green ground, palm silhouettes, ocean in the distance, collectible energy orbs, simple patrol bots, spring pads and a short finish gate.
+## Core gameplay feel
+
+- **Acceleration and momentum:** DRIVER builds speed while running; movement should feel weighty and responsive.
+- **Slopes and terrain:** downhill runs build speed, while uphill sections challenge momentum.
+- **Jumping:** responsive jumps with enough airtime to clear gaps and reach alternate routes.
+- **Speed routes and exploration:** wide paths reward fast play, while branching paths, secrets and collectibles reward curiosity.
+- **Springs and launchers:** bounce pads and ramps create dramatic movement.
+- **Combat:** simple, readable attacks let DRIVER defeat hostile creatures, robots and other forest hazards.
+- **Fair hazards:** enemies and obstacles should be clearly telegraphed and avoid cheap hits.
+
+## First level concept: DEEP GREEN FOREST
+
+A bright, layered forest stage with rolling ground, giant roots, streams, waterfalls, wooden platforms, spring pads, collectible energy orbs, patrolling forest creatures and mechanical intruders. Include multiple routes so skilled players can maintain speed while explorers can discover secrets.
 
 ## Production milestones
 
-1. **Prototype:** movement, jumping, enemy collision and collectible logic.
-2. **Movement pass:** acceleration, friction, slope handling and momentum.
-3. **Art pass:** original player/enemy sprites, tiles and palettes.
-4. **Level pass:** Sunrise Coast tilemap, camera scrolling and checkpoints.
-5. **Audio pass:** original chiptune music and sound effects.
-6. **ROM validation:** compile with SGDK and test in an emulator.
+1. **Playable movement prototype:** acceleration, braking, jumping, attack and basic enemy collision.
+2. **Movement pass:** tune momentum, slopes, friction, jump arcs and camera behavior.
+3. **Art pass:** create original DRIVER, enemy, environment and effects sprites with Mega Drive-friendly palettes.
+4. **Level pass:** build the first forest stage with scrolling, branching routes, checkpoints and secrets.
+5. **Audio pass:** compose original chiptune music and sound effects.
+6. **ROM validation:** compile with SGDK and test in an emulator; do not call the ROM complete until it has actually been built and tested.
