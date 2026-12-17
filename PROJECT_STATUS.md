@@ -137,3 +137,12 @@ Set up an SGDK-enabled build environment, then build and boot the current Act 1 
 - Moved the compact score/lives HUD to BG_B; removed the PAD/X/VX diagnostics from the visible gameplay screen.
 - This is deliberately a coarse first graphics pass built from solid 8x8 color tiles, not the final detailed sprite art or production tileset. Next visual pass should replace the blocky character/object tiles with original pixel-art tiles and hardware sprites.
 - Build verification is running through GitHub Actions for commit `5133f5c9049dc037385668fe3ea2d799a9433686`.
+
+
+## First connected FOREST hardware sprite
+
+- Added a 32×32 4bpp pixel-art tiger sprite as 16 embedded tiles in `src/main.c`.
+- Loads the character tiles into VRAM separately from the BG tile set and draws FOREST through the Mega Drive hardware sprite table (`VDP_setSprite` / `VDP_updateSprites`).
+- Character screen position follows world position and camera offset; horizontal flip follows movement direction.
+- This replaces the previous four-tile player marker. It is a first single-pose integration test, not yet the full approved 8-frame spritesheet or running/jump/kick animation.
+- Build verification is triggered by this commit; emulator appearance and sprite palette still require user-side verification.
