@@ -218,14 +218,14 @@ static void drawScene(void)
 
     sx = SPRING_X - camera;
     if (sx >= 0 && sx < 40)
-            tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_SPRING);
+            tileAt((u16)sx, FLOOR_ROW - 2, PAL0, T_SPRING);
 
     for (i = 0; i < ORB_COUNT; i++)
         if (orbActive[i])
         {
             sx = orbPositions[i] - camera;
             if (sx >= 0 && sx < 40)
-                tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_ORB);
+                tileAt((u16)sx, FLOOR_ROW - 2, PAL0, T_ORB);
         }
 
     for (i = 0; i < TV_COUNT; i++)
@@ -234,30 +234,30 @@ static void drawScene(void)
             sx = tvPositions[i] - camera;
             if (sx >= 0 && sx < 39)
             {
-                tileAt((u16)sx, FLOOR_ROW - 3, PAL2, T_TV);
-                tileAt((u16)(sx + 1), FLOOR_ROW - 3, PAL2, T_TVSCREEN);
-                tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_TV);
+                tileAt((u16)sx, FLOOR_ROW - 3, PAL0, T_TV);
+                tileAt((u16)(sx + 1), FLOOR_ROW - 3, PAL0, T_TVSCREEN);
+                tileAt((u16)sx, FLOOR_ROW - 2, PAL0, T_TV);
             }
         }
 
     sx = enemyX - camera;
     if (sx >= 0 && sx < 40)
-        tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_ENEMY);
+        tileAt((u16)sx, FLOOR_ROW - 2, PAL0, T_ENEMY);
 
     sx = playerColumn() - camera;
     if (sx >= 0 && sx < 39)
     {
-        tileAt((u16)sx, player.y - 2, PAL1, T_TIGER);
-        tileAt((u16)(sx + 1), player.y - 2, PAL1, T_STRIPE);
-        tileAt((u16)sx, player.y - 1, PAL1, T_MUZZLE);
-        tileAt((u16)(sx + 1), player.y - 1, PAL1, T_SHOE);
+        tileAt((u16)sx, player.y - 2, PAL0, T_TIGER);
+        tileAt((u16)(sx + 1), player.y - 2, PAL0, T_STRIPE);
+        tileAt((u16)sx, player.y - 1, PAL0, T_MUZZLE);
+        tileAt((u16)(sx + 1), player.y - 1, PAL0, T_SHOE);
     }
 
     sx = GATE_X - camera;
     if (sx >= 0 && sx < 40)
     {
-        tileAt((u16)sx, FLOOR_ROW - 3, PAL2, T_TV);
-        tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_TVSCREEN);
+        tileAt((u16)sx, FLOOR_ROW - 3, PAL0, T_TV);
+        tileAt((u16)sx, FLOOR_ROW - 2, PAL0, T_TVSCREEN);
     }
 
     VDP_clearPlane(BG_B, TRUE);
