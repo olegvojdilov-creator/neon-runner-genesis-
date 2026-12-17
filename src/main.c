@@ -27,7 +27,7 @@
 #define PLATFORM_ROW   18
 #define GAP_START      68
 #define GAP_END        75
-#define FALL_LIMIT     (PLAYER_ROW + 6)
+#define FALL_LIMIT     ((PLAYER_ROW + 6) * 8)
 #define CHECKPOINT_X   60
 #define GATE_X         116
 
@@ -39,9 +39,9 @@
 #define FRICTION          32  /* 0.125 px/frame^2 */
 #define MAX_SPEED       (6L * FIX_ONE)
 
-#define GRAVITY          1
-#define JUMP_VELOCITY   (-5)
-#define SPRING_VELOCITY (-8)
+#define GRAVITY          48  /* 0.1875 px/frame^2, 8.8 fixed-point. */
+#define JUMP_VELOCITY   (-5L * FIX_ONE)
+#define SPRING_VELOCITY (-6L * FIX_ONE)
 
 #define ORB_COUNT       12
 #define TV_COUNT        8
@@ -56,8 +56,8 @@ typedef struct
 {
     s32 x;       /* Horizontal position, 8.8 fixed-point pixels. */
     s32 vx;      /* Horizontal velocity, 8.8 fixed-point pixels/frame. */
-    s16 y;       /* Vertical position remains in 8-pixel world rows in this pass. */
-    s16 vy;
+    s32 y;       /* Vertical position, 8.8 fixed-point world pixels. */
+    s32 vy;       /* Vertical velocity, 8.8 fixed-point pixels/frame. */
     bool grounded;
 } Player;
 
@@ -349,7 +349,7 @@ static void drawScene(void)
         static u8 animTick = 0;
         u16 frame = 0;
         s16 playerScreenX = (s16)((player.x >> FIX_SHIFT) - camera * 8 - 16);
-        s16 playerScreenY = player.y * 8 - 24;
+        s16 playerScreenY = (s16)((player.y >> FIX_SHIFT) - 24);
 
         if (kickActive) frame = 3;                 /* extended kick pose */
         else if (!player.grounded) frame = 2;     /* airborne tuck pose */
@@ -409,7 +409,7 @@ static void resetGame(void)
 
     player.x = (s32)checkpointX * 8 * FIX_ONE;
     player.vx = 0;
-    player.y = PLAYER_ROW;
+    player.y = (s32)PLAYER_ROW * 8 * FIX_ONE;
     player.vy = 0;
     player.grounded = TRUE;
 
@@ -496,28 +496,30 @@ static void updateHorizontal(u16 joy)
 
 static void updateVertical(u16 joy)
 {
-    s16 previousY = player.y;
+    s32 previousY = player.y;
     s16 px = playerColumn();
     bool jumpPressed = (joy & (BUTTON_UP | BUTTON_A)) != 0;
     bool jumpWasHeld = (previousJoy & (BUTTON_UP | BUTTON_A)) != 0;
     bool overGap = isOverGap(px);
+    const s32 platformY = (s32)PLATFORM_ROW * 8 * FIX_ONE;
+    const s32 floorY = (s32)PLAYER_ROW * 8 * FIX_ONE;
+    const s32 ceilingY = (s32)7 * 8 * FIX_ONE;
 
-    /* Leaving the raised platform edge starts a fall toward the ground below. */
-    if (player.grounded && player.y == PLATFORM_ROW &&
+    /* Walking off a platform or solid ground starts a real pixel-space fall. */
+    if (player.grounded && player.y == platformY &&
         (px < PLATFORM_START || px > PLATFORM_END))
     {
         player.grounded = FALSE;
         player.vy = 0;
     }
 
-    /* Leaving solid ground starts a fall; there is no invisible floor in the pit. */
     if (player.grounded && overGap)
     {
         player.grounded = FALSE;
         player.vy = 0;
     }
 
-    /* Jump is edge-triggered: holding the button cannot auto-hop on landing. */
+    /* Jump is edge-triggered; held input cannot auto-hop on landing. */
     if (player.grounded && jumpPressed && !jumpWasHeld)
     {
         player.vy = JUMP_VELOCITY;
@@ -526,48 +528,50 @@ static void updateVertical(u16 joy)
 
     if (!player.grounded)
     {
+        /* Integrate position before gravity, keeping sub-pixel precision. */
         player.y += player.vy;
         player.vy += GRAVITY;
 
-        /* Land on the raised platform only while descending through its top. */
-        if (player.vy > 0 && previousY < PLATFORM_ROW &&
-            player.y >= PLATFORM_ROW && px >= PLATFORM_START && px <= PLATFORM_END)
+        /* Swept top-surface test: land only while descending through it. */
+        if (player.vy > 0 && previousY <= platformY &&
+            player.y >= platformY && px >= PLATFORM_START && px <= PLATFORM_END)
         {
-            player.y = PLATFORM_ROW;
+            player.y = platformY;
             player.vy = 0;
             player.grounded = TRUE;
         }
-        /* Solid ground exists only outside the gap. */
-        else if (!overGap && player.y >= PLAYER_ROW)
+        else if (!overGap && player.vy > 0 &&
+                 previousY <= floorY && player.y >= floorY)
         {
-            player.y = PLAYER_ROW;
+            player.y = floorY;
             player.vy = 0;
             player.grounded = TRUE;
         }
-        else if (overGap && player.y > FALL_LIMIT)
+        else if (overGap && player.y > (s32)FALL_LIMIT * FIX_ONE)
         {
             damagePlayer();
             return;
         }
     }
 
-    /* Use a one-cell trigger window so high horizontal speed cannot skip it. */
+    /* Wide enough to collect the spring at maximum horizontal speed. */
     if (player.grounded)
     {
-        s16 springDistance = playerColumn() - SPRING_X;
-        if (springDistance < 0)
-            springDistance = -springDistance;
+        s32 springX = (s32)SPRING_X * 8 * FIX_ONE;
+        s32 dx = player.x - springX;
+        if (dx < 0) dx = -dx;
 
-        if (springDistance <= 1)
+        if (dx <= 12L * FIX_ONE)
         {
             player.vy = SPRING_VELOCITY;
             player.grounded = FALSE;
         }
     }
 
-    if (player.y < 7)
+    /* Keep the character inside the upper playfield. */
+    if (player.y < ceilingY)
     {
-        player.y = 7;
+        player.y = ceilingY;
         if (player.vy < 0)
             player.vy = 0;
     }
@@ -668,7 +672,7 @@ static void updateCollectibles(void)
     for (i = 0; i < ORB_COUNT; i++)
     {
         if (orbActive[i] && px >= orbPositions[i] - 1 &&
-            px <= orbPositions[i] + 1 && player.y >= FLOOR_ROW - 3)
+            px <= orbPositions[i] + 1 && player.y >= (s32)(FLOOR_ROW - 3) * 8 * FIX_ONE)
         {
             orbActive[i] = FALSE;
             orbCount++;
@@ -700,7 +704,7 @@ static void updateZTelevisions(void)
          * This text prototype uses proximity; sprite collision comes later.
          */
         if ((spinActive || kickActive) && distance <= 2 &&
-            player.y >= FLOOR_ROW - 4)
+            player.y >= (s32)(FLOOR_ROW - 4) * 8 * FIX_ONE)
         {
             tvActive[i] = FALSE;
             tvsBroken++;
@@ -714,7 +718,7 @@ static void updateZTelevisions(void)
             }
         }
         else if (!player.grounded && player.vy > 0 &&
-                 distance <= 1 && player.y >= PLAYER_ROW - 1)
+                 distance <= 1 && player.y >= (s32)(PLAYER_ROW - 1) * 8 * FIX_ONE)
         {
             tvActive[i] = FALSE;
             tvsBroken++;
@@ -737,7 +741,7 @@ static void damagePlayer(void)
 
     player.x = (s32)checkpointX * 8 * FIX_ONE;
     player.vx = 0;
-    player.y = PLAYER_ROW;
+    player.y = (s32)PLAYER_ROW * 8 * FIX_ONE;
     player.vy = 0;
     player.grounded = TRUE;
     spinActive = FALSE;
@@ -774,7 +778,7 @@ static void updateEnemy(void)
     if (distance < 0)
         distance = -distance;
 
-    if (kickActive && !kickHit && player.y >= FLOOR_ROW - 2 &&
+    if (kickActive && !kickHit && player.y >= (s32)(FLOOR_ROW - 2) * 8 * FIX_ONE &&
         ((enemyX - px) * kickDirection) >= 0 &&
         distance <= KICK_RANGE)
     {
