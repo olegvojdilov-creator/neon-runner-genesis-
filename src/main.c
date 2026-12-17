@@ -125,6 +125,8 @@ static void drawScene(void)
         s16 start = (screenX < 0) ? 0 : screenX;
         s16 end = screenX + (PLATFORM_END - PLATFORM_START);
         if (end >= SCREEN_COLS) end = SCREEN_COLS - 1;
+        for (i = 0; i < SCREEN_COLS; i++)
+            line[i] = ' ';
         for (i = start; i <= end; i++)
             line[i] = '#';
         line[SCREEN_COLS] = 0;
