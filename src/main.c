@@ -18,6 +18,9 @@
 #define CAMERA_LEAD 12
 #define ENEMY_START 32
 #define SPRING_X    20
+#define PLATFORM_START 42
+#define PLATFORM_END   54
+#define PLATFORM_ROW   18
 
 #define MOVE_ACCEL  1
 #define MAX_SPEED   12
@@ -114,6 +117,19 @@ static void drawScene(void)
         line[i] = '=';
     line[SCREEN_COLS] = 0;
     VDP_drawText(line, 0, FLOOR_ROW);
+
+    /* First raised platform: world-space span, camera-relative rendering. */
+    screenX = PLATFORM_START - camera;
+    if (screenX < SCREEN_COLS && screenX + (PLATFORM_END - PLATFORM_START) >= 0)
+    {
+        s16 start = (screenX < 0) ? 0 : screenX;
+        s16 end = screenX + (PLATFORM_END - PLATFORM_START);
+        if (end >= SCREEN_COLS) end = SCREEN_COLS - 1;
+        for (i = start; i <= end; i++)
+            line[i] = '#';
+        line[SCREEN_COLS] = 0;
+        VDP_drawText(line, 0, PLATFORM_ROW);
+    }
 
     VDP_drawText("^", SPRING_X - camera, FLOOR_ROW - 1);
 
