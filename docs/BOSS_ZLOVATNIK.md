@@ -36,7 +36,7 @@ A wide, flat forest clearing with solid ground, enough room to run up speed, and
 
 1. **Mattress Slam** — ZLOVATNIK raises his padded body, pauses briefly, then belly-flops onto the floor. A visible ground ripple travels outward. The player jumps over the ripple.
 2. **Stuffing Roll** — he curls into a lumpy roll and moves across the arena. The player jumps over him or avoids him by changing position.
-3. **Cotton Puff** — he shakes loose a cloud of stuffing that briefly obscures part of the arena. The cloud is a short-lived hazard, not a screen-filling unavoidable attack.
+3. **Propaganda Cloud** — ZLOVATNIK exhales a drifting cloud of dirty mattress cotton, mixed with absurd, distorted slogan fragments and propaganda-like visual noise. It briefly obscures part of the arena, then breaks apart and clears. The cloud is a short-lived, avoidable hazard—not a screen-filling unavoidable attack. The satire is aimed at propaganda itself.
 
 Every attack needs a clear wind-up pose and enough reaction time. Avoid random attack timing in the first version.
 
@@ -66,7 +66,7 @@ On defeat, ZLOVATNIK slumps into a harmless heap of old quilted fabric and loose
 - [ ] Create a boss sprite concept faithful to the supplied reference.
 - [ ] Define sprite dimensions and Mega Drive palette budget.
 - [ ] Draw idle, wind-up, slam, roll, stunned, hit and defeat poses.
-- [ ] Create ground-ripple and cotton-puff effects as separate assets.
+- [ ] Create ground-ripple and Propaganda Cloud effects as separate assets.
 - [ ] Implement attack telegraphs and collision windows.
 - [ ] Tune hit count and recovery duration through emulator playtesting.
 - [ ] Verify the fight is fair at both low and high player speed.
