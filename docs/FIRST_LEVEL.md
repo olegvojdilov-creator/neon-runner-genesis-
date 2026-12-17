@@ -35,6 +35,10 @@ The first real level is ready for an internal playtest when it has:
 - a checkpoint and a stage-clear trigger
 - a restart flow that does not require resetting the emulator
 
+## Current prototype layout implementation
+
+The code prototype now uses world-space horizontal positions and a camera offset that follows FOREST after a short lead distance. The test route is extended to 120 character columns, with collectible orbs and Z TVs distributed beyond the initial screen. This is a scrolling-camera foundation only: the floor is still text-rendered, and proper tilemap terrain, platform collision, checkpoint logic and stage-clear logic remain to be implemented and tested.
+
 ## Build and validation checklist
 
 - [ ] SGDK project builds without compiler errors.
