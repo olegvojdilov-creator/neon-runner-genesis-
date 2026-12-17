@@ -24,6 +24,7 @@
 #define GAP_START      68
 #define GAP_END        75
 #define FALL_LIMIT     (PLAYER_ROW + 6)
+#define CHECKPOINT_X   60
 
 #define MOVE_ACCEL  1
 #define MAX_SPEED   12
@@ -72,6 +73,8 @@ static bool orbActive[ORB_COUNT];
 static const s16 tvPositions[TV_COUNT] = {6, 16, 27, 35, 48, 63, 82, 104};
 static bool tvActive[TV_COUNT];
 static u16 tvsBroken;
+static bool checkpointActive;
+static s16 checkpointX;
 
 static void damagePlayer(void);
 
@@ -122,6 +125,7 @@ static void drawScene(void)
     drawNumber(lives, 36, 5);
     VDP_drawText("TV:", 1, 6);
     drawNumber(tvsBroken, 5, 6);
+    VDP_drawText(checkpointActive ? "CP: ON" : "CP: --", 12, 6);
 
     for (i = 0; i < SCREEN_COLS; i++)
     {
@@ -147,6 +151,7 @@ static void drawScene(void)
     }
 
     VDP_drawText("^", SPRING_X - camera, FLOOR_ROW - 1);
+    VDP_drawText(checkpointActive ? "[C]" : " C ", CHECKPOINT_X - camera, FLOOR_ROW - 1);
 
     for (i = 0; i < TV_COUNT; i++)
     {
@@ -187,7 +192,7 @@ static void resetGame(void)
 {
     u16 i;
 
-    player.x = 4 * 8;
+    player.x = checkpointX * 8;
     player.vx = 0;
     player.y = PLAYER_ROW;
     player.vy = 0;
@@ -215,6 +220,9 @@ static void resetGame(void)
     tvsBroken = 0;
     for (i = 0; i < TV_COUNT; i++)
         tvActive[i] = TRUE;
+
+    checkpointActive = FALSE;
+    checkpointX = 4;
 }
 
 static void updateHorizontal(u16 joy)
@@ -405,6 +413,17 @@ static void updatePlayer(u16 joy)
     updateAttack(joy);
 }
 
+static void updateCheckpoint(void)
+{
+    /* Activate once FOREST reaches the marker on the main ground route. */
+    if (!checkpointActive && player.grounded &&
+        playerColumn() >= CHECKPOINT_X)
+    {
+        checkpointActive = TRUE;
+        checkpointX = CHECKPOINT_X;
+    }
+}
+
 static void updateCollectibles(void)
 {
     u16 i;
@@ -490,6 +509,10 @@ static void damagePlayer(void)
     kickActive = FALSE;
     kickTimer = 0;
     kickHit = FALSE;
+    kickSuper = FALSE;
+    /* Restore the patrol to a predictable position after a fall. */
+    enemyX = ENEMY_START;
+    enemyDirection = -1;
 }
 
 static void updateEnemy(void)
@@ -558,6 +581,7 @@ int main(bool hardReset)
         else
         {
             updatePlayer(joy);
+            updateCheckpoint();
             updateCollectibles();
             updateEnemy();
             updateZTelevisions();
