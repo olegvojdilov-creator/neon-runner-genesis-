@@ -25,6 +25,7 @@
 #define GAP_END        75
 #define FALL_LIMIT     (PLAYER_ROW + 6)
 #define CHECKPOINT_X   60
+#define GATE_X         116
 
 #define MOVE_ACCEL  1
 #define MAX_SPEED   12
@@ -59,6 +60,7 @@ static u16 score;
 static u16 lives;
 static u16 orbCount;
 static bool gameOver;
+static bool stageClear;
 static bool spinActive;
 static u8 spinTimer;
 static bool kickActive;
@@ -153,6 +155,13 @@ static void drawScene(void)
     VDP_drawText("^", SPRING_X - camera, FLOOR_ROW - 1);
     VDP_drawText(checkpointActive ? "[C]" : " C ", CHECKPOINT_X - camera, FLOOR_ROW - 1);
 
+    screenX = GATE_X - camera;
+    if (screenX >= 0 && screenX < SCREEN_COLS - 4)
+    {
+        VDP_drawText("|||", screenX, FLOOR_ROW - 1);
+        VDP_drawText("GATE", screenX - 1, FLOOR_ROW - 2);
+    }
+
     for (i = 0; i < TV_COUNT; i++)
     {
         if (tvActive[i])
@@ -186,6 +195,13 @@ static void drawScene(void)
         VDP_drawText("GAME OVER", 16, 12);
         VDP_drawText("PRESS START TO PLAY AGAIN", 8, 14);
     }
+    else if (stageClear)
+    {
+        VDP_drawText("DEEP GREEN FOREST", 11, 10);
+        VDP_drawText("LEVEL CLEAR!", 14, 12);
+        VDP_drawText("FOREST REACHED THE GATE", 8, 14);
+        VDP_drawText("PRESS START TO PLAY AGAIN", 8, 16);
+    }
 }
 
 static void resetGame(void)
@@ -208,6 +224,7 @@ static void resetGame(void)
     lives = 3;
     orbCount = 0;
     gameOver = FALSE;
+    stageClear = FALSE;
     spinActive = FALSE;
     spinTimer = 0;
     kickActive = FALSE;
@@ -425,6 +442,20 @@ static void updateCheckpoint(void)
     }
 }
 
+static void updateStageClear(void)
+{
+    if (!stageClear && player.grounded && playerColumn() >= GATE_X)
+    {
+        stageClear = TRUE;
+        player.vx = 0;
+        player.vy = 0;
+        kickActive = FALSE;
+        spinActive = FALSE;
+        kickTimer = 0;
+        spinTimer = 0;
+    }
+}
+
 static void updateCollectibles(void)
 {
     u16 i;
@@ -574,7 +605,7 @@ int main(bool hardReset)
     {
         joy = JOY_readJoypad(JOY_1);
 
-        if (gameOver)
+        if (gameOver || stageClear)
         {
             if ((joy & BUTTON_START) && !(previousJoy & BUTTON_START))
                 resetGame();
@@ -583,9 +614,13 @@ int main(bool hardReset)
         {
             updatePlayer(joy);
             updateCheckpoint();
-            updateCollectibles();
-            updateEnemy();
-            updateZTelevisions();
+            updateStageClear();
+            if (!stageClear)
+            {
+                updateCollectibles();
+                updateEnemy();
+                updateZTelevisions();
+            }
         }
 
         drawScene();
