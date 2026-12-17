@@ -499,7 +499,7 @@ static void damagePlayer(void)
         return;
     }
 
-    player.x = 4 * 8;
+    player.x = checkpointX * 8;
     player.vx = 0;
     player.y = PLAYER_ROW;
     player.vy = 0;
