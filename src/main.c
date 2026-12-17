@@ -110,112 +110,164 @@ static void drawNumber(u16 value, u16 x, u16 y)
     VDP_drawText(text, x, y);
 }
 
+
+#define GFX_BASE TILE_USER_INDEX
+#define T_SKY 0
+#define T_CANOPY 1
+#define T_TRUNK 2
+#define T_GRASS 3
+#define T_SOIL 4
+#define T_TIGER 5
+#define T_STRIPE 6
+#define T_MUZZLE 7
+#define T_SHOE 8
+#define T_ORB 9
+#define T_TV 10
+#define T_TVSCREEN 11
+#define T_ENEMY 12
+#define T_SPRING 13
+
+static void tileAt(u16 x, u16 y, u16 pal, u16 tile)
+{
+    if (x < 40 && y < 28)
+        VDP_setTileMapXY(BG_A, TILE_ATTR_FULL(pal, TRUE, FALSE, FALSE, GFX_BASE + tile), x, y);
+}
+
+static void initGraphics(void)
+{
+    PAL_setColor(1, RGB24_TO_VDPCOLOR(0x70C8F8));
+    PAL_setColor(2, RGB24_TO_VDPCOLOR(0x168840));
+    PAL_setColor(3, RGB24_TO_VDPCOLOR(0x38B858));
+    PAL_setColor(4, RGB24_TO_VDPCOLOR(0x986038));
+    PAL_setColor(5, RGB24_TO_VDPCOLOR(0x684028));
+    PAL_setColor(6, RGB24_TO_VDPCOLOR(0xF87820));
+    PAL_setColor(7, RGB24_TO_VDPCOLOR(0x202028));
+    PAL_setColor(8, RGB24_TO_VDPCOLOR(0xF8E8D0));
+    PAL_setColor(9, RGB24_TO_VDPCOLOR(0xD84030));
+    PAL_setColor(10, RGB24_TO_VDPCOLOR(0xF8D830));
+    PAL_setColor(11, RGB24_TO_VDPCOLOR(0x405878));
+    PAL_setColor(12, RGB24_TO_VDPCOLOR(0x60D8F0));
+    PAL_setColor(13, RGB24_TO_VDPCOLOR(0xB8E8F8));
+    PAL_setColor(14, RGB24_TO_VDPCOLOR(0xD8D0B8));
+    PAL_setColor(15, RGB24_TO_VDPCOLOR(0xC84038));
+    PAL_setColor(16, RGB24_TO_VDPCOLOR(0xF8F8F8));
+    PAL_setColor(17, RGB24_TO_VDPCOLOR(0xA8E858));
+    PAL_setColor(18, RGB24_TO_VDPCOLOR(0xE0B878));
+
+    VDP_fillTileData(0x11, GFX_BASE + T_SKY, 1, TRUE);
+    VDP_fillTileData(0x22, GFX_BASE + T_CANOPY, 1, TRUE);
+    VDP_fillTileData(0x44, GFX_BASE + T_TRUNK, 1, TRUE);
+    VDP_fillTileData(0x33, GFX_BASE + T_GRASS, 1, TRUE);
+    VDP_fillTileData(0x55, GFX_BASE + T_SOIL, 1, TRUE);
+    VDP_fillTileData(0x66, GFX_BASE + T_TIGER, 1, TRUE);
+    VDP_fillTileData(0x77, GFX_BASE + T_STRIPE, 1, TRUE);
+    VDP_fillTileData(0x88, GFX_BASE + T_MUZZLE, 1, TRUE);
+    VDP_fillTileData(0x99, GFX_BASE + T_SHOE, 1, TRUE);
+    VDP_fillTileData(0xAA, GFX_BASE + T_ORB, 1, TRUE);
+    VDP_fillTileData(0xBB, GFX_BASE + T_TV, 1, TRUE);
+    VDP_fillTileData(0xCC, GFX_BASE + T_TVSCREEN, 1, TRUE);
+    VDP_fillTileData(0xDD, GFX_BASE + T_ENEMY, 1, TRUE);
+    VDP_fillTileData(0xEE, GFX_BASE + T_SPRING, 1, TRUE);
+}
+
 static void drawScene(void)
 {
-    char line[SCREEN_COLS + 1];
-    u16 i;
-    s16 px = playerColumn();
+    u16 x, y, i;
     s16 camera = cameraColumn();
-    s16 screenX;
+    s16 sx;
 
-    VDP_clearPlane(BG_A, TRUE);
-    VDP_clearPlane(BG_B, TRUE);
+    for (y = 0; y < 28; y++)
+        for (x = 0; x < 40; x++)
+            tileAt(x, y, PAL0, T_SKY);
 
-    VDP_drawText("FOREST KILLER", 13, 1);
-    VDP_drawText("MOVE: LEFT/RIGHT  JUMP: UP/A  SPIN: B/C", 0, 3);
-    VDP_drawText("TIGER KICK: DOWN+B WHILE RUNNING FAST", 2, 4);
-    VDP_drawText("SCORE:", 1, 5);
-    drawNumber(score, 8, 5);
-    VDP_drawText("ORBS:", 17, 5);
-    drawNumber(orbCount, 23, 5);
-    VDP_drawText("LIVES:", 29, 5);
-    drawNumber(lives, 36, 5);
-    VDP_drawText("TV:", 1, 6);
-    drawNumber(tvsBroken, 5, 6);
-    VDP_drawText(checkpointActive ? "CP: ON" : "CP: --", 12, 6);
-    VDP_drawText("PAD:", 25, 6);
-    drawNumber(currentJoy, 30, 6);
-
-    /* Temporary diagnostics: world tile and horizontal speed.
-       VX is displayed with an offset of MAX_SPEED to avoid signed formatting. */
-    VDP_drawText("X:", 1, 7);
-    drawNumber(playerColumn(), 4, 7);
-    VDP_drawText("VX+12:", 12, 7);
-    drawNumber(player.vx + MAX_SPEED, 19, 7);
-
-    for (i = 0; i < SCREEN_COLS; i++)
+    for (x = 0; x < 40; x++)
     {
-        s16 worldX = camera + i;
-        line[i] = isOverGap(worldX) ? ' ' : '=';
-    }
-    line[SCREEN_COLS] = 0;
-    VDP_drawText(line, 0, FLOOR_ROW);
-
-    /* First raised platform: world-space span, camera-relative rendering. */
-    screenX = PLATFORM_START - camera;
-    if (screenX < SCREEN_COLS && screenX + (PLATFORM_END - PLATFORM_START) >= 0)
-    {
-        s16 start = (screenX < 0) ? 0 : screenX;
-        s16 end = screenX + (PLATFORM_END - PLATFORM_START);
-        if (end >= SCREEN_COLS) end = SCREEN_COLS - 1;
-        for (i = 0; i < SCREEN_COLS; i++)
-            line[i] = ' ';
-        for (i = start; i <= end; i++)
-            line[i] = '#';
-        line[SCREEN_COLS] = 0;
-        VDP_drawText(line, 0, PLATFORM_ROW);
-    }
-
-    VDP_drawText("^", SPRING_X - camera, FLOOR_ROW - 1);
-    VDP_drawText(checkpointActive ? "[C]" : " C ", CHECKPOINT_X - camera, FLOOR_ROW - 1);
-
-    screenX = GATE_X - camera;
-    if (screenX >= 1 && screenX <= SCREEN_COLS - 3)
-    {
-        VDP_drawText("|||", screenX, FLOOR_ROW - 1);
-        VDP_drawText("GATE", screenX - 1, FLOOR_ROW - 2);
-    }
-
-    for (i = 0; i < TV_COUNT; i++)
-    {
-        if (tvActive[i])
+        if ((x % 8) < 6)
         {
-            screenX = tvPositions[i] - camera;
-            if (screenX >= 0 && screenX < SCREEN_COLS - 2)
-                VDP_drawText("[Z]", screenX, FLOOR_ROW - 1);
+            tileAt(x, 6, PAL0, T_CANOPY);
+            tileAt(x, 7, PAL0, T_CANOPY);
         }
     }
+
+    for (i = 0; i < 6; i++)
+    {
+        sx = (s16)(i * 21 + 5 - camera);
+        while (sx < -1) sx += 126;
+        if (sx >= 0 && sx < 40)
+            for (y = 10; y < FLOOR_ROW - 1; y++)
+                tileAt((u16)sx, y, PAL0, T_TRUNK);
+    }
+
+    for (x = 0; x < 40; x++)
+    {
+        if (!isOverGap(camera + x))
+        {
+            tileAt(x, FLOOR_ROW - 1, PAL0, T_GRASS);
+            for (y = FLOOR_ROW; y < 28; y++)
+                tileAt(x, y, PAL0, T_SOIL);
+        }
+    }
+
+    sx = PLATFORM_START - camera;
+    for (i = 0; i <= PLATFORM_END - PLATFORM_START; i++)
+        if (sx + i >= 0 && sx + i < 40)
+        {
+            tileAt((u16)(sx + i), PLATFORM_ROW, PAL0, T_GRASS);
+            tileAt((u16)(sx + i), PLATFORM_ROW + 1, PAL0, T_SOIL);
+        }
+
+    sx = SPRING_X - camera;
+    if (sx >= 0 && sx < 40)
+            tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_SPRING);
 
     for (i = 0; i < ORB_COUNT; i++)
-    {
         if (orbActive[i])
         {
-            screenX = orbPositions[i] - camera;
-            if (screenX >= 0 && screenX < SCREEN_COLS)
-                VDP_drawText("*", screenX, FLOOR_ROW - 1);
+            sx = orbPositions[i] - camera;
+            if (sx >= 0 && sx < 40)
+                tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_ORB);
         }
+
+    for (i = 0; i < TV_COUNT; i++)
+        if (tvActive[i])
+        {
+            sx = tvPositions[i] - camera;
+            if (sx >= 0 && sx < 39)
+            {
+                tileAt((u16)sx, FLOOR_ROW - 3, PAL2, T_TV);
+                tileAt((u16)(sx + 1), FLOOR_ROW - 3, PAL2, T_TVSCREEN);
+                tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_TV);
+            }
+        }
+
+    sx = enemyX - camera;
+    if (sx >= 0 && sx < 40)
+        tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_ENEMY);
+
+    sx = playerColumn() - camera;
+    if (sx >= 0 && sx < 39)
+    {
+        tileAt((u16)sx, player.y - 2, PAL1, T_TIGER);
+        tileAt((u16)(sx + 1), player.y - 2, PAL1, T_STRIPE);
+        tileAt((u16)sx, player.y - 1, PAL1, T_MUZZLE);
+        tileAt((u16)(sx + 1), player.y - 1, PAL1, T_SHOE);
     }
 
-    screenX = px - camera;
-    VDP_drawText(kickActive ? (kickSuper ? "!" : ">") : (spinActive ? "@" : "F"), screenX, player.y);
-    if (kickActive)
-        VDP_drawText(kickSuper ? "SUPER TIGER KICK!" : "TIGER KICK!", 12, 8);
-    screenX = enemyX - camera;
-    if (screenX >= 0 && screenX < SCREEN_COLS)
-        VDP_drawText("X", screenX, FLOOR_ROW - 1);
+    sx = GATE_X - camera;
+    if (sx >= 0 && sx < 40)
+    {
+        tileAt((u16)sx, FLOOR_ROW - 3, PAL2, T_TV);
+        tileAt((u16)sx, FLOOR_ROW - 2, PAL2, T_TVSCREEN);
+    }
 
-    if (gameOver)
-    {
-        VDP_drawText("GAME OVER", 16, 12);
-        VDP_drawText("PRESS START TO PLAY AGAIN", 8, 14);
-    }
-    else if (stageClear)
-    {
-        VDP_drawText("DEEP GREEN FOREST", 11, 10);
-        VDP_drawText("LEVEL CLEAR!", 14, 12);
-        VDP_drawText("FOREST REACHED THE GATE", 8, 14);
-        VDP_drawText("PRESS START TO PLAY AGAIN", 8, 16);
-    }
+    VDP_clearPlane(BG_B, TRUE);
+    VDP_drawTextBG(BG_B, "FOREST KILLER  /  DEEP GREEN FOREST", 1, 1);
+    VDP_drawTextBG(BG_B, "SCORE", 1, 3); drawNumber(score, 7, 3);
+    VDP_drawTextBG(BG_B, "ORB", 12, 3); drawNumber(orbCount, 16, 3);
+    VDP_drawTextBG(BG_B, "LIFE", 22, 3); drawNumber(lives, 27, 3);
+    VDP_drawTextBG(BG_B, "TV", 32, 3); drawNumber(tvsBroken, 35, 3);
+    if (gameOver) VDP_drawTextBG(BG_B, "GAME OVER - PRESS START", 10, 14);
+    else if (stageClear) VDP_drawTextBG(BG_B, "ACT 1 CLEAR - PRESS START", 9, 14);
 }
 
 static void resetGame(void)
@@ -624,9 +676,10 @@ int main(bool hardReset)
 
     (void) hardReset;
 
-    VDP_setTextPlane(BG_A);
+    VDP_setTextPlane(BG_B);
     VDP_setTextPalette(PAL0);
-    VDP_setBackgroundColor(0);
+    VDP_setBackgroundColor(1);
+    initGraphics();
 
     JOY_init();
     resetGame();
