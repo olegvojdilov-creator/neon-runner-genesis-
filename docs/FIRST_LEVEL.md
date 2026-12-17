@@ -9,7 +9,7 @@
 1. **Canopy Run** — safe ground, long straightaway and gentle slopes for acceleration.
 2. **Root Hops** — low roots and a wide gap teach jumping without demanding precision.
 3. **Spring Fork** — a spring launches FOREST to an upper path with extra Energy Orbs; the lower path remains safe.
-4. **Patrol Clearing** — introduce one slow patrol enemy with a clear approach animation.
+4. **Patrol Clearing** — introduce one slow patrol enemy on a long, unobstructed approach. First show that Claw Spin works at ordinary speed; then place a second safe opportunity where the player can build speed and learn Tiger Kick. The enemy's hit reaction must clearly communicate the stronger kick.
 5. **Hidden Hollow** — an optional side route contains a Wild Token and a short platform challenge.
 6. **Waterway Dash** — a flowing downhill section rewards keeping momentum.
 7. **Forest Gate** — checkpoint and a short stage-clear run, ending with a clear goal marker.
@@ -30,7 +30,7 @@ The first real level is ready for an internal playtest when it has:
 - ground collision and at least one raised platform
 - acceleration, braking, jumping and spring launch
 - one collectible type with a visible counter
-- one enemy with a readable hit response
+- one enemy with a readable hit response, including a safe opportunity to test the speed-gated Tiger Kick
 - a checkpoint and a stage-clear trigger
 - a restart flow that does not require resetting the emulator
 
