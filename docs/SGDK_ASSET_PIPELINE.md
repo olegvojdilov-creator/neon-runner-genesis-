@@ -73,3 +73,7 @@ Implementation order:
 - [ ] First tilemap renders without corrupt tiles.
 - [ ] Camera scrolls without blank columns or map tearing.
 - [ ] Build succeeds and ROM is tested in an emulator.
+
+## First hardware-sprite integration
+
+A 32×32 FOREST sprite can be embedded as sixteen 4bpp tiles and rendered with `VDP_setSprite`. Reserve VRAM tiles separately from the BG tile set, load the 16 tile patterns with `VDP_loadTileData`, set a 4×4 sprite with `SPRITE_SIZE(4, 4)`, and submit it with `VDP_updateSprites`. This small embedded sprite is a bring-up step; production animation should use the approved sprite sheet via ResComp `SPRITE` resource and the SGDK sprite engine.
