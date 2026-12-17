@@ -134,12 +134,20 @@ static s16 playerColumn(void)
     return (s16)((player.x >> FIX_SHIFT) >> 3);
 }
 
+/* Camera position in world pixels. Keeping the sub-tile remainder lets
+   the VDP scroll smoothly instead of snapping eight pixels at a time. */
+static s32 cameraPixel(void)
+{
+    s32 camera = (player.x >> FIX_SHIFT) - (CAMERA_LEAD * 8);
+    const s32 maxCamera = (LEVEL_END - SCREEN_COLS) * 8;
+    if (camera < 0) camera = 0;
+    if (camera > maxCamera) camera = maxCamera;
+    return camera;
+}
+
 static s16 cameraColumn(void)
 {
-    s16 camera = playerColumn() - CAMERA_LEAD;
-    if (camera < 0) camera = 0;
-    if (camera > LEVEL_END - SCREEN_COLS) camera = LEVEL_END - SCREEN_COLS;
-    return camera;
+    return (s16)(cameraPixel() >> 3);
 }
 
 static void drawNumber(u16 value, u16 x, u16 y)
@@ -165,6 +173,8 @@ static void drawNumber(u16 value, u16 x, u16 y)
 #define T_TVSCREEN 11
 #define T_ENEMY 12
 #define T_SPRING 13
+#define T_CANOPY_SHADE 14
+#define T_TRUNK_SHADE 15
 
 /* 32x32 FOREST pose set: two run poses, one airborne pose, one kick pose.
    Palette indices: 0 transparent, 6 orange, 7 stripe/outline,
@@ -264,7 +274,7 @@ static void initGraphics(void)
     PAL_setColor(18, RGB24_TO_VDPCOLOR(0xE0B878));
 
     /* Hand-authored 8x8 4bpp pixel tiles. Each row packs eight color nibbles. */
-    static const u32 art[T_SPRING + 1][8] =
+    static const u32 art[T_TRUNK_SHADE + 1][8] =
     {
         /* Sky */
         {0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111},
@@ -293,9 +303,13 @@ static void initGraphics(void)
         /* Small enemy silhouette */
         {0x000DD000,0x00DDDDD0,0x0DD0DD00,0x0DDDDDD0,0x00DDDD00,0x000DD000,0x00D00D00,0x00000000},
         /* Spring coils */
-        {0x000EE000,0x00E00E00,0x0EEEEEE0,0x00E00E00,0x0EEEEEE0,0x00E00E00,0x000EE000,0x00000000}
+        {0x000EE000,0x00E00E00,0x0EEEEEE0,0x00E00E00,0x0EEEEEE0,0x00E00E00,0x000EE000,0x00000000},
+        /* Deep canopy shadow: broken leaf clusters, not a solid rectangle. */
+        {0x00022200,0x00222220,0x02222222,0x22222222,0x22222222,0x02222220,0x00222200,0x00000000},
+        /* Shaded bark with a few lighter grain marks. */
+        {0x55555555,0x55545555,0x55555554,0x55555555,0x54555555,0x55555555,0x55545555,0x55555555}
     };
-    for (u16 t = 0; t <= T_SPRING; t++)
+    for (u16 t = 0; t <= T_TRUNK_SHADE; t++)
         VDP_loadTileData(art[t], GFX_BASE + t, 1, DMA);
 
     /* Reserve the next 16 tiles for FOREST's 32x32 hardware sprite. */
@@ -305,38 +319,65 @@ static void initGraphics(void)
 static void drawScene(void)
 {
     u16 x, y, i;
-    s16 camera = cameraColumn();
+    s32 cameraX = cameraPixel();
+    s16 camera = (s16)(cameraX >> 3);
+    s16 cameraSubpixel = (s16)(cameraX & 7);
     s16 sx;
+
+    /* BG_A is rebuilt in whole 8px cells; the plane scroll supplies the
+       remaining pixels so the scenery and foreground move continuously. */
+    VDP_setHorizontalScroll(BG_A, -cameraSubpixel);
 
     for (y = 0; y < 28; y++)
         for (x = 0; x < 40; x++)
             tileAt(x, y, PAL0, T_SKY);
 
+    /* Dense, uneven canopy band. Its lower edge varies by world column,
+       creating a forest ceiling instead of isolated repeated blocks. */
     for (x = 0; x < 40; x++)
     {
-        if ((x % 8) < 6)
-        {
-            tileAt(x, 6, PAL0, T_CANOPY);
-            tileAt(x, 7, PAL0, T_CANOPY);
-        }
+        s16 worldX = camera + x;
+        u16 phase = (u16)(worldX % 19);
+        tileAt(x, 5, PAL0, (phase % 5 == 0) ? T_CANOPY_SHADE : T_CANOPY);
+        tileAt(x, 6, PAL0, (phase % 4 == 0) ? T_CANOPY_SHADE : T_CANOPY);
+        if ((phase < 15) || (phase > 17))
+            tileAt(x, 7, PAL0, (phase % 3 == 0) ? T_CANOPY_SHADE : T_CANOPY);
+        if ((phase >= 3 && phase <= 12) || phase >= 17)
+            tileAt(x, 8, PAL0, T_CANOPY_SHADE);
     }
 
+    /* Tree trunks are two tiles wide with alternating bark shade. Their
+       spacing is world-based, so they remain stable while the camera moves. */
     for (i = 0; i < 6; i++)
     {
         sx = (s16)(i * 21 + 5 - camera);
         while (sx < -1) sx += 126;
-        if (sx >= 0 && sx < 40)
-            for (y = 10; y < FLOOR_ROW - 1; y++)
-                tileAt((u16)sx, y, PAL0, T_TRUNK);
+        if (sx >= -1 && sx < 40)
+            for (y = 9; y < FLOOR_ROW - 1; y++)
+            {
+                if (sx >= 0 && sx < 40)
+                    tileAt((u16)sx, y, PAL0, T_TRUNK);
+                if (sx + 1 >= 0 && sx + 1 < 40)
+                    tileAt((u16)(sx + 1), y, PAL0,
+                           ((y + i) & 1) ? T_TRUNK_SHADE : T_TRUNK);
+            }
     }
 
     for (x = 0; x < 40; x++)
     {
-        if (!isOverGap(camera + x))
+        s16 worldX = camera + x;
+        if (!isOverGap(worldX))
         {
-            tileAt(x, FLOOR_ROW - 1, PAL0, T_GRASS);
+            /* Break up the ruler-straight grass edge with occasional dark
+               leaf clumps; vary soil flecks by world position, not screen. */
+            tileAt(x, FLOOR_ROW - 1, PAL0,
+                   ((worldX % 7) == 0) ? T_CANOPY_SHADE : T_GRASS);
             for (y = FLOOR_ROW; y < 28; y++)
-                tileAt(x, y, PAL0, T_SOIL);
+            {
+                u16 soilTile = (((worldX + y * 3) % 11) == 0) ?
+                               T_TRUNK_SHADE : T_SOIL;
+                tileAt(x, y, PAL0, soilTile);
+            }
         }
     }
 
@@ -382,7 +423,7 @@ static void drawScene(void)
         static u8 runFrame = 0;
         static u8 animTick = 0;
         u16 frame = 0;
-        s16 playerScreenX = (s16)((player.x >> FIX_SHIFT) - camera * 8 - 16);
+        s16 playerScreenX = (s16)((player.x >> FIX_SHIFT) - cameraX - 16);
         s16 playerScreenY = (s16)((player.y >> FIX_SHIFT) - 24);
 
         if (kickActive) frame = 3;                 /* extended kick pose */
