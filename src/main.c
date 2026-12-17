@@ -791,13 +791,13 @@ static void updateEnemy(void)
         /* Rebound on impact rewards a clean hit and preserves the run. */
         player.vx = kickDirection * (kickSuper ? MAX_SPEED : MAX_SPEED - 2 * FIX_ONE);
     }
-    else if (distance <= SPIN_RANGE && spinActive && player.y >= FLOOR_ROW - 4)
+    else if (distance <= SPIN_RANGE && spinActive && player.y >= (s32)(FLOOR_ROW - 4) * 8 * FIX_ONE)
     {
         enemyX = ENEMY_START;
         enemyDirection = -1;
         score += 100;
     }
-    else if (distance == 0 && player.y >= FLOOR_ROW - 2 && !kickActive)
+    else if (distance == 0 && player.y >= (s32)(FLOOR_ROW - 2) * 8 * FIX_ONE && !kickActive)
     {
         damagePlayer();
     }
