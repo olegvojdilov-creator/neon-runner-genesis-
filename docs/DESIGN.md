@@ -49,6 +49,12 @@ Keep controls simple and consistent. Advanced moves should add depth without mak
 
 The forest is threatened by hostile wildlife corrupted by machinery, patrol robots and larger guardians. FOREST defeats threats with jumps, the Claw Spin and the speed-gated Tiger Kick. Combat should be quick, readable and integrated into movement, not turn the game into a slow beat-'em-up.
 
+## First boss: ZLOVATNIK (ЗЛОВАТНИК)
+
+ZLOVATNIK is the first boss planned for FOREST KILLER. The user's supplied reference image is the primary visual concept and must guide the game sprite. Preserve its defining features: an old gray quilted cotton-mattress body, visible patches and tears, worn fabric, mismatched gray and purple eyes, a red nose, a grumpy mouth, and oversized padded lower body/feet. Translate the reference into original Mega Drive-era pixel art without replacing its identity with a generic monster or robot.
+
+Boss behavior, arena, attack phases and exact stage placement remain to be designed. Do not treat those details as finalized yet.
+
 ## World and tone
 
 A colorful adventure through forests, jungles, waterways, ancient ruins and industrial hideouts. The tone is energetic, mischievous and adventurous, with cartoon action rather than realistic violence.
