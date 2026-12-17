@@ -64,6 +64,7 @@ See [the full design direction](docs/DESIGN.md), [the first level blueprint](doc
 - `src/main.c` — current movement and combat prototype
 - `res/` — SGDK graphics/audio resources (not integrated yet)
 - `docs/DESIGN.md` — game identity and campaign direction
+- `docs/OPENING_SEQUENCE.md` — approved animated title/loading sequence
 - `docs/FIRST_LEVEL.md` — Deep Green Forest Act 1 blueprint
 - `docs/DRIVER_SPRITE_SPEC.md` — production sprite sheet specification
 - `docs/SGDK_ASSET_PIPELINE.md` — SGDK sprite, tilemap and scrolling integration plan
