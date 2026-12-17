@@ -4,7 +4,7 @@ An original high-speed action platformer for Sega Mega Drive / Genesis, written 
 
 ## Game concept
 
-You play as **DRIVER**, a stylish orange cartoon tiger in red sneakers. Race through forests, jungles, waterfalls and ancient ruins, build momentum, jump across hazards, launch from springs, collect energy orbs and defeat hostile creatures with a spinning claw attack.
+You play as **FOREST**, a stylish orange cartoon tiger in red sneakers. Race through forests, jungles, waterfalls and ancient ruins, build momentum, jump across hazards, launch from springs, collect energy orbs and defeat hostile creatures with a spinning claw attack.
 
 The design takes broad inspiration from classic 16-bit mascot platformers: momentum-based movement, branching routes, secrets, collectibles, stage themes and memorable bosses. All characters, art, music, enemies, layouts and branding are original to FOREST KILLER.
 
@@ -29,7 +29,7 @@ Six original zones are planned, with two acts per zone:
 5. Ember Mountain
 6. Ironwood Fortress
 
-See [the full design direction](docs/DESIGN.md), [the first level blueprint](docs/FIRST_LEVEL.md), and [DRIVER's sprite production specification](docs/DRIVER_SPRITE_SPEC.md).
+See [the full design direction](docs/DESIGN.md), [the first level blueprint](docs/FIRST_LEVEL.md), and [FOREST's sprite production specification](docs/FOREST_SPRITE_SPEC.md).
 
 ## Build
 
@@ -58,12 +58,12 @@ See [the full design direction](docs/DESIGN.md), [the first level blueprint](doc
 - `res/` — SGDK graphics/audio resources (not integrated yet)
 - `docs/DESIGN.md` — game identity and campaign direction
 - `docs/FIRST_LEVEL.md` — Deep Green Forest Act 1 blueprint
-- `docs/DRIVER_SPRITE_SPEC.md` — production sprite sheet specification
+- `docs/FOREST_SPRITE_SPEC.md` — production sprite sheet specification
 - `docs/SGDK_ASSET_PIPELINE.md` — SGDK sprite, tilemap and scrolling integration plan
 
 ## Status
 
-Early prototype. No validated ROM has been produced yet. The next technical milestones are the real DRIVER sprite, SGDK sprite resource integration, a scrolling tilemap level, and emulator validation.
+Early prototype. No validated ROM has been produced yet. The next technical milestones are the real FOREST sprite, SGDK sprite resource integration, a scrolling tilemap level, and emulator validation.
 
 ## License
 
