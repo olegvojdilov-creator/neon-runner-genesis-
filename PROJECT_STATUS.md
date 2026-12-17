@@ -50,7 +50,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 - World-space horizontal player/object positions and a camera offset that follows the player after a lead distance.
 - Test route length is 120 character columns.
 - Rendering still uses text characters; floor is a continuous text line.
-- No raised-platform collision, terrain gaps, checkpoint, stage-clear trigger, real sprite/tilemap art or final level yet.
+- One text-rendered raised platform spans world columns 42–54 at row 18; descending player motion can land on its top. No terrain gaps, checkpoint, stage-clear trigger, real sprite/tilemap art or final level yet.
 
 ### Documentation
 - docs/DESIGN.md — game direction and campaign.
@@ -82,7 +82,7 @@ Target: Sega Mega Drive / Genesis, C + SGDK
 
 ## Next implementation step
 
-Build the first raised platform into the current prototype, then add reliable vertical collision against it while preserving the continuous safe floor. Keep the platform coordinates in world space and render them relative to the camera. After that, add a deliberate floor gap, fall/death handling and a checkpoint. Only then replace text rendering with SGDK tilemaps/sprites.
+Add a deliberate floor gap and robust fall/death handling while preserving the raised platform. Then add a checkpoint. Only then replace text rendering with SGDK tilemaps/sprites.
 
 ## Minimum playable slice acceptance criteria
 
