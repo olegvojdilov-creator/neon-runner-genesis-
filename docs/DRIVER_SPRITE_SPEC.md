@@ -33,6 +33,17 @@ This document defines the first production sprite sheet for FOREST, the orange c
 
 The first playable version can use fewer frames per animation if memory or schedule requires it. Prioritize a readable run cycle and jump silhouette.
 
+## Signature move: Tiger Kick
+
+Tiger Kick needs a dedicated animation strip so its extended-leg silhouette reads clearly at game speed. Keep the same character proportions, face, gloves, striped tail and red sneakers as the approved FOREST reference.
+
+- Asset: `res/gfx/forest_kick.png`
+- Layout: **6 frames**, each **32 × 32 pixels**, arranged horizontally (192 × 32 PNG).
+- Frame order: (1) low forward lean / wind-up, (2) launch, (3) full leg extension, (4) impact pose with strong readable silhouette, (5) follow-through, (6) landing/recovery.
+- The impact flash and enemy debris should be separate effects, not baked into FOREST's character frames.
+- SUPER TIGER KICK reuses the same core animation with a brighter impact effect and stronger screen feedback; do not make a separate character design.
+- Export with transparent background and the same approved sprite palette constraints. Verify the final palette and frame dimensions before adding the resource to the build.
+
 ## SGDK integration target
 
 When the indexed PNG has been drawn and checked, define it in a `.res` file using SGDK's sprite resource syntax. For a 32×32 cell, the resource dimensions are `4 4` tiles. A typical declaration is:
