@@ -93,18 +93,30 @@ The initial campaign is planned as six original zones, each with two acts and a 
 5. **Ember Mountain** — hot vents, moving rock platforms and machinery built into the volcano.
 6. **Ironwood Fortress** — the enemy operation's stronghold, combining hazards from earlier zones for the final challenge.
 
-## First level: DEEP GREEN FOREST — Act 1
+## First zone structure: DEEP GREEN FOREST — two acts
 
-The opening stage teaches movement safely:
+Deep Green Forest is one zone split into two consecutive acts:
+
+- **Act 1 — Traversal:** movement, enemies, collectibles, a checkpoint and a finish at the Forest Gate. No boss fight in this act.
+- **Act 2 — Boss route:** a second traversal section with familiar hazards and new combinations, ending in a dedicated arena and the first boss battle against ZLOVATNIK.
+
+### Act 1 — traversal
+
+The opening act teaches movement safely:
 - a broad, low-risk opening stretch for acceleration
 - gentle slopes to teach momentum
 - a gap with a clear jump tutorial
 - a spring that launches to an optional upper route
 - a few energy orb trails that guide the player
 - one simple enemy encounter that teaches the Claw Spin
-- a checkpoint before a short finale
+- a checkpoint before the Forest Gate finish
+- a clear completion transition leading into Act 2
 
-The first level should feel fun at low speed and become exciting when replayed at full speed. Do not fill every screen with hazards.
+Act 1 should feel fun at low speed and become exciting when replayed at full speed. Do not fill every screen with hazards.
+
+### Act 2 — ZLOVATNIK boss finale
+
+Act 2 is the second half of the same Deep Green Forest zone, not a separate zone. It contains a traversal section followed by a dedicated boss arena. The act ends with the fight against ZLOVATNIK. Exact route layout, arena geometry, boss phases and transition details remain to be designed and tested.
 
 ## Approved opening / loading sequence
 
