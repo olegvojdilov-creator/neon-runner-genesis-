@@ -146,3 +146,12 @@ Set up an SGDK-enabled build environment, then build and boot the current Act 1 
 - Character screen position follows world position and camera offset; horizontal flip follows movement direction.
 - This replaces the previous four-tile player marker. It is a first single-pose integration test, not yet the full approved 8-frame spritesheet or running/jump/kick animation.
 - Build verification is triggered by this commit; emulator appearance and sprite palette still require user-side verification.
+
+
+## FOREST frame animation pass
+
+- Replaced the single 32×32 hardware sprite with four 32×32 frames stored consecutively in VRAM.
+- Added frame selection in the render loop: four-frame run cycle while grounded and moving, airborne pose while jumping/falling, and a distinct kick pose during TIGER KICK.
+- Run cadence advances from the main VBlank-driven game loop (five rendered game frames per animation frame), not emulator wall-clock time.
+- Horizontal flip remains tied to movement direction.
+- This is an initial animation integration pass. It must be visually checked in Sega MD Emu; the current frame artwork is a rough lower-body gait variation, not final production-quality animation.
