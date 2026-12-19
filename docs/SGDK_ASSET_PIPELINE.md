@@ -5,8 +5,9 @@ This is the implementation checklist for moving from the current tile-placeholde
 ## Current asset status
 
 - FOREST's visual identity and sprite-sheet requirements are documented in DRIVER_SPRITE_SPEC.md.
-- The current C prototype still uses text characters as placeholders.
-- No production PNG, .res file, generated resource header, or validated ROM is present yet.
+- The current C prototype uses a colored VDP tilemap and an embedded 32×32 hardware sprite for FOREST; scenery and object tiles are still a first-pass placeholder art set.
+- The ROM has been built with SGDK 2.11 and booted in MD.emu. This confirms basic boot and movement only; each new build still requires emulator verification.
+- The approved production FOREST PNG is not yet integrated, and there is no `.res` file or generated resource header for production art.
 - Do not add a resource declaration that references a missing PNG; ResComp must be able to resolve every referenced asset.
 
 ## FOREST sprite pipeline
