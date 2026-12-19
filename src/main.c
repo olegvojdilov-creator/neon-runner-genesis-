@@ -41,6 +41,8 @@
 
 #define GRAVITY          48  /* 0.1875 px/frame^2, 8.8 fixed-point. */
 #define JUMP_VELOCITY   (-5L * FIX_ONE)
+#define COYOTE_FRAMES    6
+#define JUMP_BUFFER_FRAMES 6
 #define SPRING_VELOCITY (-6L * FIX_ONE)
 
 #define ORB_COUNT       12
@@ -85,6 +87,8 @@ static bool kickHit;
 static s8 kickDirection;
 static u8 kickTimer;
 static u16 previousJoy;
+static u8 coyoteTimer;
+static u8 jumpBufferTimer;
 
 static const s16 orbPositions[ORB_COUNT] = {8, 11, 14, 25, 28, 35, 46, 49, 52, 72, 76, 91};
 static bool orbActive[ORB_COUNT];
@@ -490,6 +494,8 @@ static void resetGame(void)
     player.vy = 0;
     player.grounded = TRUE;
     player.jumpCuttable = FALSE;
+    coyoteTimer = 0;
+    jumpBufferTimer = 0;
 
     enemyX = ENEMY_START;
     enemyDirection = -1;
@@ -586,6 +592,18 @@ static void updateVertical(u16 joy)
     const s32 floorY = (s32)PLAYER_ROW * 8 * FIX_ONE;
     const s32 ceilingY = (s32)7 * 8 * FIX_ONE;
 
+    /* A short input buffer makes jumps register just before landing; coyote
+       time permits a forgiving jump just after leaving an edge. */
+    if (jumpPressed && !jumpWasHeld)
+        jumpBufferTimer = JUMP_BUFFER_FRAMES;
+    else if (jumpBufferTimer > 0)
+        jumpBufferTimer--;
+
+    if (player.grounded)
+        coyoteTimer = COYOTE_FRAMES;
+    else if (coyoteTimer > 0)
+        coyoteTimer--;
+
     /* Walking off a platform or solid ground starts a real pixel-space fall. */
     if (player.grounded && player.y == platformY &&
         (px < PLATFORM_START || px > PLATFORM_END))
@@ -600,12 +618,14 @@ static void updateVertical(u16 joy)
         player.vy = 0;
     }
 
-    /* Jump is edge-triggered; held input cannot auto-hop on landing. */
-    if (player.grounded && jumpPressed && !jumpWasHeld)
+    /* Buffered jump + coyote window: responsive without automatic bunny-hops. */
+    if (jumpBufferTimer > 0 && (player.grounded || coyoteTimer > 0))
     {
         player.vy = JUMP_VELOCITY;
         player.grounded = FALSE;
         player.jumpCuttable = TRUE;
+        jumpBufferTimer = 0;
+        coyoteTimer = 0;
     }
 
     if (!player.grounded)
@@ -630,6 +650,7 @@ static void updateVertical(u16 joy)
             player.vy = 0;
             player.grounded = TRUE;
             player.jumpCuttable = FALSE;
+            coyoteTimer = COYOTE_FRAMES;
         }
         else if (!overGap && player.vy > 0 &&
                  previousY <= floorY && player.y >= floorY)
@@ -638,6 +659,7 @@ static void updateVertical(u16 joy)
             player.vy = 0;
             player.grounded = TRUE;
             player.jumpCuttable = FALSE;
+            coyoteTimer = COYOTE_FRAMES;
         }
         else if (overGap && player.y > (s32)FALL_LIMIT * FIX_ONE)
         {
@@ -831,6 +853,8 @@ static void damagePlayer(void)
     player.vy = 0;
     player.grounded = TRUE;
     player.jumpCuttable = FALSE;
+    coyoteTimer = 0;
+    jumpBufferTimer = 0;
     invulnerabilityTimer = 90;
     blinkTimer = 0;
     spinActive = FALSE;
