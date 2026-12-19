@@ -680,6 +680,7 @@ static void updateVertical(u16 joy)
             player.vy = SPRING_VELOCITY;
             player.grounded = FALSE;
             player.jumpCuttable = FALSE;
+            coyoteTimer = 0;
         }
     }
 
