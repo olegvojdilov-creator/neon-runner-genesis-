@@ -64,6 +64,7 @@ typedef struct
     s32 y;       /* Vertical position, 8.8 fixed-point world pixels. */
     s32 vy;       /* Vertical velocity, 8.8 fixed-point pixels/frame. */
     bool grounded;
+    bool jumpCuttable; /* TRUE only for a manually initiated jump, never a spring launch. */
 } Player;
 
 static Player player;
@@ -488,6 +489,7 @@ static void resetGame(void)
     player.y = (s32)PLAYER_ROW * 8 * FIX_ONE;
     player.vy = 0;
     player.grounded = TRUE;
+    player.jumpCuttable = FALSE;
 
     enemyX = ENEMY_START;
     enemyDirection = -1;
@@ -603,10 +605,19 @@ static void updateVertical(u16 joy)
     {
         player.vy = JUMP_VELOCITY;
         player.grounded = FALSE;
+        player.jumpCuttable = TRUE;
     }
 
     if (!player.grounded)
     {
+        /* Releasing jump early cuts the upward impulse for a shorter hop.
+           Spring launches remain full-height because they are not jump-cuttable. */
+        if (player.jumpCuttable && !jumpPressed && player.vy < 0)
+        {
+            player.vy /= 2;
+            player.jumpCuttable = FALSE;
+        }
+
         /* Integrate position before gravity, keeping sub-pixel precision. */
         player.y += player.vy;
         player.vy += GRAVITY;
@@ -618,6 +629,7 @@ static void updateVertical(u16 joy)
             player.y = platformY;
             player.vy = 0;
             player.grounded = TRUE;
+            player.jumpCuttable = FALSE;
         }
         else if (!overGap && player.vy > 0 &&
                  previousY <= floorY && player.y >= floorY)
@@ -625,6 +637,7 @@ static void updateVertical(u16 joy)
             player.y = floorY;
             player.vy = 0;
             player.grounded = TRUE;
+            player.jumpCuttable = FALSE;
         }
         else if (overGap && player.y > (s32)FALL_LIMIT * FIX_ONE)
         {
@@ -644,6 +657,7 @@ static void updateVertical(u16 joy)
         {
             player.vy = SPRING_VELOCITY;
             player.grounded = FALSE;
+            player.jumpCuttable = FALSE;
         }
     }
 
@@ -816,6 +830,7 @@ static void damagePlayer(void)
     player.y = (s32)PLAYER_ROW * 8 * FIX_ONE;
     player.vy = 0;
     player.grounded = TRUE;
+    player.jumpCuttable = FALSE;
     invulnerabilityTimer = 90;
     blinkTimer = 0;
     spinActive = FALSE;
