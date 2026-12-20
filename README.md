@@ -19,7 +19,7 @@ The current SGDK source includes:
 - Claw Spin and speed-gated Tiger Kick / Super Tiger Kick prototypes
 - A moving patrol enemy, checkpoint, fall recovery and Act 1 clear/restart flow
 - A colored VDP tilemap pass for sky, canopy, trunks, ground and placeholder objects
-- FOREST rendered as a Mega Drive hardware sprite, with initial run, airborne and kick poses
+- FOREST rendered from a replacement 32×32 Mega Drive sprite set, with redesigned tiger silhouette and run, airborne and kick poses
 
 The ROM has been built successfully with SGDK 2.11 and has been launched in MD.emu, as shown in the user's gameplay recording. The recording visibly demonstrates the game booting, FOREST on screen, movement, jumping, scrolling scenery, the raised platform and the pit. It does **not** by itself verify every collision, enemy interaction, checkpoint/recovery or the Act 1 finish. Those still need focused playtesting.
 
@@ -68,7 +68,7 @@ See [docs/BUILDING.md](docs/BUILDING.md) for setup details.
 
 ## Status
 
-A successful SGDK 2.11 ROM build exists, and the user has confirmed the ROM boots in MD.emu. The immediate milestone is focused emulator testing of movement/collisions, checkpoint recovery, attacks, collectibles and the Act 1 finish. After that, replace the rough embedded FOREST animation with the approved sprite sheet and polish the reusable tilemap/level presentation. Act 2 and the ZLOVATNIK boss are not implemented yet.
+A successful SGDK 2.11 ROM build exists, and the user has confirmed the ROM boots in MD.emu. The immediate graphics milestone is to build and inspect the replacement FOREST sprite in MD.emu, then refine native-scale readability and expand the animation set. Preserve the existing movement, ladder behavior and established character palette while doing so. Act 2 and the ZLOVATNIK boss are not implemented yet.
 
 ## License
 
