@@ -116,6 +116,17 @@ static void tigerBuildFrame(u8 f)
         tigerPut(f,30,13+bounce,9);
         tigerPut(f,24,10+bounce,10); tigerPut(f,25,10+bounce,7);
         tigerPut(f,28,15+bounce,7); tigerPut(f,30,15+bounce,7);
+        /* Brow, cheek and shoulder stripes make the face read as a tiger
+           at native 32x32 resolution, not just an orange animal. */
+        tigerLine(f,20,7+bounce,21,10+bounce,7,1);
+        tigerLine(f,25,6+bounce,24,9+bounce,7,1);
+        tigerLine(f,19,12+bounce,21,13+bounce,7,1);
+        tigerLine(f,27,12+bounce,29,11+bounce,7,1);
+        tigerLine(f,8,y-2,10,y+2,7,2);
+        tigerLine(f,13,y-6,13,y-2,7,1);
+        tigerLine(f,18,y-6,17,y-2,7,1);
+        tigerPut(f,25,14+bounce,8);
+        tigerPut(f,27,14+bounce,8);
         tigerLine(f,9,y-4,6,y-5,11,1);
     }
 }
