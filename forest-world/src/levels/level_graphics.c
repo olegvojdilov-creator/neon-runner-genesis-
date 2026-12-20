@@ -248,22 +248,24 @@ void drawWorld(void)
     /* Roots, grass tufts and small flowers break up the straight platform edge. */
     for (x = 4; x < SCREEN_COLS; x += 8)
     {
-        tileAt(x, FLOOR_2 + 2, T_TRUNK_SHADE);
-        tileAt(x + 3, FLOOR_1 - 1, T_GRASS_ALT);
-        tileAt(x + 5, FLOOR_0 - 1, T_GRASS);
+        tileAt(x, FLOOR_2 + 2, T_ROOT);
+        tileAt(x + 3, FLOOR_1 - 1, T_MOSS);
+        tileAt(x + 5, FLOOR_0 - 1, T_MOSS);
     }
     tileAt(6, FLOOR_2 - 1, T_STAR);
     tileAt(17, FLOOR_1 - 1, T_STAR);
     tileAt(29, FLOOR_0 - 1, T_STAR);
 
     /* Continuous ladders between the three decks. */
-    for (y = FLOOR_2 + 2; y < FLOOR_1; y++) tileAt(20, y, T_LADDER);
+    for (y = FLOOR_2 + 2; y < FLOOR_1; y++)
+        tileAt(20, y, ((y & 1) == 0) ? T_LADDER : T_LADDER_SHADE);
     for (y = FLOOR_1 + 2; y < FLOOR_0; y++)
     {
-        tileAt(8, y, T_LADDER);
-        tileAt(32, y, T_LADDER);
+        tileAt(8, y, ((y & 1) == 0) ? T_LADDER : T_LADDER_SHADE);
+        tileAt(32, y, ((y & 1) == 0) ? T_LADDER_SHADE : T_LADDER);
     }
-    for (y = FLOOR_2 + 2; y < FLOOR_1; y++) tileAt(32, y, T_LADDER);
+    for (y = FLOOR_2 + 2; y < FLOOR_1; y++)
+        tileAt(32, y, ((y & 1) == 0) ? T_LADDER_SHADE : T_LADDER);
 
     /* Collectible glints. */
     tileAt(34, FLOOR_1 - 1, T_ORB);
