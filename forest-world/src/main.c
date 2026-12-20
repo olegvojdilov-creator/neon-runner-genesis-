@@ -5,7 +5,7 @@
 
 static Player player;
 static Enemy enemies[ENEMY_COUNT];
-static u16 score;
+static u32 score;
 static u8 lives;
 static u8 gameOver, attackFlash, facingLeft, animationTick;
 static u16 previousButtons;
@@ -41,7 +41,7 @@ static void resetGame(void)
 
 static void updateHud(void)
 {
-    char buf[8];
+    char buf[11];
     if (shownScore != score)
     {
         uintToStr(score, buf, 1);
