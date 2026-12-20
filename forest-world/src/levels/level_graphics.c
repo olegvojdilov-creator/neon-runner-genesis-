@@ -192,13 +192,13 @@ void drawWorld(void)
     tileAt(29, FLOOR_0 - 1, T_STAR);
 
     /* Continuous ladders between the three decks. */
-    for (y = FLOOR_2 + 1; y < FLOOR_1; y++) tileAt(20, y, T_LADDER);
+    for (y = FLOOR_2 + 2; y < FLOOR_1; y++) tileAt(20, y, T_LADDER);
     for (y = FLOOR_1 + 2; y < FLOOR_0; y++)
     {
         tileAt(8, y, T_LADDER);
         tileAt(32, y, T_LADDER);
     }
-    for (y = FLOOR_2 + 1; y < FLOOR_1; y++) tileAt(32, y, T_LADDER);
+    for (y = FLOOR_2 + 2; y < FLOOR_1; y++) tileAt(32, y, T_LADDER);
 
     /* Collectible glints. */
     tileAt(34, FLOOR_1 - 1, T_ORB);
