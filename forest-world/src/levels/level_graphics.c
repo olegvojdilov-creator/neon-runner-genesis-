@@ -153,6 +153,7 @@ void initGraphics(void)
 {
     u16 i;
     setPalette();
+    buildForestTigerFrames();
     for (i = 0; i < T_COUNT; i++) VDP_loadTileData(worldTiles[i], GFX_BASE + i, 1, DMA);
     VDP_loadTileData(forestTigerAnimTiles, TIGER_GFX_BASE, TIGER_FRAME_COUNT * 16, DMA);
     VDP_loadTileData(forestEnemyTiles, ENEMY_GFX_BASE, 9, DMA);
