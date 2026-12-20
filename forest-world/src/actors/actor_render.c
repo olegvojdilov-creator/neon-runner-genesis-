@@ -18,9 +18,9 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     {
         /* Two authored run poses are paced to the actual 2px/frame movement.
            A one-pixel body lift on the passing phase softens the old rigid stride. */
-        u8 gait = animationTick & 15;
-        frame = (gait < 8) ? 0 : 1;
-        if ((gait & 7) >= 4) py--;
+        u8 gait = animationTick & 7;
+        frame = (gait < 4) ? 0 : 1;
+        if (gait >= 4) py--;
     }
 
     VDP_clearSprites();
