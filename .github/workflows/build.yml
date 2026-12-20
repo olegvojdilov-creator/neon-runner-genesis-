@@ -47,10 +47,16 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'SGDK build failed.' }
           if (-not (Test-Path 'out\rom.bin')) { throw 'Build finished without producing out/rom.bin.' }
 
+      - name: Package ROM ZIP
+        shell: pwsh
+        run: |
+          Compress-Archive -Path 'out\\rom.bin' -DestinationPath 'out\\forest-world-rom.zip' -Force
+          if (-not (Test-Path 'out\\forest-world-rom.zip')) { throw 'ROM ZIP was not created.' }
+
       - name: Upload ROM
         uses: actions/upload-artifact@v4
         with:
           name: forest-world-rom
-          path: out/rom.bin
+          path: out/forest-world-rom.zip
           if-no-files-found: error
           retention-days: 14
