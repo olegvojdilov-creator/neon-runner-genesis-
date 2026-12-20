@@ -207,7 +207,9 @@ static void updateEnemies(void)
             }
             else
             {
-                if (i == 1) e->direction = e->patrolDirection;
+                /* Both beetles return to their own patrol heading when
+                   the player leaves their pursuit zone. */
+                e->direction = e->patrolDirection;
                 e->moveTimer = (i == 0) ? 9 : 13;
             }
 
