@@ -1,7 +1,6 @@
 #include <genesis.h>
 #include "forest_world.h"
 
-/* Sprite presentation only: actor state and gameplay remain in main for now. */
 void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 facingLeft, u8 attackFlash, u8 animationTick)
 {
     u16 frame = 0;
@@ -12,18 +11,13 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     u8 walking = (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) && animationTick;
     s16 i;
 
-    if (attackFlash) frame = 3;
-    else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 2;
+    if (attackFlash) frame = 5;
+    else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 4;
     else if (walking)
     {
-        /* Four-step run cycle: the two original poses alternate with their
-           passing variants. Each pose lasts four movement ticks (8 pixels). */
-        u8 gait = (animationTick >> 2) & 3;
-        if (gait == 0) frame = 0;
-        else if (gait == 1) frame = 4;
-        else if (gait == 2) frame = 1;
-        else frame = 5;
-        if (gait == 1 || gait == 3) py--;
+        /* Four individually authored poses; alternate legs every 4px travelled. */
+        frame = (animationTick >> 1) & 3;
+        if (frame == 1 || frame == 3) py--;
     }
 
     VDP_clearSprites();
@@ -33,7 +27,6 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
         VDP_setSprite(count++, px, py, SPRITE_SIZE(4, 4),
             TILE_ATTR_FULL(PAL0, TRUE, FALSE, facingLeft, TIGER_GFX_BASE + frame * 16));
     }
-
     for (i = 0; i < ENEMY_COUNT; i++)
     {
         s16 ex, ey;
@@ -45,4 +38,3 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     }
     VDP_updateSprites(count, DMA);
 }
-
