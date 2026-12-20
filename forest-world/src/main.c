@@ -1,4 +1,5 @@
 #include <genesis.h>
+#include "tiger_gfx.h"
 
 /*
  * FOREST WORLD - first playable arcade prototype
@@ -43,6 +44,8 @@ static u8 lives;
 static u8 gameOver;
 static u8 attackFlash;
 static u16 previousButtons;
+static bool facingLeft;
+static u8 animationTick;
 
 static const s16 floorRows[FLOOR_COUNT] = { FLOOR_0, FLOOR_1, FLOOR_2 };
 static const s16 ladderXs[3] = { 8, 20, 32 };
@@ -84,6 +87,8 @@ static void resetGame(void)
     lives = 3;
     gameOver = FALSE;
     attackFlash = 0;
+    facingLeft = FALSE;
+    animationTick = 0;
 }
 
 static void drawFloor(s16 row)
@@ -133,9 +138,6 @@ static void drawWorld(void)
         }
     }
 
-    if (!player.invulnerable || ((player.invulnerable & 4) == 0))
-        drawAt(player.x, player.y, "F");
-
     if (attackFlash)
     {
         s16 attackX = player.x + 1;
@@ -148,6 +150,46 @@ static void drawWorld(void)
         drawAt(14, 12, "GAME OVER");
         drawAt(8, 14, "PRESS START TO PLAY AGAIN");
     }
+}
+
+
+static void initTigerGraphics(void)
+{
+    /* Palette indices used by the 4bpp sprite: 6 orange, 7 dark stripes,
+       8 cream muzzle/chest, 9 red sneakers. Index 0 remains transparent. */
+    PAL_setColor(6, RGB24_TO_VDPCOLOR(0xF87820));
+    PAL_setColor(7, RGB24_TO_VDPCOLOR(0x202028));
+    PAL_setColor(8, RGB24_TO_VDPCOLOR(0xF8E8D0));
+    PAL_setColor(9, RGB24_TO_VDPCOLOR(0xD84030));
+    VDP_loadTileData(forestTigerAnimTiles, TILE_USER_INDEX + 16, 64, DMA);
+    VDP_updateSprites(0, DMA);
+}
+
+static void drawTigerSprite(u16 buttons)
+{
+    u16 frame = 0;
+    s16 screenX = (player.x * 8) - 16;
+    s16 screenY = (floorRows[player.floor] - 1) * 8 - 24;
+
+    if (buttons & BUTTON_LEFT) facingLeft = TRUE;
+    if (buttons & BUTTON_RIGHT) facingLeft = FALSE;
+
+    if (attackFlash) frame = 3;
+    else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 2;
+    else if (buttons & (BUTTON_LEFT | BUTTON_RIGHT))
+        frame = (animationTick >> 3) & 1;
+
+    if (screenX > -32 && screenX < 320 &&
+        screenY > -32 && screenY < 224 &&
+        (!player.invulnerable || ((player.invulnerable & 4) == 0)))
+    {
+        VDP_setSprite(0, screenX, screenY, SPRITE_SIZE(4, 4),
+            TILE_ATTR_FULL(PAL0, TRUE, FALSE, facingLeft,
+                           TILE_USER_INDEX + 16 + (frame * 16)));
+        VDP_updateSprites(1, DMA);
+    }
+    else
+        VDP_updateSprites(0, DMA);
 }
 
 static void movePlayer(u16 buttons)
@@ -244,6 +286,7 @@ int main(bool hardReset)
     JOY_init();
     VDP_setScreenWidth320();
     VDP_setTextPlane(BG_A);
+    initTigerGraphics();
     resetGame();
 
     while (TRUE)
@@ -260,6 +303,7 @@ int main(bool hardReset)
         {
             if (buttons & BUTTON_LEFT) movePlayer(BUTTON_LEFT);
             if (buttons & BUTTON_RIGHT) movePlayer(BUTTON_RIGHT);
+            animationTick++;
             if (pressed & BUTTON_UP) movePlayer(BUTTON_UP);
             if (pressed & BUTTON_DOWN) movePlayer(BUTTON_DOWN);
             if (pressed & BUTTON_A) attack();
@@ -283,6 +327,7 @@ int main(bool hardReset)
         }
 
         drawWorld();
+        drawTigerSprite(buttons);
         SYS_doVBlankProcess();
     }
 
