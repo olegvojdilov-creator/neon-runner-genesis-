@@ -24,6 +24,9 @@ typedef struct { s16 x; s16 pixelX; s16 pixelY; s16 floor; s16 targetFloor; u8 c
 typedef struct {
     s16 x;
     s16 floor;
+    s16 pixelY;
+    s16 targetFloor;
+    u8 climbing;
     s8 direction;
     s8 patrolDirection;
     u8 alive;
