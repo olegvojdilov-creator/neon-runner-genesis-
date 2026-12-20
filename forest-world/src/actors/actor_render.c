@@ -43,6 +43,18 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
         ey = enemies[i].pixelY;
         VDP_setSprite(count++, ex, ey, SPRITE_SIZE(3, 3),
             TILE_ATTR_FULL(PAL1, TRUE, FALSE, enemies[i].direction > 0, ENEMY_GFX_BASE));
+
+        /* A visible wind-up marker lets the player read and dodge a beetle
+           attack before contact. Reuse the existing 8x8 star tile: no new
+           VRAM allocation and no extra graphics upload are required. */
+        if (enemies[i].attackWindup)
+        {
+            s16 markerX = ex + 8;
+            s16 markerY = ey - 8;
+            if (markerY >= 0 && markerX >= 0 && markerX < 312)
+                VDP_setSprite(count++, markerX, markerY, SPRITE_SIZE(1, 1),
+                    TILE_ATTR_FULL(PAL0, TRUE, FALSE, FALSE, GFX_BASE + T_STAR));
+        }
     }
     VDP_updateSprites(count, DMA);
 }
