@@ -15,7 +15,7 @@ def fail(message):
     raise SystemExit(1)
 
 def macro(name):
-    match = re.search(rf"^#define\\s+{name}\\s+(.+)$", HEADER, re.M)
+    match = re.search(rf"^#define\s+{name}\s+(.+)$", HEADER, re.M)
     if not match:
         fail(f"missing #define {name}")
     return match.group(1).strip()
@@ -23,8 +23,8 @@ def macro(name):
 def evaluate(expr, values):
     expr = expr.replace("TILE_USER_INDEX", "16")
     for key, value in values.items():
-        expr = re.sub(rf"\\b{key}\\b", str(value), expr)
-    if not re.fullmatch(r"[0-9+*()\\s-]+", expr):
+        expr = re.sub(rf"\b{key}\b", str(value), expr)
+    if not re.fullmatch(r"[0-9+*()\s-]+", expr):
         fail(f"unsupported resource expression: {expr}")
     return eval(expr, {"__builtins__": {}}, {})
 
@@ -33,7 +33,7 @@ gfx_base = 16
 values = {"GFX_BASE": gfx_base, "TIGER_FRAME_COUNT": frame_count}
 tiger_base = evaluate(macro("TIGER_GFX_BASE"), values)
 enemy_base = evaluate(macro("ENEMY_GFX_BASE"), {**values, "TIGER_GFX_BASE": tiger_base})
-enum_match = re.search(r"enum\\s*\\{([^}]+)\\};", HEADER, re.S)
+enum_match = re.search(r"enum\s*\{([^}]+)\};", HEADER, re.S)
 if not enum_match:
     fail("tile enum not found")
 tile_names = [part.strip().split("=")[0].strip() for part in enum_match.group(1).split(",") if part.strip()]
