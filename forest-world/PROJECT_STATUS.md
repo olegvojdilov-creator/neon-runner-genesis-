@@ -39,7 +39,7 @@ Prototype features currently present in source:
 3. Run the new tiger ROM in an emulator and inspect silhouette, frame alignment and palette; compilation alone is not visual validation.
 4. Move the validated tiger artwork to an indexed-PNG / ResComp pipeline, then remove the procedural embedded tile generator.
 5. Replace embedded placeholder art with actual source assets only when the resource import is validated.
-5. Keep emulator validation separate from compilation status; do not ask for user testing of every intermediate ROM.
+6. Keep emulator validation separate from compilation status; do not ask for user testing of every intermediate ROM.
 
 ## Project separation
 
