@@ -7,15 +7,79 @@
 /* 16x16 beetle, hand-pixeled as four 8x8 tiles in row-major order.
    Palette 1: index 0 stays transparent; 1=outline, 2=shadow,
    3=green shell, 4=leaf highlight, 5=amber eyes, 6=face, 7=legs. */
-static const u32 forestEnemyTiles[4 * 8] = {
-    /* upper-left */
-    0x00001000,0x00001000,0x00000100,0x00001111,0x00011666,0x00116555,0x01113333,0x01332244,
-    /* upper-right */
-    0x00010000,0x00010000,0x00100000,0x11110000,0x66611000,0x55611000,0x33331100,0x44233310,
-    /* lower-left */
-    0x01332224,0x01332224,0x00113333,0x00112222,0x01010022,0x00100122,0x00001001,0x00010000,
-    /* lower-right */
-    0x42233310,0x42233310,0x33331100,0x22221100,0x22001010,0x22100100,0x10010000,0x00001000
+static const u32 forestEnemyTiles[9 * 8] = {
+        0x00000000,
+        0x00000000,
+        0x00000000,
+        0x00000000,
+        0x00000000,
+        0x00000000,
+        0x00000003,
+        0x00000133,
+        0x01110000,
+        0x01710000,
+        0x01711000,
+        0x01171000,
+        0x00173101,
+        0x33332333,
+        0x34442444,
+        0x44442444,
+        0x00111000,
+        0x01171000,
+        0x01711000,
+        0x11710000,
+        0x17110000,
+        0x31100000,
+        0x33000000,
+        0x43310000,
+        0x00000334,
+        0x00001334,
+        0x00001344,
+        0x00003334,
+        0x00011334,
+        0x00001333,
+        0x00011333,
+        0x00111133,
+        0x44442444,
+        0x44442444,
+        0x44442444,
+        0x44442444,
+        0x44442444,
+        0x44442444,
+        0x34441444,
+        0x31116111,
+        0x44330000,
+        0x44331000,
+        0x44431000,
+        0x44333000,
+        0x44331100,
+        0x43331000,
+        0x33331100,
+        0x33311110,
+        0x01171113,
+        0x01711111,
+        0x01111171,
+        0x00011711,
+        0x00117110,
+        0x00171100,
+        0x00111000,
+        0x00000000,
+        0x55566655,
+        0x51566651,
+        0x55566655,
+        0x16666666,
+        0x11666661,
+        0x01716171,
+        0x07711007,
+        0x71110000,
+        0x53111711,
+        0x51111171,
+        0x51711111,
+        0x11171000,
+        0x10171100,
+        0x00117100,
+        0x00011100,
+        0x70000000,
 };
 
 /* Hand-authored 4bpp forest tiles. Each row is eight palette indices,
@@ -91,7 +155,7 @@ void initGraphics(void)
     setPalette();
     for (i = 0; i < T_COUNT; i++) VDP_loadTileData(worldTiles[i], GFX_BASE + i, 1, DMA);
     VDP_loadTileData(forestTigerAnimTiles, TIGER_GFX_BASE, TIGER_FRAME_COUNT * 16, DMA);
-    VDP_loadTileData(forestEnemyTiles, ENEMY_GFX_BASE, 4, DMA);
+    VDP_loadTileData(forestEnemyTiles, ENEMY_GFX_BASE, 9, DMA);
 }
 
 static void tileAtPlane(u16 plane, u16 x, u16 y, u16 tile, u8 priority)
