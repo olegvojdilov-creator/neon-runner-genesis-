@@ -24,6 +24,9 @@ static u16 score;
 static u8 lives;
 static u8 gameOver, attackFlash, facingLeft, animationTick;
 static u16 previousButtons;
+static u16 shownScore = 0xFFFF;
+static u8 shownLives = 0xFF;
+static u8 gameOverDrawn = FALSE;
 static const s16 floorRows[FLOOR_COUNT] = { FLOOR_0, FLOOR_1, FLOOR_2 };
 static const s16 ladderXs[3] = { 8, 20, 32 };
 
@@ -109,7 +112,6 @@ static void drawPlatform(s16 row)
 static void drawWorld(void)
 {
     u16 x, y;
-    char buf[8];
 
     VDP_clearPlane(BG_A, TRUE);
     VDP_clearPlane(BG_B, TRUE);
@@ -144,20 +146,34 @@ static void drawWorld(void)
     for (x = 0; x < SCREEN_COLS; x++) tileAt(x, 0, T_STONE);
     VDP_drawText("FOREST WORLD", 1, 0);
     VDP_drawText("SCORE", 24, 0);
-    uintToStr(score, buf, 1); VDP_drawText(buf, 30, 0);
     VDP_drawText("LIVES", 1, 1);
-    uintToStr(lives, buf, 1); VDP_drawText(buf, 7, 1);
-    VDP_drawText("D-PAD MOVE   UP/DOWN CLIMB   A: TIGER KICK", 12, 1);
+    VDP_drawText("D-PAD MOVE  UP/DOWN CLIMB  A: KICK", 12, 1);
+    shownScore = 0xFFFF;
+    shownLives = 0xFF;
 
     /* Small environmental details and animated-object stand-ins. */
     tileAt(5, FLOOR_2 - 1, T_STONE);
     tileAt(34, FLOOR_1 - 1, T_ORB);
     tileAt(35, FLOOR_1 - 1, T_GLOW);
 
-    if (gameOver)
+}
+
+static void updateHud(void)
+{
+    char buf[8];
+    if (shownScore != score)
     {
-        VDP_drawText("GAME OVER", 16, 12);
-        VDP_drawText("PRESS START TO TRY AGAIN", 9, 14);
+        uintToStr(score, buf, 1);
+        VDP_drawText("      ", 30, 0);
+        VDP_drawText(buf, 30, 0);
+        shownScore = score;
+    }
+    if (shownLives != lives)
+    {
+        uintToStr(lives, buf, 1);
+        VDP_drawText("  ", 7, 1);
+        VDP_drawText(buf, 7, 1);
+        shownLives = lives;
     }
 }
 
@@ -260,6 +276,8 @@ int main(bool hardReset)
     VDP_setTextPlane(BG_A);
     initGraphics();
     resetGame();
+    drawWorld();
+    updateHud();
 
     while (TRUE)
     {
@@ -269,7 +287,14 @@ int main(bool hardReset)
 
         if (gameOver)
         {
-            if (pressed & BUTTON_START) resetGame();
+            if (pressed & BUTTON_START)
+            {
+                resetGame();
+                VDP_drawText("                         ", 9, 12);
+                VDP_drawText("                         ", 9, 14);
+                gameOverDrawn = FALSE;
+                shownScore = 0xFFFF; shownLives = 0xFF;
+            }
         }
         else
         {
@@ -286,11 +311,18 @@ int main(bool hardReset)
             if (!enemies[0].alive && !enemies[1].alive)
             {
                 score += 500;
-                resetGame();
+                enemies[0].alive = TRUE; enemies[0].x = 27; enemies[0].floor = 0; enemies[0].direction = -1; enemies[0].moveTimer = 0;
+                enemies[1].alive = TRUE; enemies[1].x = 35; enemies[1].floor = 1; enemies[1].direction = -1; enemies[1].moveTimer = 0;
             }
         }
 
-        drawWorld();
+        if (gameOver && !gameOverDrawn)
+        {
+            VDP_drawText("GAME OVER", 16, 12);
+            VDP_drawText("PRESS START TO TRY AGAIN", 9, 14);
+            gameOverDrawn = TRUE;
+        }
+        updateHud();
         drawActors(buttons);
         SYS_doVBlankProcess();
     }
