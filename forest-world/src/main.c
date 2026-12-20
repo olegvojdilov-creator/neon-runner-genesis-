@@ -18,6 +18,9 @@ static void resetEnemy(Enemy *e, s16 x, s16 floor, s8 direction)
 {
     e->x = x;
     e->floor = floor;
+    e->pixelY = (floor == 0 ? FLOOR_0 : (floor == 1 ? FLOOR_1 : FLOOR_2)) * 8 - 24;
+    e->targetFloor = floor;
+    e->climbing = FALSE;
     e->direction = direction;
     e->patrolDirection = direction;
     e->alive = TRUE;
@@ -158,6 +161,31 @@ static void updateEnemies(void)
 
         if (e->attackCooldown) e->attackCooldown--;
 
+        /* Enemies climb ladders in visible 2-pixel steps instead of
+           teleporting between decks when they reach a ladder column. */
+        if (e->climbing)
+        {
+            s16 targetY = (e->targetFloor == 0 ? FLOOR_0 :
+                           (e->targetFloor == 1 ? FLOOR_1 : FLOOR_2)) * 8 - 24;
+            if (e->pixelY < targetY)
+            {
+                e->pixelY += 2;
+                if (e->pixelY > targetY) e->pixelY = targetY;
+            }
+            else if (e->pixelY > targetY)
+            {
+                e->pixelY -= 2;
+                if (e->pixelY < targetY) e->pixelY = targetY;
+            }
+            if (e->pixelY == targetY)
+            {
+                e->floor = e->targetFloor;
+                e->climbing = FALSE;
+                e->moveTimer = 4;
+            }
+            continue;
+        }
+
         /* A committed attack has a readable wind-up and can be dodged. */
         if (e->attackWindup)
         {
@@ -222,11 +250,12 @@ static void updateEnemies(void)
                 else if (e->x > targetLadder) e->direction = -1;
                 else
                 {
-                    if (player.floor > e->floor) e->floor++;
-                    else e->floor--;
+                    e->targetFloor = (player.floor > e->floor) ? e->floor + 1 : e->floor - 1;
+                    e->climbing = TRUE;
                     e->direction = 0;
+                    e->moveTimer = 0;
                 }
-                e->moveTimer = 7;
+                if (!e->climbing) e->moveTimer = 7;
             }
             else if (e->floor == player.floor && distance >= -alertRange &&
                      distance <= alertRange && distance != 0)
