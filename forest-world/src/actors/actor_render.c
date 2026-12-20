@@ -13,7 +13,7 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
 
     if (attackFlash) frame = 3;
     else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 2;
-    else if (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) frame = (animationTick >> 3) & 1;
+    else if (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) frame = (animationTick >> 2) & 1;
 
     VDP_clearSprites();
     if (px > -32 && px < 320 && py > -32 && py < 224 &&
