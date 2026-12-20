@@ -20,6 +20,7 @@ static void resetEnemy(Enemy *e, s16 x, s16 floor, s8 direction)
     e->x = x;
     e->floor = floor;
     e->direction = direction;
+    e->patrolDirection = direction;
     e->alive = TRUE;
     e->moveTimer = 0;
     e->hp = 2;
@@ -147,12 +148,25 @@ static void updateEnemies(void)
             }
             else
             {
+                /* A guard returns to its assigned patrol direction once the
+                   player leaves its short charge radius. */
+                if (i == 1) e->direction = e->patrolDirection;
                 e->moveTimer = (i == 0) ? 9 : 13;
             }
 
             e->x += e->direction;
-            if (e->x < 2) { e->x = 2; e->direction = 1; }
-            if (e->x > SCREEN_COLS - 3) { e->x = SCREEN_COLS - 3; e->direction = -1; }
+            if (e->x < 2)
+            {
+                e->x = 2;
+                e->direction = 1;
+                e->patrolDirection = 1;
+            }
+            if (e->x > SCREEN_COLS - 3)
+            {
+                e->x = SCREEN_COLS - 3;
+                e->direction = -1;
+                e->patrolDirection = -1;
+            }
         }
 
         if (!e->hurtTimer && !player.invulnerable && e->floor == player.floor &&
