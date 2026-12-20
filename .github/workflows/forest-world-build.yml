@@ -40,6 +40,11 @@ jobs:
           "GDK=$($sgdk -replace '\\','/')" | Out-File -FilePath $env:GITHUB_ENV -Append
           "$sgdk\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
 
+      - name: Validate graphics VRAM budget
+        shell: pwsh
+        run: |
+          python forest-world/tools/validate_graphics_budget.py
+
       - name: Build FOREST WORLD ROM
         shell: pwsh
         working-directory: forest-world
