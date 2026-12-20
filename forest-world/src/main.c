@@ -9,7 +9,7 @@ static u32 score;
 static u8 lives;
 static u8 gameOver, attackFlash, facingLeft, animationTick;
 static u16 previousButtons;
-static u16 shownScore = 0xFFFF;
+static u32 shownScore = 0xFFFFFFFFUL;
 static u8 shownLives = 0xFF;
 static u8 gameOverDrawn = FALSE;
 static u8 horizontalRepeat = 0;
@@ -45,7 +45,7 @@ static void updateHud(void)
     if (shownScore != score)
     {
         uintToStr(score, buf, 1);
-        VDP_drawText("      ", 30, 0);
+        VDP_drawText("          ", 30, 0);
         VDP_drawText(buf, 30, 0);
         shownScore = score;
     }
@@ -275,7 +275,7 @@ int main(bool hardReset)
                 VDP_drawText("                         ", 9, 12);
                 VDP_drawText("                         ", 9, 14);
                 gameOverDrawn = FALSE;
-                shownScore = 0xFFFF; shownLives = 0xFF;
+                shownScore = 0xFFFFFFFFUL; shownLives = 0xFF;
             }
         }
         else
