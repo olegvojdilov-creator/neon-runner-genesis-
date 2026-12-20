@@ -299,7 +299,13 @@ int main(bool hardReset)
                     if (player.pixelX < 8) player.pixelX = 8;
                     if (player.pixelX > (SCREEN_COLS - 2) * 8) player.pixelX = (SCREEN_COLS - 2) * 8;
                     player.x = (player.pixelX + 4) >> 3;
-                    if (player.pixelX != oldPixelX) animationTick++;
+                    if (player.pixelX != oldPixelX)
+                    {
+                        /* Keep a non-zero 1..18 phase while moving. This avoids
+                           the u8 wrap-to-zero frame that briefly forced idle. */
+                        animationTick++;
+                        if (animationTick > 18) animationTick = 1;
+                    }
                     else animationTick = 0;
                 }
                 else animationTick = 0;
