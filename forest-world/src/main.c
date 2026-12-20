@@ -32,7 +32,7 @@ static void resetEnemy(Enemy *e, s16 x, s16 floor, s8 direction)
 
 static void resetGame(void)
 {
-    player.x = 4; player.floor = 0; player.cooldown = 0; player.invulnerable = 0; player.knockback = 0; player.hitFlash = 0;
+    player.x = 4; player.pixelX = 32; player.floor = 0; player.cooldown = 0; player.invulnerable = 0; player.knockback = 0; player.hitFlash = 0;
     resetEnemy(&enemies[0], 27, 0, -1);
     resetEnemy(&enemies[1], 35, 1, -1);
     score = 0; lives = 3; gameOver = FALSE; attackFlash = 0; facingLeft = FALSE; animationTick = 0;
@@ -77,10 +77,6 @@ static void movePlayer(u16 buttons)
     }
     if (buttons & BUTTON_LEFT) facingLeft = TRUE;
     if (buttons & BUTTON_RIGHT) facingLeft = FALSE;
-    if (buttons & BUTTON_LEFT) player.x--;
-    if (buttons & BUTTON_RIGHT) player.x++;
-    if (player.x < 1) player.x = 1;
-    if (player.x > SCREEN_COLS - 2) player.x = SCREEN_COLS - 2;
 }
 
 /* A kick damages rather than instantly deleting a beetle.
@@ -285,17 +281,13 @@ int main(bool hardReset)
             {
                 if (buttons & (BUTTON_LEFT | BUTTON_RIGHT))
                 {
-                    if (!horizontalRepeat)
-                    {
-                        movePlayer(buttons & (BUTTON_LEFT | BUTTON_RIGHT));
-                        horizontalRepeat = 5;
-                    }
-                    else horizontalRepeat--;
+                    s16 step = (buttons & BUTTON_LEFT) ? -2 : 2;
+                    player.pixelX += step;
+                    if (player.pixelX < 8) player.pixelX = 8;
+                    if (player.pixelX > (SCREEN_COLS - 2) * 8) player.pixelX = (SCREEN_COLS - 2) * 8;
+                    player.x = (player.pixelX + 4) >> 3;
+                    animationTick++;
                 }
-                else horizontalRepeat = 0;
-                /* Walk animation advances only while horizontal movement is requested.
-                   Reset on idle so the tiger always starts the gait from a planted pose. */
-                if (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) animationTick++;
                 else animationTick = 0;
                 if (pressed & BUTTON_UP) { movePlayer(BUTTON_UP); animationTick = 0; }
                 if (pressed & BUTTON_DOWN) { movePlayer(BUTTON_DOWN); animationTick = 0; }
@@ -310,9 +302,10 @@ int main(bool hardReset)
             updateEnemies();
             if (player.knockback && player.invulnerable > 72)
             {
-                player.x += player.knockback;
-                if (player.x < 1) player.x = 1;
-                if (player.x > SCREEN_COLS - 2) player.x = SCREEN_COLS - 2;
+                player.pixelX += (player.knockback * 2);
+                if (player.pixelX < 8) player.pixelX = 8;
+                if (player.pixelX > (SCREEN_COLS - 2) * 8) player.pixelX = (SCREEN_COLS - 2) * 8;
+                player.x = (player.pixelX + 4) >> 3;
             }
             if (player.hitFlash) player.hitFlash--;
             if (player.cooldown) player.cooldown--;
