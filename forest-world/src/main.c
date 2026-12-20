@@ -278,11 +278,24 @@ static void updateEnemies(void)
     }
 }
 
+static void initInput(void)
+{
+    /* Avoid the full peripheral auto-detection path during startup.
+       Configure port 1 as a standard TH-controlled pad and let SGDK's
+       six-button reader gracefully fall back to a three-button pad. */
+    vu8 *portControl = (vu8 *)0xA10009;
+    vu8 *portData = (vu8 *)0xA10003;
+
+    *portControl = 0x40;
+    *portData = 0x40;
+    JOY_setSupport(PORT_1, JOY_SUPPORT_6BTN);
+}
+
 int main(bool hardReset)
 {
     u16 buttons, pressed;
     (void)hardReset;
-    JOY_init();
+    initInput();
     VDP_setScreenWidth320();
     VDP_setTextPlane(BG_A);
     initGraphics();
@@ -292,6 +305,7 @@ int main(bool hardReset)
 
     while (TRUE)
     {
+        JOY_update();
         buttons = JOY_readJoypad(JOY_1);
         pressed = buttons & (u16)~previousButtons;
         previousButtons = buttons;
