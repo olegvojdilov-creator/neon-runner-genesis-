@@ -12,7 +12,6 @@ static u16 previousButtons;
 static u32 shownScore = 0xFFFFFFFFUL;
 static u8 shownLives = 0xFF;
 static u8 gameOverDrawn = FALSE;
-static u8 horizontalRepeat = 0;
 static const s16 ladderXs[3] = { 8, 20, 32 };
 
 static void resetEnemy(Enemy *e, s16 x, s16 floor, s8 direction)
@@ -36,7 +35,7 @@ static void resetGame(void)
     resetEnemy(&enemies[0], 27, 0, -1);
     resetEnemy(&enemies[1], 35, 1, -1);
     score = 0; lives = 3; gameOver = FALSE; attackFlash = 0; facingLeft = FALSE; animationTick = 0;
-    horizontalRepeat = 0; previousButtons = 0; gameOverDrawn = FALSE;
+    previousButtons = 0; gameOverDrawn = FALSE;
 }
 
 static void updateHud(void)
@@ -281,12 +280,16 @@ int main(bool hardReset)
             {
                 if (buttons & (BUTTON_LEFT | BUTTON_RIGHT))
                 {
+                    s16 oldPixelX = player.pixelX;
                     s16 step = (buttons & BUTTON_LEFT) ? -2 : 2;
+                    if (buttons & BUTTON_LEFT) facingLeft = TRUE;
+                    else facingLeft = FALSE;
                     player.pixelX += step;
                     if (player.pixelX < 8) player.pixelX = 8;
                     if (player.pixelX > (SCREEN_COLS - 2) * 8) player.pixelX = (SCREEN_COLS - 2) * 8;
                     player.x = (player.pixelX + 4) >> 3;
-                    animationTick++;
+                    if (player.pixelX != oldPixelX) animationTick++;
+                    else animationTick = 0;
                 }
                 else animationTick = 0;
                 if (pressed & BUTTON_UP) { movePlayer(BUTTON_UP); animationTick = 0; }
@@ -295,7 +298,6 @@ int main(bool hardReset)
             }
             else
             {
-                horizontalRepeat = 0;
                 animationTick = 0;
             }
 
