@@ -1,33 +1,27 @@
-# FOREST WORLD — Recovery Passport
+# FOREST WORLD — Project Status
 
-- Repository: https://github.com/olegvojdilov-creator/neon-runner-genesis-
-- Working branch: `forest-world`
-- Project directory: `forest-world/`
-- Target: Sega Mega Drive / Genesis
-- Toolchain target: SGDK 2.11
-- Emulator release target: Android MD.emu
-- Current status: project definition committed; no game code or ROM yet.
+## Current milestone: Playable prototype 01
 
-## Keep the projects separate
+Implemented in source:
+- three-floor single-screen arena;
+- ladder locations and floor transitions;
+- D-pad movement;
+- A-button melee attack;
+- two patrolling enemies;
+- player damage, lives and invulnerability window;
+- score, arena-clear and restart loop;
+- separate SGDK 2.11 GitHub Actions workflow.
 
-- `main` remains the original FOREST KILLER side-scrolling platformer.
-- `forest-world` is the new single-screen/multi-floor ladder arcade project.
-- Do not overwrite or refactor FOREST KILLER to implement FOREST WORLD.
+## Not yet implemented
+- production pixel-art character and enemy sprites;
+- falling collectible bonuses;
+- sound effects and music;
+- title screen and polished HUD;
+- multiple waves, enemy variety and difficulty progression;
+- emulator validation.
 
-## First implementation task
+## Required next action
+Wait for the GitHub Actions build on branch `forest-world`. If it succeeds, download the `forest-world-rom` artifact and test the ROM in MD.emu on Android. Record any compile or gameplay issues before advancing to the art/bonus milestone.
 
-Create an independent SGDK project under `forest-world/` with:
-- `src/main.c`
-- `res/` and `inc/` only when actual assets/headers exist
-- a branch-specific GitHub Actions workflow that installs SGDK 2.11 and builds from `forest-world/`
-- an artifact named `forest-world-rom` containing `rom.bin`
-
-The first ROM milestone is a bootable title/test screen. After that, implement one playable arena with floors and ladders. Avoid importing the old scrolling camera and momentum platformer physics.
-
-## Required validation
-
-1. GitHub Actions build succeeds and produces a ROM.
-2. Download the exact artifact from Actions.
-3. Launch it in MD.emu on Android.
-4. Verify boot, display, input and restart.
-5. Record what was actually tested; never equate compilation with emulator compatibility.
+## Project separation
+The original FOREST KILLER on `main` is not modified by this project.
