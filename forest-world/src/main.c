@@ -26,6 +26,8 @@ static void resetEnemy(Enemy *e, s16 x, s16 floor, s8 direction)
     e->hp = 2;
     e->hurtTimer = 0;
     e->knockback = 0;
+    e->attackWindup = 0;
+    e->attackCooldown = 0;
 }
 
 static void resetGame(void)
@@ -119,7 +121,35 @@ static void updateEnemies(void)
     for (i = 0; i < ENEMY_COUNT; i++)
     {
         Enemy *e = &enemies[i];
+        s16 gap;
         if (!e->alive) continue;
+
+        if (e->attackCooldown) e->attackCooldown--;
+
+        /* A committed attack has a readable wind-up and can be dodged. */
+        if (e->attackWindup)
+        {
+            gap = e->x - player.x;
+            if (e->floor != player.floor || gap > 1 || gap < -1)
+            {
+                e->attackWindup = 0;
+                e->attackCooldown = 10;
+            }
+            else
+            {
+                e->attackWindup--;
+                if (!e->attackWindup && !player.invulnerable)
+                {
+                    if (lives) lives--;
+                    player.invulnerable = 90;
+                    player.x = 4;
+                    player.floor = 0;
+                    e->attackCooldown = 55;
+                    if (!lives) gameOver = TRUE;
+                }
+                continue;
+            }
+        }
 
         if (e->hurtTimer)
         {
@@ -139,8 +169,7 @@ static void updateEnemies(void)
             s16 distance = player.x - e->x;
             s16 alertRange = (i == 0) ? 8 : 5;
 
-            /* Hunter beetle can change floors through a ladder. It only
-               climbs one connected deck at a time; the guard stays local. */
+            /* Hunter beetle can change floors through a ladder. */
             if (i == 0 && e->floor != player.floor)
             {
                 s16 ladderA, ladderB, targetLadder;
@@ -203,14 +232,14 @@ static void updateEnemies(void)
             }
         }
 
-        if (!e->hurtTimer && !player.invulnerable && e->floor == player.floor &&
-            e->x - player.x <= 1 && e->x - player.x >= -1)
+        /* Contact starts a telegraphed attack instead of dealing instant damage. */
+        gap = e->x - player.x;
+        if (!e->hurtTimer && !player.invulnerable && !e->attackCooldown &&
+            e->floor == player.floor && gap <= 1 && gap >= -1)
         {
-            if (lives) lives--;
-            player.invulnerable = 90;
-            player.x = 4;
-            player.floor = 0;
-            if (!lives) gameOver = TRUE;
+            e->attackWindup = 14;
+            e->direction = (gap < 0) ? 1 : -1;
+            e->moveTimer = 0;
         }
     }
 }
