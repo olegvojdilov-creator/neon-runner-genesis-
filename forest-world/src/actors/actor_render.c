@@ -20,8 +20,11 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
         /* Six poses, each held for three movement ticks: a complete stride
            takes 18 movement ticks and avoids the old three-pose shuffle. */
         frame = ((animationTick - 1) / 3) % 6;
-        /* Small two-beat body bounce follows the alternating leg groups. */
-        if (frame == 1 || frame == 2 || frame == 4) py--;
+        /* Follow the stride with a six-step body arc: push-off, rise,
+           airborne peak, descent, contact and recovery. */
+        if (frame == 1 || frame == 3) py--;
+        else if (frame == 2) py -= 2;
+        else if (frame == 5) py++;
     }
 
     VDP_clearSprites();
