@@ -47,6 +47,15 @@ jobs:
           & "$env:GDK_WIN\bin\make.exe" -f "$env:GDK_WIN\makefile.gen" release
           if ($LASTEXITCODE -ne 0) { throw 'SGDK build failed.' }
           if (-not (Test-Path 'out\rom.bin')) { throw 'Build finished without producing out/rom.bin.' }
+          # Replace SGDK's placeholder cartridge titles with the actual game title.
+          $rom = [System.IO.File]::ReadAllBytes('out/rom.bin')
+          $title = [System.Text.Encoding]::ASCII.GetBytes('FOREST WORLD')
+          foreach ($offset in @(0x120, 0x150)) {
+            [Array]::Clear($rom, $offset, 48)
+            [Array]::Copy($title, 0, $rom, $offset, $title.Length)
+            for ($i = $title.Length; $i -lt 48; $i++) { $rom[$offset + $i] = 0x20 }
+          }
+          [System.IO.File]::WriteAllBytes('out/rom.bin', $rom)
 
       - name: Validate ROM header
         shell: pwsh
