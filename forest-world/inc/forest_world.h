@@ -1,0 +1,21 @@
+#ifndef FOREST_WORLD_H
+#define FOREST_WORLD_H
+
+#include <genesis.h>
+
+#define SCREEN_COLS 40
+#define SCREEN_ROWS 28
+#define FLOOR_COUNT 3
+#define ENEMY_COUNT 2
+#define GFX_BASE TILE_USER_INDEX
+#define FLOOR_0 22
+#define FLOOR_1 15
+#define FLOOR_2 8
+
+enum { T_SKY, T_CLOUD, T_LEAF, T_TRUNK, T_GRASS, T_SOIL, T_LADDER,
+       T_ENEMY, T_ORB, T_GLOW, T_STONE, T_STAR, T_COUNT };
+
+void initGraphics(void);
+void drawWorld(void);
+
+#endif
