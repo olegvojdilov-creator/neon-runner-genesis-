@@ -139,7 +139,7 @@ void drawWorld(void)
     VDP_drawText("FOREST WORLD", 1, 0);
     VDP_drawText("SCORE", 24, 0);
     VDP_drawText("LIVES", 1, 1);
-    VDP_drawText("D-PAD MOVE  UP/DOWN CLIMB  A: KICK", 12, 1);
+    VDP_drawText("MOVE  CLIMB  A:KICK", 18, 1);
 
     /* Small environmental details and animated-object stand-ins. */
     tileAt(5, FLOOR_2 - 1, T_STONE);
