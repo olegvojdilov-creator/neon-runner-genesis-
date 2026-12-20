@@ -22,7 +22,8 @@ static Player player;
 static Enemy enemies[ENEMY_COUNT];
 static u16 score;
 static u8 lives;
-static u8 gameOver, attackFlash, previousButtons, facingLeft, animationTick;
+static u8 gameOver, attackFlash, facingLeft, animationTick;
+static u16 previousButtons;
 static const s16 floorRows[FLOOR_COUNT] = { FLOOR_0, FLOOR_1, FLOOR_2 };
 static const s16 ladderXs[3] = { 8, 20, 32 };
 
@@ -189,7 +190,7 @@ static void drawActors(u16 buttons)
         if (!enemies[i].alive) continue;
         ex = enemies[i].x * 8 - 4;
         ey = (floorRows[enemies[i].floor] - 1) * 8 - 8;
-        VDP_setSprite(count++, ex, ey, SPRITE_SIZE(2, 2),
+        VDP_setSprite(count++, ex, ey, SPRITE_SIZE(1, 1),
             TILE_ATTR_FULL(PAL0, TRUE, FALSE, enemies[i].direction > 0, GFX_BASE + T_ENEMY));
     }
     VDP_updateSprites(count, DMA);
