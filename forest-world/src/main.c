@@ -135,7 +135,18 @@ static void updateEnemies(void)
         else if (e->moveTimer) e->moveTimer--;
         else
         {
-            e->moveTimer = 9;
+            s16 distance = player.x - e->x;
+            /* Beetles become hunters when the player enters their patrol radius. */
+            if (e->floor == player.floor && distance >= -8 && distance <= 8 && distance != 0)
+            {
+                e->direction = (distance > 0) ? 1 : -1;
+                e->moveTimer = 5;
+            }
+            else
+            {
+                e->moveTimer = 9;
+            }
+
             e->x += e->direction;
             if (e->x < 2) { e->x = 2; e->direction = 1; }
             if (e->x > SCREEN_COLS - 3) { e->x = SCREEN_COLS - 3; e->direction = -1; }
