@@ -133,7 +133,7 @@ static void setPalette(void)
     PAL_setColor(8, RGB24_TO_VDPCOLOR(0xF8E8D0));
     PAL_setColor(9, RGB24_TO_VDPCOLOR(0xD84030));
     PAL_setColor(10, RGB24_TO_VDPCOLOR(0xF8D830));
-    PAL_setColor(11, RGB24_TO_VDPCOLOR(0x405878));
+    PAL_setColor(11, RGB24_TO_VDPCOLOR(0xFFB050)); /* tiger coat highlight */
     PAL_setColor(12, RGB24_TO_VDPCOLOR(0x60D8F0));
     PAL_setColor(13, RGB24_TO_VDPCOLOR(0xA8E858));
     PAL_setColor(14, RGB24_TO_VDPCOLOR(0xD8D0B8));
