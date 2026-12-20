@@ -75,8 +75,8 @@ void initGraphics(void)
     u16 i;
     setPalette();
     for (i = 0; i < T_COUNT; i++) VDP_loadTileData(worldTiles[i], GFX_BASE + i, 1, DMA);
-    VDP_loadTileData(forestTigerAnimTiles, GFX_BASE + 16, 64, DMA);
-    VDP_loadTileData(forestEnemyTiles, GFX_BASE + 80, 4, DMA);
+    VDP_loadTileData(forestTigerAnimTiles, TIGER_GFX_BASE, TIGER_FRAME_COUNT * 16, DMA);
+    VDP_loadTileData(forestEnemyTiles, ENEMY_GFX_BASE, 4, DMA);
 }
 
 static void tileAt(u16 x, u16 y, u16 tile)
