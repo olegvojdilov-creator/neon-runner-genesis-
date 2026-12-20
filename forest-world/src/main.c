@@ -31,6 +31,18 @@ static u8 horizontalRepeat = 0;
 static const s16 floorRows[FLOOR_COUNT] = { FLOOR_0, FLOOR_1, FLOOR_2 };
 static const s16 ladderXs[3] = { 8, 20, 32 };
 
+/* 16x16 forest beetle enemy, four contiguous 8x8 tiles. Palette 1. */
+static const u32 forestEnemyTiles[4 * 8] = {
+    0x00000000,0x000BB000,0x00BEEEB0,0x0BEEEEEB,
+    0x0BEEEEEB,0x00BEEEB0,0x000BB000,0x00000000,
+    0x00000000,0x00000000,0x00000000,0x00000000,
+    0x00000000,0x00000000,0x00000000,0x00000000,
+    0x00000000,0x00B000B0,0x00B000B0,0x0B00000B,
+    0x0B00000B,0x0B00000B,0x00B000B0,0x00000000,
+    0x00000000,0x00000000,0x00000000,0x00000000,
+    0x00000000,0x00000000,0x00000000,0x00000000
+};
+
 /* Each 8x8 pattern is hand-authored 4bpp pixel art. */
 static const u32 worldTiles[T_COUNT][8] = {
  /* Sky */
@@ -76,6 +88,15 @@ static void setPalette(void)
     PAL_setColor(13, RGB24_TO_VDPCOLOR(0xA8E858));
     PAL_setColor(14, RGB24_TO_VDPCOLOR(0xD8D0B8));
     PAL_setColor(15, RGB24_TO_VDPCOLOR(0xC84038));
+
+    /* Beetle palette: dark shell, lime highlights, amber eyes. */
+    PAL_setColor(16, RGB24_TO_VDPCOLOR(0x080C18));
+    PAL_setColor(17, RGB24_TO_VDPCOLOR(0x284828));
+    PAL_setColor(18, RGB24_TO_VDPCOLOR(0x58A838));
+    PAL_setColor(19, RGB24_TO_VDPCOLOR(0xB8E858));
+    PAL_setColor(20, RGB24_TO_VDPCOLOR(0xF8D830));
+    PAL_setColor(21, RGB24_TO_VDPCOLOR(0xF8F0D8));
+    PAL_setColor(22, RGB24_TO_VDPCOLOR(0xA84828));
 }
 
 static void initGraphics(void)
@@ -83,7 +104,7 @@ static void initGraphics(void)
     u16 i;
     setPalette();
     for (i = 0; i < T_COUNT; i++) VDP_loadTileData(worldTiles[i], GFX_BASE + i, 1, DMA);
-    VDP_loadTileData(forestTigerAnimTiles, GFX_BASE + 16, 64, DMA);
+    VDP_loadTileData(forestTigerAnimTiles, GFX_BASE + 16, 64, DMA);\n    VDP_loadTileData(forestEnemyTiles, GFX_BASE + 80, 4, DMA);
 }
 
 static void tileAt(u16 x, u16 y, u16 tile)
@@ -208,7 +229,7 @@ static void drawActors(u16 buttons)
         ex = enemies[i].x * 8 - 4;
         ey = (floorRows[enemies[i].floor] - 1) * 8 - 8;
         VDP_setSprite(count++, ex, ey, SPRITE_SIZE(1, 1),
-            TILE_ATTR_FULL(PAL0, TRUE, FALSE, enemies[i].direction > 0, GFX_BASE + T_ENEMY));
+            TILE_ATTR_FULL(PAL1, TRUE, FALSE, enemies[i].direction > 0, GFX_BASE + 80));
     }
     VDP_updateSprites(count, DMA);
 }
@@ -240,9 +261,16 @@ static void attack(void)
     if (player.cooldown) return;
     attackFlash = 7; player.cooldown = 16;
     for (i = 0; i < ENEMY_COUNT; i++)
-        if (enemies[i].alive && enemies[i].floor == player.floor &&
-            enemies[i].x - player.x >= -2 && enemies[i].x - player.x <= 2)
-        { enemies[i].alive = FALSE; score += 100; }
+        if (enemies[i].alive && enemies[i].floor == player.floor)
+        {
+            s16 delta = enemies[i].x - player.x;
+            if ((!facingLeft && delta >= 0 && delta <= 3) ||
+                (facingLeft && delta <= 0 && delta >= -3))
+            {
+                enemies[i].alive = FALSE;
+                score += 100;
+            }
+        }
 }
 
 static void updateEnemies(void)
