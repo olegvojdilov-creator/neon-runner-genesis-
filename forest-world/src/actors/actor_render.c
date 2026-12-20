@@ -16,11 +16,14 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 2;
     else if (walking)
     {
-        /* Two authored run poses are paced to the actual 2px/frame movement.
-           A one-pixel body lift on the passing phase softens the old rigid stride. */
-        u8 gait = animationTick & 7;
-        frame = (gait < 4) ? 0 : 1;
-        if (gait >= 4) py--;
+        /* Four-step run cycle: the two original poses alternate with their
+           passing variants. Each pose lasts four movement ticks (8 pixels). */
+        u8 gait = (animationTick >> 2) & 3;
+        if (gait == 0) frame = 0;
+        else if (gait == 1) frame = 4;
+        else if (gait == 2) frame = 1;
+        else frame = 5;
+        if (gait == 1 || gait == 3) py--;
     }
 
     VDP_clearSprites();
