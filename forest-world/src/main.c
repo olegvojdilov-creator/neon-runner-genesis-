@@ -104,6 +104,9 @@ static void attack(void)
             if (e->hp) e->hp--;
             e->hurtTimer = 14;
             e->knockback = facingLeft ? 1 : -1;
+            /* A successful kick interrupts a beetle's pending attack. */
+            e->attackWindup = 0;
+            e->attackCooldown = 20;
             e->moveTimer = 0;
             score += 50;
             if (!e->hp)
