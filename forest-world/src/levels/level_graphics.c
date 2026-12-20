@@ -76,7 +76,7 @@ static void setPalette(void)
     PAL_setColor(22, RGB24_TO_VDPCOLOR(0xA84828));
 }
 
-static void initGraphics(void)
+void initGraphics(void)
 {
     u16 i;
     setPalette();
@@ -101,7 +101,7 @@ static void drawPlatform(s16 row)
     }
 }
 
-static void drawWorld(void)
+void drawWorld(void)
 {
     u16 x, y;
 
@@ -140,8 +140,6 @@ static void drawWorld(void)
     VDP_drawText("SCORE", 24, 0);
     VDP_drawText("LIVES", 1, 1);
     VDP_drawText("D-PAD MOVE  UP/DOWN CLIMB  A: KICK", 12, 1);
-    shownScore = 0xFFFF;
-    shownLives = 0xFF;
 
     /* Small environmental details and animated-object stand-ins. */
     tileAt(5, FLOOR_2 - 1, T_STONE);
