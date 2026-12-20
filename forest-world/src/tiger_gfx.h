@@ -1,8 +1,10 @@
 #ifndef FOREST_WORLD_TIGER_GFX_H
 #define FOREST_WORLD_TIGER_GFX_H
 
-/* Reused 32x32 FOREST tiger poses from the existing FOREST KILLER art prototype.
- * Six frames: run A, run B, airborne/climb, Tiger Kick, passing A, passing B. 4bpp Mega Drive tiles.
+/* FOREST WORLD 32x32 tiger poses, 4bpp Mega Drive tiles.
+ * Frames 0-1 are the original run poses; 2 is climb/airborne; 3 is kick.
+ * Frames 4-5 are derived passing poses used to create a four-step run cycle.
+ * These embedded arrays are an interim source pending indexed PNG artwork.
  */
 static const u32 forestTigerAnimTiles[6 * 16 * 8] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000007, 0x00000707,
