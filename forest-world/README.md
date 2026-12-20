@@ -10,7 +10,7 @@ The existing code is an early controller-playable arena prototype:
 - two patrolling enemies, damage/lives, score and restart loop;
 - a 32×32 FOREST tiger sprite with six embedded poses (four-frame run cycle plus climb and kick poses).
 
-This is not finished art or a release candidate. The current arena, beetle and HUD still need a proper art pass; ladder movement and gameplay feedback need refinement; sound, music, bonuses and wave progression are not complete. The current six-frame tiger set still uses two derived passing poses, not final hand-authored animation artwork. A successful build is not proof of emulator compatibility.
+This is not finished art or a release candidate. The current arena, beetle and HUD still need a proper art pass; ladder movement and gameplay feedback need refinement; sound, music, bonuses and wave progression are not complete. The current eight-pose tiger set is an improved prototype pass; final imported sprite-sheet artwork and emulator visual validation remain outstanding. A successful build is not proof of emulator compatibility.
 
 ## Production structure
 
