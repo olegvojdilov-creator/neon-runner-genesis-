@@ -16,7 +16,16 @@ enum { T_SKY, T_CLOUD, T_LEAF, T_TRUNK, T_GRASS, T_SOIL, T_LADDER,
        T_ENEMY, T_ORB, T_GLOW, T_STONE, T_STAR, T_COUNT };
 
 typedef struct { s16 x; s16 floor; u8 cooldown; u8 invulnerable; } Player;
-typedef struct { s16 x; s16 floor; s8 direction; u8 alive; u8 moveTimer; } Enemy;
+typedef struct {
+    s16 x;
+    s16 floor;
+    s8 direction;
+    u8 alive;
+    u8 moveTimer;
+    u8 hp;
+    u8 hurtTimer;
+    s8 knockback;
+} Enemy;
 
 void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 facingLeft, u8 attackFlash, u8 animationTick);
 void initGraphics(void);
