@@ -11,13 +11,14 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     u8 walking = (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) && animationTick;
     s16 i;
 
-    if (attackFlash) frame = 5;
-    else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 4;
+    if (attackFlash) frame = 7;
+    else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 6;
     else if (walking)
     {
         /* Four individually authored poses; alternate legs every 4px travelled. */
-        frame = (animationTick >> 1) & 3;
-        if (frame == 1 || frame == 3) py--;
+        frame = (animationTick >> 1) % 6;
+        if (frame == 1 || frame == 4) py--;
+        else if (frame == 2 || frame == 5) py++;
     }
 
     VDP_clearSprites();
