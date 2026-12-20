@@ -28,7 +28,7 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
         (!player->invulnerable || (player->hitFlash ? ((player->hitFlash & 2) == 0) : ((player->invulnerable & 4) == 0))))
     {
         VDP_setSprite(count++, px, py, SPRITE_SIZE(4, 4),
-            TILE_ATTR_FULL(PAL0, TRUE, FALSE, facingLeft, GFX_BASE + 16 + frame * 16));
+            TILE_ATTR_FULL(PAL0, TRUE, FALSE, facingLeft, TIGER_GFX_BASE + frame * 16));
     }
 
     for (i = 0; i < ENEMY_COUNT; i++)
@@ -38,7 +38,7 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
         ex = enemies[i].x * 8 - 4;
         ey = (floorRows[enemies[i].floor] - 1) * 8 - 8;
         VDP_setSprite(count++, ex, ey, SPRITE_SIZE(2, 2),
-            TILE_ATTR_FULL(PAL1, TRUE, FALSE, enemies[i].direction > 0, GFX_BASE + 80));
+            TILE_ATTR_FULL(PAL1, TRUE, FALSE, enemies[i].direction > 0, ENEMY_GFX_BASE));
     }
     VDP_updateSprites(count, DMA);
 }
