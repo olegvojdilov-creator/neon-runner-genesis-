@@ -1,9 +1,7 @@
 #include <genesis.h>
 #include "forest_world.h"
 
-/* FOREST WORLD — illustrated arena rebuild, SGDK 2.11 */
-typedef struct { s16 x; s16 floor; u8 cooldown; u8 invulnerable; } Player;
-typedef struct { s16 x; s16 floor; s8 direction; u8 alive; u8 moveTimer; } Enemy;
+/* FOREST WORLD — gameplay orchestration, SGDK 2.11 */
 
 static Player player;
 static Enemy enemies[ENEMY_COUNT];
@@ -51,39 +49,7 @@ static void drawActors(u16 buttons)
     u16 frame = 0;
     s16 px = (player.x * 8) - 16;
     s16 py = (floorRows[player.floor] - 1) * 8 - 24;
-    u16 count = 0;
-    s16 i;
-
-    if (buttons & BUTTON_LEFT) facingLeft = TRUE;
-    if (buttons & BUTTON_RIGHT) facingLeft = FALSE;
-    if (attackFlash) frame = 3;
-    else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 2;
-    else if (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) frame = (animationTick >> 3) & 1;
-
-    VDP_clearSprites();
-    if (px > -32 && px < 320 && py > -32 && py < 224 &&
-        (!player.invulnerable || ((player.invulnerable & 4) == 0)))
-    {
-        VDP_setSprite(count++, px, py, SPRITE_SIZE(4, 4),
-            TILE_ATTR_FULL(PAL0, TRUE, FALSE, facingLeft, GFX_BASE + 16 + frame * 16));
-    }
-
-    for (i = 0; i < ENEMY_COUNT; i++)
-    {
-        s16 ex, ey;
-        if (!enemies[i].alive) continue;
-        ex = enemies[i].x * 8 - 4;
-        ey = (floorRows[enemies[i].floor] - 1) * 8 - 8;
-        VDP_setSprite(count++, ex, ey, SPRITE_SIZE(2, 2),
-            TILE_ATTR_FULL(PAL1, TRUE, FALSE, enemies[i].direction > 0, GFX_BASE + 80));
-    }
-    VDP_updateSprites(count, DMA);
-}
-
-static void movePlayer(u16 buttons)
-{
-    if (buttons & BUTTON_LEFT) { player.x--; facingLeft = TRUE; }
-    if (buttons & BUTTON_RIGHT) { player.x++; facingLeft = FALSE; }
+    u16 count = t = FALSE; }
     if (player.x < 1) player.x = 1;
     if (player.x > SCREEN_COLS - 2) player.x = SCREEN_COLS - 2;
 
@@ -208,7 +174,7 @@ int main(bool hardReset)
             gameOverDrawn = TRUE;
         }
         updateHud();
-        drawActors(buttons);
+        drawActors(&player, enemies, buttons, facingLeft, attackFlash, animationTick);
         SYS_doVBlankProcess();
     }
     return 0;
