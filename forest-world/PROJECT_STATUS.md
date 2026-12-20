@@ -13,14 +13,14 @@ Added:
 
 ## Current runtime (still prototype code)
 
-The existing `src/main.c` still contains the arena, actor updates, combat, HUD and rendering together. It has not yet been split. The first 32×32 tiger and 16×16 beetle are still embedded tile data; the arena is hand-authored tile data. No production sprite sheet or ResComp manifest has been integrated yet.
+The existing `src/main.c` still contains the arena, actor updates, combat, HUD and rendering together. It has not yet been split. The 32×32 tiger is now generated as eight distinct embedded 4bpp frames (six running poses, one climbing pose and one kick pose). The 16×16 beetle and arena remain hand-authored tile data. A production PNG / ResComp asset pipeline has not yet been integrated.
 
 Prototype features currently present in source:
 - three-floor single-screen arena and ladder positions;
 - D-pad movement and A-button attack;
 - two patrolling enemies;
 - damage, lives, invulnerability, score and restart loop;
-- first tiger poses and beetle sprite.
+- eight tiger animation poses with separate running, climbing and kick states; beetle sprite.
 
 ## Not yet implemented / not yet verified
 
@@ -30,14 +30,15 @@ Prototype features currently present in source:
 - smooth ladder traversal and robust enemy platform behavior;
 - attack hit effects, collectible drops, waves and difficulty progression;
 - sound effects, music and title screen;
-- emulator validation.
+- emulator validation of the latest tiger sprite and animation.
 
 ## Next engineering steps
 
 1. Preserve the current behavior while defining shared types and interfaces in `inc/`.
 2. Split the runtime into engine, actors, gameplay and levels modules; keep `main.c` as startup/frame orchestration.
-3. Build and inspect the SGDK 2.11 result before moving to the indexed-PNG / ResComp pipeline.
-4. Replace embedded placeholder art with actual source assets only when the resource import is validated.
+3. Run the new tiger ROM in an emulator and inspect silhouette, frame alignment and palette; compilation alone is not visual validation.
+4. Move the validated tiger artwork to an indexed-PNG / ResComp pipeline, then remove the procedural embedded tile generator.
+5. Replace embedded placeholder art with actual source assets only when the resource import is validated.
 5. Keep emulator validation separate from compilation status; do not ask for user testing of every intermediate ROM.
 
 ## Project separation
