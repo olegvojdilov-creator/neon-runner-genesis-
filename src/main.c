@@ -196,6 +196,19 @@ static void initGraphics(void)
     PAL_setColor(17, RGB24_TO_VDPCOLOR(0xA8E858));
     PAL_setColor(18, RGB24_TO_VDPCOLOR(0xE0B878));
 
+    /* FOREST uses a dedicated sprite palette so eye/fur colors do not
+       disturb the world tilemap palette. Index 0 remains transparent. */
+    PAL_setColor(16 + 6, RGB24_TO_VDPCOLOR(0xF87820)); /* orange fur */
+    PAL_setColor(16 + 7, RGB24_TO_VDPCOLOR(0x181010)); /* dark stripes */
+    PAL_setColor(16 + 8, RGB24_TO_VDPCOLOR(0xF8E8D0)); /* cream */
+    PAL_setColor(16 + 9, RGB24_TO_VDPCOLOR(0xC84038)); /* footwear */
+    PAL_setColor(16 + 10, RGB24_TO_VDPCOLOR(0x28B448)); /* green eyes */
+    PAL_setColor(16 + 11, RGB24_TO_VDPCOLOR(0xFFA430)); /* fur highlight */
+    PAL_setColor(16 + 12, RGB24_TO_VDPCOLOR(0xB84810)); /* fur shadow */
+    PAL_setColor(16 + 13, RGB24_TO_VDPCOLOR(0x684028)); /* warm shade */
+    PAL_setColor(16 + 14, RGB24_TO_VDPCOLOR(0x909098)); /* cool shade */
+    PAL_setColor(16 + 15, RGB24_TO_VDPCOLOR(0xFFFFFF)); /* white */
+
     /* Hand-authored 8x8 4bpp pixel tiles. Each row packs eight color nibbles. */
     static const u32 art[T_SPRING + 1][8] =
     {
@@ -322,7 +335,7 @@ static void drawScene(void)
         else if (!player.grounded) frame = 2;     /* airborne tuck pose */
         else if (player.vx > FIX_ONE || player.vx < -FIX_ONE)
         {
-            if (++animTick >= 5)
+            if (++animTick >= 4)
             {
                 animTick = 0;
                 /* Frames 0-1 are the two usable run poses.
@@ -343,7 +356,7 @@ static void drawScene(void)
             (invulnerabilityTimer == 0 || (blinkTimer & 4) == 0))
         {
             VDP_setSprite(0, playerScreenX, playerScreenY, SPRITE_SIZE(4, 4),
-                          TILE_ATTR_FULL(PAL0, TRUE, FALSE, player.vx < 0,
+                          TILE_ATTR_FULL(PAL1, TRUE, FALSE, player.vx < 0,
                                          GFX_BASE + 16 + frame * 16));
             VDP_updateSprites(1, DMA);
         }
