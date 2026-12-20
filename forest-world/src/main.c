@@ -138,34 +138,63 @@ static void updateEnemies(void)
         {
             s16 distance = player.x - e->x;
             s16 alertRange = (i == 0) ? 8 : 5;
-            /* Beetle 0 actively hunts; beetle 1 guards its patrol lane and
-               only makes a short, fast charge when the player gets close. */
-            if (e->floor == player.floor && distance >= -alertRange &&
-                distance <= alertRange && distance != 0)
+
+            /* Hunter beetle can change floors through a ladder. It only
+               climbs one connected deck at a time; the guard stays local. */
+            if (i == 0 && e->floor != player.floor)
+            {
+                s16 ladderA, ladderB, targetLadder;
+                s16 da, db;
+                if (e->floor == 0) { ladderA = 8; ladderB = 32; }
+                else if (e->floor == 1) { ladderA = 20; ladderB = 32; }
+                else { ladderA = 20; ladderB = 32; }
+
+                da = e->x - ladderA; if (da < 0) da = -da;
+                db = e->x - ladderB; if (db < 0) db = -db;
+                targetLadder = (da <= db) ? ladderA : ladderB;
+
+                if (e->x < targetLadder) e->direction = 1;
+                else if (e->x > targetLadder) e->direction = -1;
+                else
+                {
+                    if (player.floor > e->floor) e->floor++;
+                    else e->floor--;
+                }
+                e->moveTimer = 7;
+            }
+            else if (e->floor == player.floor && distance >= -alertRange &&
+                     distance <= alertRange && distance != 0)
             {
                 e->direction = (distance > 0) ? 1 : -1;
                 e->moveTimer = (i == 0) ? 5 : 3;
             }
             else
             {
-                /* A guard returns to its assigned patrol direction once the
-                   player leaves its short charge radius. */
                 if (i == 1) e->direction = e->patrolDirection;
                 e->moveTimer = (i == 0) ? 9 : 13;
             }
 
-            e->x += e->direction;
-            if (e->x < 2)
+            if (i != 0 || e->floor == player.floor)
             {
-                e->x = 2;
-                e->direction = 1;
-                e->patrolDirection = 1;
+                e->x += e->direction;
+                if (e->x < 2)
+                {
+                    e->x = 2;
+                    e->direction = 1;
+                    e->patrolDirection = 1;
+                }
+                if (e->x > SCREEN_COLS - 3)
+                {
+                    e->x = SCREEN_COLS - 3;
+                    e->direction = -1;
+                    e->patrolDirection = -1;
+                }
             }
-            if (e->x > SCREEN_COLS - 3)
+            else if (e->x != 8 && e->x != 20 && e->x != 32)
             {
-                e->x = SCREEN_COLS - 3;
-                e->direction = -1;
-                e->patrolDirection = -1;
+                e->x += e->direction;
+                if (e->x < 2) e->x = 2;
+                if (e->x > SCREEN_COLS - 3) e->x = SCREEN_COLS - 3;
             }
         }
 
