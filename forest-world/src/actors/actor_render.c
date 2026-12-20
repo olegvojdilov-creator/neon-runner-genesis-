@@ -11,16 +11,15 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     u8 walking = (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) && animationTick;
     s16 i;
 
-    /* The current sheet contains three unique locomotion poses (0, 1, 2).
-       Frames 3, 4 and 5 are exact duplicates, so do not waste animation
-       time cycling through them. Keep 0 as the neutral/rest pose. */
+    /* Six locomotion poses: 0-2 are the core stride, 3-5 add
+       alternate leg phases for a fuller running cycle. */
     if (attackFlash) frame = 7;
     else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 6;
     else if (walking)
     {
         /* Each pose holds for four movement ticks. The previous two-tick
            cadence made this three-pose sheet cycle too quickly at run speed. */
-        frame = (animationTick >> 2) % 3;
+        frame = (animationTick >> 2) % 6;
         /* Lift the body through the passing/airborne part, then land cleanly. */
         if (frame == 1) py--;
     }
