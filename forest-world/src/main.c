@@ -281,9 +281,19 @@ int main(bool hardReset)
                 if (buttons & (BUTTON_LEFT | BUTTON_RIGHT))
                 {
                     s16 oldPixelX = player.pixelX;
-                    s16 step = (buttons & BUTTON_LEFT) ? -2 : 2;
-                    if (buttons & BUTTON_LEFT) facingLeft = TRUE;
-                    else facingLeft = FALSE;
+                    s16 step;
+                    /* Left has priority if both directions are held. Keep
+                       facing and movement direction tied to the same choice. */
+                    if (buttons & BUTTON_LEFT)
+                    {
+                        step = -2;
+                        facingLeft = TRUE;
+                    }
+                    else
+                    {
+                        step = 2;
+                        facingLeft = FALSE;
+                    }
                     player.pixelX += step;
                     if (player.pixelX < 8) player.pixelX = 8;
                     if (player.pixelX > (SCREEN_COLS - 2) * 8) player.pixelX = (SCREEN_COLS - 2) * 8;
