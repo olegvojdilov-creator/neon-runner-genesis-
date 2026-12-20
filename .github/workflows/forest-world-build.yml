@@ -69,12 +69,34 @@ jobs:
           # SGDK supplies the standard cartridge header; validate its signature and report title.
           Write-Host "Validated $($rom.Length) bytes; title: $title"
 
+      - name: List build outputs for crash diagnosis
+        shell: pwsh
+        working-directory: forest-world
+        run: |
+          Get-ChildItem -Path 'out' -Recurse -File | ForEach-Object {
+            Write-Host ("{0} ({1} bytes)" -f $_.FullName, $_.Length)
+          }
+
       - name: Package ROM ZIP
         shell: pwsh
         working-directory: forest-world
         run: |
           Compress-Archive -Path 'out/rom.bin' -DestinationPath 'out/forest-world-rom.zip' -Force
           if (-not (Test-Path 'out/forest-world-rom.zip')) { throw 'ROM ZIP was not created.' }
+
+      - name: Upload raw ROM and linker diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-world-diagnostics
+          path: |
+            forest-world/out/rom.bin
+            forest-world/out/*.map
+            forest-world/out/*.elf
+            forest-world/out/*.out
+            forest-world/out/*.lst
+            forest-world/out/*.sym
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Upload ROM
         uses: actions/upload-artifact@v4
