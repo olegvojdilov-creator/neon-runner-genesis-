@@ -17,7 +17,7 @@
 
 enum { T_SKY, T_CLOUD, T_LEAF, T_TRUNK, T_GRASS, T_SOIL, T_LADDER,
        T_ENEMY, T_ORB, T_GLOW, T_STONE, T_STAR,
-       T_SKY_SHADE, T_LEAF_SHADE, T_TRUNK_SHADE, T_GRASS_ALT, T_SOIL_ALT,
+       T_SKY_SHADE, T_LEAF_SHADE, T_TRUNK_SHADE, T_GRASS_ALT, T_SOIL_ALT, T_LADDER_SHADE, T_ROOT, T_MOSS,
        T_COUNT };
 
 typedef struct { s16 x; s16 pixelX; s16 pixelY; s16 floor; s16 targetFloor; u8 climbing; u8 cooldown; u8 invulnerable; s8 knockback; u8 hitFlash; } Player;
