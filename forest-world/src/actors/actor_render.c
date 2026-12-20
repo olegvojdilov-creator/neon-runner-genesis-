@@ -22,8 +22,9 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
         frame = ((animationTick - 1) / 3) % 6;
         /* Follow the stride with a six-step body arc: push-off, rise,
            airborne peak, descent, contact and recovery. */
-        if (frame == 1 || frame == 3) py--;
-        else if (frame == 2) py -= 2;
+        /* Keep the body arc compact so the paws remain readable:
+           push-off, lift, peak, descent, contact, recovery. */
+        if (frame == 1 || frame == 2) py--;
         else if (frame == 4) py++;
     }
 
