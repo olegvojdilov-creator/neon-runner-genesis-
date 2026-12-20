@@ -59,6 +59,11 @@ static void tigerBuildFrame(u8 f)
         tigerEllipse(f,16,18,7,10,7); tigerEllipse(f,16,18,6,9,6);
         tigerLimb(f,12,14,8,10,7,7); tigerLimb(f,20,14,24,10,26,8);
         tigerLimb(f,13,24,10,28,8,29); tigerLimb(f,19,24,22,27,24,29);
+        tigerEllipse(f,22,8,6,6,7); tigerEllipse(f,22,8,5,5,6);
+        tigerLine(f,18,5,17,1,7,3); tigerLine(f,17,1,22,4,7,3);
+        tigerLine(f,25,4,29,1,7,3); tigerLine(f,29,1,29,6,7,3);
+        tigerEllipse(f,26,11,4,2,8); tigerPut(f,29,10,9);
+        tigerPut(f,23,7,10); tigerPut(f,24,7,7);
     }
     else
     {
