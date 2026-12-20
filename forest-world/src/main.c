@@ -27,6 +27,7 @@ static u16 previousButtons;
 static u16 shownScore = 0xFFFF;
 static u8 shownLives = 0xFF;
 static u8 gameOverDrawn = FALSE;
+static u8 horizontalRepeat = 0;
 static const s16 floorRows[FLOOR_COUNT] = { FLOOR_0, FLOOR_1, FLOOR_2 };
 static const s16 ladderXs[3] = { 8, 20, 32 };
 
@@ -97,6 +98,7 @@ static void resetGame(void)
     enemies[0].x = 27; enemies[0].floor = 0; enemies[0].direction = -1; enemies[0].alive = TRUE; enemies[0].moveTimer = 0;
     enemies[1].x = 35; enemies[1].floor = 1; enemies[1].direction = -1; enemies[1].alive = TRUE; enemies[1].moveTimer = 0;
     score = 0; lives = 3; gameOver = FALSE; attackFlash = 0; facingLeft = FALSE; animationTick = 0;
+    horizontalRepeat = 0; previousButtons = 0; gameOverDrawn = FALSE;
 }
 
 static void drawPlatform(s16 row)
@@ -298,10 +300,19 @@ int main(bool hardReset)
         }
         else
         {
-            if (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) movePlayer(buttons & (BUTTON_LEFT | BUTTON_RIGHT));
+            if (buttons & (BUTTON_LEFT | BUTTON_RIGHT))
+            {
+                if (!horizontalRepeat)
+                {
+                    movePlayer(buttons & (BUTTON_LEFT | BUTTON_RIGHT));
+                    horizontalRepeat = 5;
+                }
+                else horizontalRepeat--;
+            }
+            else horizontalRepeat = 0;
             animationTick++;
-            if (pressed & BUTTON_UP) movePlayer(BUTTON_UP);
-            if (pressed & BUTTON_DOWN) movePlayer(BUTTON_DOWN);
+            if (pressed & BUTTON_UP) { movePlayer(BUTTON_UP); animationTick = 0; }
+            if (pressed & BUTTON_DOWN) { movePlayer(BUTTON_DOWN); animationTick = 0; }
             if (pressed & BUTTON_A) attack();
             updateEnemies();
             if (player.cooldown) player.cooldown--;
