@@ -9,11 +9,19 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     s16 px = player->pixelX - 16;
     s16 py = (floorRows[player->floor] - 1) * 8 - 24;
     u16 count = 0;
+    u8 walking = (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) && animationTick;
     s16 i;
 
     if (attackFlash) frame = 3;
     else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 2;
-    else if (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) frame = (animationTick >> 2) & 1;
+    else if (walking)
+    {
+        /* Two authored run poses are paced to the actual 2px/frame movement.
+           A one-pixel body lift on the passing phase softens the old rigid stride. */
+        u8 gait = animationTick & 15;
+        frame = (gait < 8) ? 0 : 1;
+        if ((gait & 7) >= 4) py--;
+    }
 
     VDP_clearSprites();
     if (px > -32 && px < 320 && py > -32 && py < 224 &&
