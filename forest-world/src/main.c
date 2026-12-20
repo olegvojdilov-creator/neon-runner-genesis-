@@ -146,7 +146,11 @@ static void updateEnemies(void)
                 s16 ladderA, ladderB, targetLadder;
                 s16 da, db;
                 if (e->floor == 0) { ladderA = 8; ladderB = 32; }
-                else if (e->floor == 1) { ladderA = 20; ladderB = 32; }
+                else if (e->floor == 1)
+                {
+                    if (player.floor > e->floor) { ladderA = 20; ladderB = 32; }
+                    else { ladderA = 8; ladderB = 32; }
+                }
                 else { ladderA = 20; ladderB = 32; }
 
                 da = e->x - ladderA; if (da < 0) da = -da;
@@ -159,6 +163,7 @@ static void updateEnemies(void)
                 {
                     if (player.floor > e->floor) e->floor++;
                     else e->floor--;
+                    e->direction = 0;
                 }
                 e->moveTimer = 7;
             }
