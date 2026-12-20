@@ -293,7 +293,10 @@ int main(bool hardReset)
                     else horizontalRepeat--;
                 }
                 else horizontalRepeat = 0;
-                animationTick++;
+                /* Walk animation advances only while horizontal movement is requested.
+                   Reset on idle so the tiger always starts the gait from a planted pose. */
+                if (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) animationTick++;
+                else animationTick = 0;
                 if (pressed & BUTTON_UP) { movePlayer(BUTTON_UP); animationTick = 0; }
                 if (pressed & BUTTON_DOWN) { movePlayer(BUTTON_DOWN); animationTick = 0; }
                 if (pressed & BUTTON_A) attack();
