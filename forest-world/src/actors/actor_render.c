@@ -17,7 +17,7 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
 
     VDP_clearSprites();
     if (px > -32 && px < 320 && py > -32 && py < 224 &&
-        (!player->invulnerable || ((player.invulnerable & 4) == 0)))
+        (!player->invulnerable || ((player->invulnerable & 4) == 0)))
     {
         VDP_setSprite(count++, px, py, SPRITE_SIZE(4, 4),
             TILE_ATTR_FULL(PAL0, TRUE, FALSE, facingLeft, GFX_BASE + 16 + frame * 16));
