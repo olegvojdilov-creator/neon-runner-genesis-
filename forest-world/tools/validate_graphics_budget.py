@@ -30,7 +30,7 @@ def evaluate(expr, values):
 
 
 def initializer_body(source, declaration):
-    match = re.search(re.escape(declaration) + r"\\s*=\\s*\\{", source)
+    match = re.search(re.escape(declaration) + r"\s*=\s*\{", source)
     if not match:
         fail(f"missing initialized resource: {declaration}")
     start = match.end() - 1
@@ -100,7 +100,7 @@ enemy_words = len(re.findall(r"0x[0-9A-Fa-f]{8}", enemy_body))
 if enemy_words != enemy_tiles * 8:
     fail(f"beetle data has {enemy_words} packed rows; expected {enemy_tiles * 8}")
 
-tiger_decl = re.search(r"static u32 forestTigerAnimTiles\\[([^]]+)\\]", TIGER)
+tiger_decl = re.search(r"static u32 forestTigerAnimTiles\[([^]]+)\]", TIGER)
 if not tiger_decl:
     fail("tiger animation tile buffer declaration not found")
 tiger_capacity = evaluate(tiger_decl.group(1), {"TIGER_FRAME_COUNT": frame_count})
