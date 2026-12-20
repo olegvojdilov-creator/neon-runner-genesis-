@@ -280,20 +280,29 @@ int main(bool hardReset)
         }
         else
         {
-            if (buttons & (BUTTON_LEFT | BUTTON_RIGHT))
+            /* Brief hit-stun prevents input from fighting the knockback. */
+            if (player.invulnerable <= 72)
             {
-                if (!horizontalRepeat)
+                if (buttons & (BUTTON_LEFT | BUTTON_RIGHT))
                 {
-                    movePlayer(buttons & (BUTTON_LEFT | BUTTON_RIGHT));
-                    horizontalRepeat = 5;
+                    if (!horizontalRepeat)
+                    {
+                        movePlayer(buttons & (BUTTON_LEFT | BUTTON_RIGHT));
+                        horizontalRepeat = 5;
+                    }
+                    else horizontalRepeat--;
                 }
-                else horizontalRepeat--;
+                else horizontalRepeat = 0;
+                animationTick++;
+                if (pressed & BUTTON_UP) { movePlayer(BUTTON_UP); animationTick = 0; }
+                if (pressed & BUTTON_DOWN) { movePlayer(BUTTON_DOWN); animationTick = 0; }
+                if (pressed & BUTTON_A) attack();
             }
-            else horizontalRepeat = 0;
-            animationTick++;
-            if (pressed & BUTTON_UP) { movePlayer(BUTTON_UP); animationTick = 0; }
-            if (pressed & BUTTON_DOWN) { movePlayer(BUTTON_DOWN); animationTick = 0; }
-            if (pressed & BUTTON_A) attack();
+            else
+            {
+                horizontalRepeat = 0;
+                animationTick = 0;
+            }
 
             updateEnemies();
             if (player.knockback && player.invulnerable > 72)
