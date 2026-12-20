@@ -51,12 +51,12 @@ jobs:
         shell: pwsh
         run: |
           Compress-Archive -Path 'out\\rom.bin' -DestinationPath 'out\\forest-killer-rom.zip' -Force
-          if (-not (Test-Path 'out\\forest-world-rom.zip')) { throw 'ROM ZIP was not created.' }
+          if (-not (Test-Path 'out\\forest-killer-rom.zip')) { throw 'ROM ZIP was not created.' }
 
       - name: Upload ROM
         uses: actions/upload-artifact@v4
         with:
           name: forest-killer-rom
-          path: out/forest-world-rom.zip
+          path: out/forest-killer-rom.zip
           if-no-files-found: error
           retention-days: 14
