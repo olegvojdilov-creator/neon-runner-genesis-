@@ -183,7 +183,7 @@ void drawWorld(void)
     /* Roots, grass tufts and small flowers break up the straight platform edge. */
     for (x = 4; x < SCREEN_COLS; x += 8)
     {
-        tileAt(x, FLOOR_2 + 1, T_TRUNK_SHADE);
+        tileAt(x, FLOOR_2 + 2, T_TRUNK_SHADE);
         tileAt(x + 3, FLOOR_1 - 1, T_GRASS_ALT);
         tileAt(x + 5, FLOOR_0 - 1, T_GRASS);
     }
