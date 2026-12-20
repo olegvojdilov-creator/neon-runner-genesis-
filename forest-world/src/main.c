@@ -31,7 +31,8 @@ static void resetEnemy(Enemy *e, s16 x, s16 floor, s8 direction)
 
 static void resetGame(void)
 {
-    player.x = 4; player.pixelX = 32; player.floor = 0; player.cooldown = 0; player.invulnerable = 0; player.knockback = 0; player.hitFlash = 0;
+    player.x = 4; player.pixelX = 32; player.floor = 0; player.targetFloor = 0;
+    player.pixelY = (FLOOR_0 - 1) * 8 - 24; player.climbing = FALSE; player.cooldown = 0; player.invulnerable = 0; player.knockback = 0; player.hitFlash = 0;
     resetEnemy(&enemies[0], 27, 0, -1);
     resetEnemy(&enemies[1], 35, 1, -1);
     score = 0; lives = 3; gameOver = FALSE; attackFlash = 0; facingLeft = FALSE; animationTick = 0;
@@ -59,23 +60,55 @@ static void updateHud(void)
 
 static void movePlayer(u16 buttons)
 {
+    s16 i;
+    if (player.climbing) return;
     if (player.x < 1) player.x = 1;
     if (player.x > SCREEN_COLS - 2) player.x = SCREEN_COLS - 2;
 
-    if ((buttons & BUTTON_UP) && player.floor < FLOOR_COUNT - 1)
+    for (i = 0; i < 3; i++)
     {
-        if ((player.x >= ladderXs[0]-1 && player.x <= ladderXs[0]+1 && player.floor == 0) ||
-            (player.x >= ladderXs[1]-1 && player.x <= ladderXs[1]+1 && player.floor == 1) ||
-            (player.x >= ladderXs[2]-1 && player.x <= ladderXs[2]+1)) player.floor++;
-    }
-    else if ((buttons & BUTTON_DOWN) && player.floor > 0)
-    {
-        if ((player.x >= ladderXs[0]-1 && player.x <= ladderXs[0]+1 && player.floor == 1) ||
-            (player.x >= ladderXs[1]-1 && player.x <= ladderXs[1]+1 && player.floor == 2) ||
-            (player.x >= ladderXs[2]-1 && player.x <= ladderXs[2]+1)) player.floor--;
+        s16 dx = player.x - ladderXs[i];
+        if (dx < -1 || dx > 1) continue;
+        if ((buttons & BUTTON_UP) && player.floor < FLOOR_COUNT - 1 &&
+            (i == 2 || (i == 0 && player.floor == 0) || (i == 1 && player.floor == 1)))
+        {
+            player.targetFloor = player.floor + 1;
+            player.climbing = TRUE;
+            break;
+        }
+        if ((buttons & BUTTON_DOWN) && player.floor > 0 &&
+            (i == 2 || (i == 0 && player.floor == 1) || (i == 1 && player.floor == 2)))
+        {
+            player.targetFloor = player.floor - 1;
+            player.climbing = TRUE;
+            break;
+        }
     }
     if (buttons & BUTTON_LEFT) facingLeft = TRUE;
     if (buttons & BUTTON_RIGHT) facingLeft = FALSE;
+}
+
+static void updateClimb(void)
+{
+    const s16 floorRows[FLOOR_COUNT] = { FLOOR_0, FLOOR_1, FLOOR_2 };
+    s16 targetY;
+    if (!player.climbing) return;
+    targetY = (floorRows[player.targetFloor] - 1) * 8 - 24;
+    if (player.pixelY < targetY)
+    {
+        player.pixelY += 2;
+        if (player.pixelY > targetY) player.pixelY = targetY;
+    }
+    else if (player.pixelY > targetY)
+    {
+        player.pixelY -= 2;
+        if (player.pixelY < targetY) player.pixelY = targetY;
+    }
+    if (player.pixelY == targetY)
+    {
+        player.floor = player.targetFloor;
+        player.climbing = FALSE;
+    }
 }
 
 /* A kick damages rather than instantly deleting a beetle.
@@ -129,7 +162,7 @@ static void updateEnemies(void)
         if (e->attackWindup)
         {
             gap = e->x - player.x;
-            if (e->floor != player.floor || gap > 1 || gap < -1)
+            if (player.climbing || e->floor != player.floor || gap > 1 || gap < -1)
             {
                 e->attackWindup = 0;
                 e->attackCooldown = 10;
@@ -236,7 +269,7 @@ static void updateEnemies(void)
         /* Contact starts a telegraphed attack instead of dealing instant damage. */
         gap = e->x - player.x;
         if (!e->hurtTimer && !player.invulnerable && !e->attackCooldown &&
-            e->floor == player.floor && gap <= 1 && gap >= -1)
+            !player.climbing && e->floor == player.floor && gap <= 1 && gap >= -1)
         {
             e->attackWindup = 14;
             e->direction = (gap < 0) ? 1 : -1;
@@ -279,6 +312,8 @@ int main(bool hardReset)
             /* Brief hit-stun prevents input from fighting the knockback. */
             if (player.invulnerable <= 72)
             {
+                if (!player.climbing)
+                {
                 if (buttons & (BUTTON_LEFT | BUTTON_RIGHT))
                 {
                     s16 oldPixelX = player.pixelX;
@@ -312,12 +347,14 @@ int main(bool hardReset)
                 if (pressed & BUTTON_UP) { movePlayer(BUTTON_UP); animationTick = 0; }
                 if (pressed & BUTTON_DOWN) { movePlayer(BUTTON_DOWN); animationTick = 0; }
                 if (pressed & BUTTON_A) attack();
+                }
             }
             else
             {
                 animationTick = 0;
             }
 
+            updateClimb();
             updateEnemies();
             if (player.knockback && player.invulnerable > 72)
             {
