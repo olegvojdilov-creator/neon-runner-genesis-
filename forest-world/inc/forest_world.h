@@ -15,7 +15,7 @@
 enum { T_SKY, T_CLOUD, T_LEAF, T_TRUNK, T_GRASS, T_SOIL, T_LADDER,
        T_ENEMY, T_ORB, T_GLOW, T_STONE, T_STAR, T_COUNT };
 
-typedef struct { s16 x; s16 floor; u8 cooldown; u8 invulnerable; } Player;
+typedef struct { s16 x; s16 floor; u8 cooldown; u8 invulnerable; s8 knockback; u8 hitFlash; } Player;
 typedef struct {
     s16 x;
     s16 floor;
