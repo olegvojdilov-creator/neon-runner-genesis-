@@ -27,8 +27,6 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     {
         s16 ex, ey;
         if (!enemies[i].alive) continue;
-        if (enemies[i].hurtTimer && (enemies[i].hurtTimer & 2)) continue;
-        if (enemies[i].attackWindup && (enemies[i].attackWindup & 2)) continue;
         ex = enemies[i].x * 8 - 4;
         ey = (floorRows[enemies[i].floor] - 1) * 8 - 8;
         VDP_setSprite(count++, ex, ey, SPRITE_SIZE(2, 2),
