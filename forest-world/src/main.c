@@ -44,12 +44,8 @@ static void updateHud(void)
     }
 }
 
-static void drawActors(u16 buttons)
+static void movePlayer(u16 buttons)
 {
-    u16 frame = 0;
-    s16 px = (player.x * 8) - 16;
-    s16 py = (floorRows[player.floor] - 1) * 8 - 24;
-    u16 count = t = FALSE; }
     if (player.x < 1) player.x = 1;
     if (player.x > SCREEN_COLS - 2) player.x = SCREEN_COLS - 2;
 
@@ -65,6 +61,12 @@ static void drawActors(u16 buttons)
             (player.x >= ladderXs[1]-1 && player.x <= ladderXs[1]+1 && player.floor == 2) ||
             (player.x >= ladderXs[2]-1 && player.x <= ladderXs[2]+1)) player.floor--;
     }
+    if (buttons & BUTTON_LEFT) facingLeft = TRUE;
+    if (buttons & BUTTON_RIGHT) facingLeft = FALSE;
+    if (buttons & BUTTON_LEFT) player.x--;
+    if (buttons & BUTTON_RIGHT) player.x++;
+    if (player.x < 1) player.x = 1;
+    if (player.x > SCREEN_COLS - 2) player.x = SCREEN_COLS - 2;
 }
 
 static void attack(void)
