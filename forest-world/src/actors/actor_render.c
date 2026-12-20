@@ -11,16 +11,17 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     u8 walking = (buttons & (BUTTON_LEFT | BUTTON_RIGHT)) && animationTick;
     s16 i;
 
-    /* Frame 0 is the planted idle stance, not the first running pose. */
+    /* The current sheet contains three unique locomotion poses (0, 1, 2).
+       Frames 3, 4 and 5 are exact duplicates, so do not waste animation
+       time cycling through them. Keep 0 as the neutral/rest pose. */
     if (attackFlash) frame = 7;
     else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 6;
     else if (walking)
     {
-        /* Five distinct run poses: contact, passing, lift, contact, passing. */
-        frame = 1 + ((animationTick >> 1) % 5);
-        /* A restrained one-pixel body bounce follows the airborne phases. */
-        if (frame == 2 || frame == 5) py--;
-        else if (frame == 3) py++;
+        frame = (animationTick >> 1) % 3;
+        /* Small vertical accents on the passing and lift poses. */
+        if (frame == 1) py--;
+        else if (frame == 2) py++;
     }
 
     VDP_clearSprites();
