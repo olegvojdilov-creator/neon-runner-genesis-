@@ -12,6 +12,7 @@ Keep the existing in-game palette indices and colors:
 - 7: dark outline and tiger stripes
 - 8: cream muzzle and chest
 - 9: red sneakers
+- 10: green eye pixel (sprite palette only)
 
 Do not recolor the world or change the shared palette as part of this character pass.
 
@@ -26,7 +27,7 @@ Do not recolor the world or change the shared palette as part of this character 
 
 ## Follow-up animation work
 
-The four replacement poses establish the new character identity. Extend them into a consistent production animation set:
+The four replacement poses establish the new character identity. A dedicated sprite palette now keeps tiger colors separate from the forest tilemap, and the eye pixel is green in every pose. Extend them into a consistent production animation set:
 - 6–8 running frames with clear alternating footfalls and tail follow-through.
 - Separate idle/breathing pose.
 - Jump ascent, apex, and fall poses.
