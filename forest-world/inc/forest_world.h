@@ -26,6 +26,8 @@ typedef struct {
     u8 hp;
     u8 hurtTimer;
     s8 knockback;
+    u8 attackWindup;
+    u8 attackCooldown;
 } Enemy;
 
 void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 facingLeft, u8 attackFlash, u8 animationTick);
