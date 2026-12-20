@@ -343,6 +343,9 @@ static void drawScene(void)
                 runFrame = (runFrame + 1) & 1;
             }
             frame = runFrame;
+            /* A one-pixel vertical bounce gives the two-pose run cycle
+               a little weight without shifting the collision anchor. */
+            if (animTick >= 2) playerScreenY--;
         }
         else
         {
