@@ -18,10 +18,11 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 6;
     else if (walking)
     {
-        frame = (animationTick >> 1) % 3;
-        /* Small vertical accents on the passing and lift poses. */
+        /* Each pose holds for four movement ticks. The previous two-tick
+           cadence made this three-pose sheet cycle too quickly at run speed. */
+        frame = (animationTick >> 2) % 3;
+        /* Lift the body through the passing/airborne part, then land cleanly. */
         if (frame == 1) py--;
-        else if (frame == 2) py++;
     }
 
     VDP_clearSprites();
