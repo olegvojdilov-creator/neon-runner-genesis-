@@ -1,8 +1,7 @@
 #include "forest_world.h"
 #include "tiger_gfx.h"
 
-/* Level and presentation graphics. Source tiles are temporary prototype art;
-   these arrays will be replaced by indexed PNG resources via SGDK ResComp. */
+/* Level and presentation graphics. Hand-packed 4bpp Genesis tiles and sprites. */
 
 /* 24x24 beetle: nine 8x8 tiles, row-major. Palette 1:
    transparent 0, outline 1, deep shell 2, shell green 3,
@@ -97,8 +96,8 @@ static const u32 worldTiles[T_COUNT][8] = {
  {0x33333333,0x23232323,0x33323333,0x33333333,0x32333323,0x33333333,0x33323333,0x33333333},
  /* rich soil */
  {0x55555555,0x55545555,0x55555555,0x54555555,0x55555555,0x55555545,0x55555555,0x55545555},
- /* ladder */
- {0x66000066,0x66000066,0x66666666,0x66000066,0x66000066,0x66666666,0x66000066,0x66000066},
+ /* ladder: dark bark rails, warm wooden rungs, pale worn edges */
+ {0x44000044,0x45555544,0x44444444,0x45555544,0x44000044,0x45555544,0x44444444,0x45555544},
  /* unused enemy marker */
  {0x000DD000,0x00DDDDD0,0x0DD0DD00,0x0DDDDDD0,0x00DDDD00,0x000DD000,0x00D00D00,0x00000000},
  /* orb */
@@ -119,8 +118,8 @@ static const u32 worldTiles[T_COUNT][8] = {
  {0x33333333,0x33323333,0x23333332,0x33333333,0x33323333,0x33333333,0x32333323,0x33333333},
  /* alternate soil */
  {0x55555555,0x55555555,0x55545555,0x55555555,0x55555555,0x55555545,0x55555555,0x55545555},
- /* shaded ladder rails and rung ends */
- {0x77000077,0x77000077,0x77777777,0x77000077,0x77000077,0x77777777,0x77000077,0x77000077},
+ /* shaded ladder: cool shadow on the rail, muted brown rungs */
+ {0x55000055,0x54444455,0x55555555,0x54444455,0x55000055,0x54444455,0x55555555,0x54444455},
  /* exposed twisted root */
  {0x00000000,0x44000000,0x54440000,0x45554400,0x44455554,0x00004445,0x00000044,0x00000000},
  /* moss and tiny ground leaves */
