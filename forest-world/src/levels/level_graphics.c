@@ -4,21 +4,18 @@
 /* Level and presentation graphics. Source tiles are temporary prototype art;
    these arrays will be replaced by indexed PNG resources via SGDK ResComp. */
 
-/* 16x16 beetle: clear silhouette, visible head, shell, antennae and legs.
-   Four 8x8 tiles in row-major order; palette 1. */
+/* 16x16 beetle, hand-pixeled as four 8x8 tiles in row-major order.
+   Palette 1: index 0 stays transparent; 1=outline, 2=shadow,
+   3=green shell, 4=leaf highlight, 5=amber eyes, 6=face, 7=legs. */
 static const u32 forestEnemyTiles[4 * 8] = {
     /* upper-left */
-    0x00000000,0x00002000,0x00023000,0x00234400,
-    0x02344440,0x23444440,0x23444440,0x02333300,
+    0x00001000,0x00001000,0x00000100,0x00001111,0x00011666,0x00116555,0x01113333,0x01332244,
     /* upper-right */
-    0x00000000,0x00000200,0x00002300,0x00023440,
-    0x00234444,0x02344444,0x02344444,0x00233330,
+    0x00010000,0x00010000,0x00100000,0x11110000,0x66611000,0x55611000,0x33331100,0x44233310,
     /* lower-left */
-    0x02000020,0x02000020,0x00200020,0x00020020,
-    0x00022000,0x00200000,0x02000000,0x00000000,
+    0x01332224,0x01332224,0x00113333,0x00112222,0x01010022,0x00100122,0x00001001,0x00010000,
     /* lower-right */
-    0x02000020,0x02000020,0x02000020,0x02000200,
-    0x00022000,0x00000200,0x00000020,0x00000000
+    0x42233310,0x42233310,0x33331100,0x22221100,0x22001010,0x22100100,0x10010000,0x00001000
 };
 
 /* Hand-authored 4bpp forest tiles. Each row is eight palette indices,
@@ -78,14 +75,14 @@ static void setPalette(void)
     PAL_setColor(14, RGB24_TO_VDPCOLOR(0xD8D0B8));
     PAL_setColor(15, RGB24_TO_VDPCOLOR(0xC84038));
 
-    /* Beetle palette: dark shell, lime highlights, amber eyes. */
-    PAL_setColor(16, RGB24_TO_VDPCOLOR(0x080C18));
-    PAL_setColor(17, RGB24_TO_VDPCOLOR(0x284828));
-    PAL_setColor(18, RGB24_TO_VDPCOLOR(0x58A838));
-    PAL_setColor(19, RGB24_TO_VDPCOLOR(0xB8E858));
-    PAL_setColor(20, RGB24_TO_VDPCOLOR(0xF8D830));
-    PAL_setColor(21, RGB24_TO_VDPCOLOR(0xF8F0D8));
-    PAL_setColor(22, RGB24_TO_VDPCOLOR(0xA84828));
+    /* Beetle palette 1. Index 0 is hardware transparency and is never painted. */
+    PAL_setColor(17, RGB24_TO_VDPCOLOR(0x101820)); /* outline */
+    PAL_setColor(18, RGB24_TO_VDPCOLOR(0x284828)); /* shell shadow */
+    PAL_setColor(19, RGB24_TO_VDPCOLOR(0x58A838)); /* shell green */
+    PAL_setColor(20, RGB24_TO_VDPCOLOR(0xB8E858)); /* leaf highlight */
+    PAL_setColor(21, RGB24_TO_VDPCOLOR(0xF8D830)); /* amber eyes */
+    PAL_setColor(22, RGB24_TO_VDPCOLOR(0xF8F0D8)); /* face */
+    PAL_setColor(23, RGB24_TO_VDPCOLOR(0xA84828)); /* legs */
 }
 
 void initGraphics(void)
