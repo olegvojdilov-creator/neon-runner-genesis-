@@ -136,15 +136,18 @@ static void updateEnemies(void)
         else
         {
             s16 distance = player.x - e->x;
-            /* Beetles become hunters when the player enters their patrol radius. */
-            if (e->floor == player.floor && distance >= -8 && distance <= 8 && distance != 0)
+            s16 alertRange = (i == 0) ? 8 : 5;
+            /* Beetle 0 actively hunts; beetle 1 guards its patrol lane and
+               only makes a short, fast charge when the player gets close. */
+            if (e->floor == player.floor && distance >= -alertRange &&
+                distance <= alertRange && distance != 0)
             {
                 e->direction = (distance > 0) ? 1 : -1;
-                e->moveTimer = 5;
+                e->moveTimer = (i == 0) ? 5 : 3;
             }
             else
             {
-                e->moveTimer = 9;
+                e->moveTimer = (i == 0) ? 9 : 13;
             }
 
             e->x += e->direction;
