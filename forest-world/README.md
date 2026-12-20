@@ -1,34 +1,44 @@
 # FOREST WORLD — Sega Mega Drive / Genesis
 
-A separate arcade project for Sega Mega Drive / Genesis, built with SGDK 2.11.
+An original arcade game for Sega Mega Drive / Genesis, built with SGDK 2.11. FOREST WORLD is separate from FOREST KILLER; development takes place on branch `forest-world`, leaving `main` untouched.
 
-## Playable prototype 02
+## Current prototype
 
-This first implementation is a controller-playable, single-screen arena prototype:
-- three floors connected by ladders;
-- player movement with the D-pad;
-- climb up/down at ladder positions;
-- A button attacks nearby enemies;
-- enemies patrol their floor and can damage the player;
-- score, three lives, arena-clear and restart flow.
+The existing code is an early controller-playable arena prototype:
+- three floors and ladder positions;
+- D-pad movement and A-button attack;
+- two patrolling enemies, damage/lives, score and restart loop;
+- a first 32×32 FOREST tiger sprite with four embedded poses.
 
-FOREST now uses the existing orange tiger character design as a 32×32 Mega Drive hardware sprite. Four poses are embedded as 4bpp tile data: two run frames, a climb/air pose and a Tiger Kick pose. The arena, enemies and interface still contain text placeholders; this is an integration milestone, not finished art. Falling bonuses, sound and music remain planned. Do not treat this prototype as the finished game.
+This is not finished art or a release candidate. The current arena, beetle and HUD still need a proper art pass; ladder movement and gameplay feedback need refinement; sound, music, bonuses and wave progression are not complete. A successful build is not proof of emulator compatibility.
 
-## Controls
+## Production structure
+
+The project is being moved toward the standard SGDK layout:
+
+- `src/` — runtime source; `main.c` is still the current monolithic prototype and will be split in controlled steps.
+- `inc/` — shared module interfaces and types.
+- `res/` — indexed PNG artwork, maps, audio sources and SGDK resource manifests.
+- `docs/` — architecture and production notes.
+- `out/` — generated build output only.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for module boundaries, asset pipeline and migration order. The `src/`, `inc/` and `res/` subfolder READMEs describe each area.
+
+## Controls in the current prototype
 
 - D-pad left/right: move
-- D-pad up/down: climb when standing at a ladder
-- A: attack (shows the Tiger Kick pose)
-- Start: restart after game over / arena clear
+- D-pad up/down: change floor at a ladder
+- A: attack
+- Start: restart after game over
 
 ## Build
 
-The GitHub Actions workflow `.github/workflows/forest-world-build.yml` installs the official SGDK 2.11 toolchain, builds this directory and uploads an artifact named `forest-world-rom` containing `rom.bin`.
+The workflow `.github/workflows/forest-world-build.yml` installs SGDK 2.11, builds this project and uploads `forest-world-rom` containing `rom.bin`.
 
-## Release quality gate
+## Quality gate
 
-A successful compilation is not the same as emulator verification. Download the Actions artifact and test it in MD.emu on Android. Confirm boot, input, ladders, attacks, enemy collisions, score and restart before calling this build emulator-tested.
+Every structural change must keep the SGDK build green. Emulator boot/input/visual behavior is a separate validation gate; do not label a build emulator-tested until it has actually been run in a Genesis emulator.
 
 ## Project separation
 
-The original FOREST KILLER remains on `main`. FOREST WORLD is developed independently on branch `forest-world`.
+The original FOREST KILLER on `main` is not modified by FOREST WORLD.
