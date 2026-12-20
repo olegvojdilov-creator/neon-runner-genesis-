@@ -1,7 +1,7 @@
 #ifndef FOREST_WORLD_TIGER_GFX_H
 #define FOREST_WORLD_TIGER_GFX_H
 
-/* Tiger v3: procedural 32x32 pixel-art frames, packed as Mega Drive 4bpp tiles.
+/* Tiger v4: six hand-shaped stride poses plus climb and kick, 32x32 4bpp tiles.
    Palette 0: 0 transparent, 6 orange, 7 charcoal, 8 cream, 9 nose,
    10 amber eye, 11 coat highlight. Frames 0-5 run, 6 climb, 7 kick. */
 static u32 forestTigerAnimTiles[8 * 16 * 8];
@@ -73,12 +73,25 @@ static void tigerBuildFrame(u8 f)
     }
     else
     {
-        /* Tail, with a dark band and a light tip. */
-        tigerLine(f,9,y,5,y-2,7,4); tigerLine(f,5,y-2,3,y-6,7,4);
-        tigerLine(f,3,y-6,5,y-9,7,4);
-        tigerLine(f,9,y,5,y-2,6,2); tigerLine(f,5,y-2,3,y-6,6,2);
-        tigerPut(f,5,y-9,8);
-        /* Four independently posed legs. */
+        /* The tail counter-swings through the stride; its dark bands stay
+           attached to the orange tail rather than becoming floating pixels. */
+        if (phase == 0 || phase == 1)
+        {
+            tigerLine(f,9,y,5,y-1,7,4); tigerLine(f,5,y-1,2,y-4,7,4);
+            tigerLine(f,2,y-4,3,y-8,7,4); tigerPut(f,3,y-8,8);
+        }
+        else if (phase == 2 || phase == 3)
+        {
+            tigerLine(f,9,y,5,y-3,7,4); tigerLine(f,5,y-3,4,y-7,7,4);
+            tigerLine(f,4,y-7,7,y-9,7,4); tigerPut(f,7,y-9,8);
+        }
+        else
+        {
+            tigerLine(f,9,y,6,y-1,7,4); tigerLine(f,6,y-1,5,y-5,7,4);
+            tigerLine(f,5,y-5,2,y-7,7,4); tigerPut(f,2,y-7,8);
+        }
+        /* Six genuinely different contact, compression, flight and
+           recovery poses. Forelegs and hindlegs exchange lead positions. */
         if (f == 7)
         {
             tigerLimb(f,11,22,9,26,7,29);
@@ -86,14 +99,47 @@ static void tigerBuildFrame(u8 f)
             tigerLimb(f,21,21,27,19,30,18);
             tigerLimb(f,19,22,22,26,24,29);
         }
-        else
+        else if (phase == 0) /* front reach / rear push-off */
         {
-            s16 a = (phase==0 || phase==3) ? -2 : (phase==1 || phase==4 ? 2 : 0);
-            s16 b = -a;
-            tigerLimb(f,11,22,9+a,26,8+a,29);
-            tigerLimb(f,15,22,16+b,26,17+b,29);
-            tigerLimb(f,20,21,22+b,25,24+b,29);
-            tigerLimb(f,19,22,18+a,26,16+a,29);
+            tigerLimb(f,11,22,13,24,16,27);
+            tigerLimb(f,15,22,18,24,21,27);
+            tigerLimb(f,20,21,25,23,29,25);
+            tigerLimb(f,19,22,15,25,11,28);
+        }
+        else if (phase == 1) /* compression under the body */
+        {
+            tigerLimb(f,11,22,10,25,12,28);
+            tigerLimb(f,15,22,14,25,15,28);
+            tigerLimb(f,20,21,19,24,17,27);
+            tigerLimb(f,19,22,22,24,25,27);
+        }
+        else if (phase == 2) /* airborne extension */
+        {
+            tigerLimb(f,11,21,8,23,5,25);
+            tigerLimb(f,15,21,12,23,9,25);
+            tigerLimb(f,20,20,24,21,28,22);
+            tigerLimb(f,19,21,23,23,27,25);
+        }
+        else if (phase == 3) /* forepaw landing */
+        {
+            tigerLimb(f,11,22,8,25,6,29);
+            tigerLimb(f,15,22,13,25,12,29);
+            tigerLimb(f,20,21,24,23,28,25);
+            tigerLimb(f,19,22,18,26,17,29);
+        }
+        else if (phase == 4) /* weight transfer */
+        {
+            tigerLimb(f,11,22,13,25,15,28);
+            tigerLimb(f,15,22,18,25,20,28);
+            tigerLimb(f,20,21,17,24,14,27);
+            tigerLimb(f,19,22,22,25,26,28);
+        }
+        else /* phase 5: rear push and stride reset */
+        {
+            tigerLimb(f,11,22,8,24,5,27);
+            tigerLimb(f,15,22,12,25,9,28);
+            tigerLimb(f,20,21,23,24,26,28);
+            tigerLimb(f,19,22,22,24,25,26);
         }
         /* Broad torso, belly and unmistakable tiger stripes. */
         tigerEllipse(f,15,y,9,7,7); tigerEllipse(f,15,y,8,6,6);
