@@ -142,29 +142,37 @@ void drawWorld(void)
             tileAtPlane(BG_B, x, 2, T_CLOUD, FALSE);
     }
 
-    /* Foreground forest: trunks and broken canopy silhouettes. */
+    /* Foreground forest: overlapping crowns with uneven edges and gaps.
+       The irregular spacing avoids the old evenly repeated green-block band. */
     for (x = 0; x < SCREEN_COLS; x++)
     {
-        u16 canopy = (x % 10);
-        if (canopy < 8)
+        u16 canopy = (x * 11 + (x / 4) * 7) % 19;
+        if (canopy < 15)
         {
-            tileAt(x, 3, (canopy == 0 || canopy == 7) ? T_LEAF_SHADE : T_LEAF);
-            if ((x % 3) != 0) tileAt(x, 4, T_LEAF_SHADE);
+            tileAt(x, 3, (canopy < 3 || canopy > 12) ? T_LEAF_SHADE : T_LEAF);
+            if (canopy > 1 && canopy < 14)
+                tileAt(x, 4, ((x + canopy) % 4 == 0) ? T_LEAF : T_LEAF_SHADE);
+            if (canopy > 4 && canopy < 11 && ((x * 5 + canopy) % 7 < 3))
+                tileAt(x, 5, T_LEAF_SHADE);
         }
-        if ((x % 9) == 2 || (x % 9) == 3)
+
+        /* Trunks are thinner, farther apart and have staggered starts. */
+        if ((x % 13) == 3 || (x % 13) == 4)
         {
-            for (y = 6; y < FLOOR_2 - 1; y++)
+            u16 startRow = 5 + ((x * 3) % 3);
+            for (y = startRow; y < FLOOR_2 - 1; y++)
                 tileAt(x, y, ((x + y) & 1) ? T_TRUNK_SHADE : T_TRUNK);
         }
     }
 
-    /* Mid-distance foliage islands add depth without covering the playfield. */
-    for (x = 2; x < SCREEN_COLS; x += 7)
+    /* Mid-distance foliage breaks the skyline in small, offset clusters. */
+    for (x = 1; x < SCREEN_COLS; x += 9)
     {
         tileAt(x, 7, T_LEAF_SHADE);
         tileAt(x + 1, 7, T_LEAF);
-        tileAt(x + 2, 7, T_LEAF_SHADE);
+        if ((x % 3) != 1) tileAt(x + 2, 7, T_LEAF_SHADE);
         tileAt(x + 1, 6, T_LEAF);
+        if ((x % 2) == 0) tileAt(x + 2, 6, T_LEAF_SHADE);
     }
 
     /* Three walkable forest decks, with alternating grass and soil grain. */
