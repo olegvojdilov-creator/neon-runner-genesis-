@@ -20,6 +20,7 @@ typedef struct {
     s16 x;
     s16 floor;
     s8 direction;
+    s8 patrolDirection;
     u8 alive;
     u8 moveTimer;
     u8 hp;
