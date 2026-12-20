@@ -60,10 +60,16 @@ static void tigerBuildFrame(u8 f)
         tigerLimb(f,12,14,8,10,7,7); tigerLimb(f,20,14,24,10,26,8);
         tigerLimb(f,13,24,10,28,8,29); tigerLimb(f,19,24,22,27,24,29);
         tigerEllipse(f,22,8,6,6,7); tigerEllipse(f,22,8,5,5,6);
+        /* Climbing pose keeps the same unmistakable tiger markings. */
+        tigerLine(f,12,12,14,18,7,2); tigerLine(f,17,10,17,17,7,2);
+        tigerLine(f,20,13,19,19,7,2);
         tigerLine(f,18,5,17,1,7,3); tigerLine(f,17,1,22,4,7,3);
         tigerLine(f,25,4,29,1,7,3); tigerLine(f,29,1,29,6,7,3);
+        tigerLine(f,20,6,22,9,7,1); tigerLine(f,24,5,24,8,7,1);
         tigerEllipse(f,26,11,4,2,8); tigerPut(f,29,10,9);
         tigerPut(f,23,7,10); tigerPut(f,24,7,7);
+        tigerPut(f,19,11,8); tigerPut(f,21,12,8);
+        tigerLine(f,8,11,10,13,7,1); tigerLine(f,26,14,28,13,7,1);
     }
     else
     {
