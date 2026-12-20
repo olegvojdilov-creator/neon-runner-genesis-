@@ -17,11 +17,11 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 6;
     else if (walking)
     {
-        /* Each pose holds for four movement ticks. The previous two-tick
-           cadence made this three-pose sheet cycle too quickly at run speed. */
-        frame = (animationTick >> 2) % 6;
-        /* Lift the body through the passing/airborne part, then land cleanly. */
-        if (frame == 1) py--;
+        /* Six poses, each held for three movement ticks: a complete stride
+           takes 18 movement ticks and avoids the old three-pose shuffle. */
+        frame = (animationTick / 3) % 6;
+        /* Small two-beat body bounce follows the alternating leg groups. */
+        if (frame == 1 || frame == 2 || frame == 4) py--;
     }
 
     VDP_clearSprites();
