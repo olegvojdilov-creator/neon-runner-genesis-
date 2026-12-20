@@ -39,9 +39,9 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     {
         s16 ex, ey;
         if (!enemies[i].alive) continue;
-        ex = enemies[i].x * 8 - 4;
-        ey = (floorRows[enemies[i].floor] - 1) * 8 - 8;
-        VDP_setSprite(count++, ex, ey, SPRITE_SIZE(2, 2),
+        ex = enemies[i].x * 8 - 8;
+        ey = (floorRows[enemies[i].floor] - 1) * 8 - 16;
+        VDP_setSprite(count++, ex, ey, SPRITE_SIZE(3, 3),
             TILE_ATTR_FULL(PAL1, TRUE, FALSE, enemies[i].direction > 0, ENEMY_GFX_BASE));
     }
     VDP_updateSprites(count, DMA);
