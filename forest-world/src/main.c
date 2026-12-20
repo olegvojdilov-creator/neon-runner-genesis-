@@ -98,7 +98,8 @@ static void attack(void)
         {
             if (e->hp) e->hp--;
             e->hurtTimer = 14;
-            e->knockback = facingLeft ? 1 : -1;
+            /* Push the beetle away from the tiger's facing direction. */
+            e->knockback = facingLeft ? -1 : 1;
             /* A successful kick interrupts a beetle's pending attack. */
             e->attackWindup = 0;
             e->attackCooldown = 20;
