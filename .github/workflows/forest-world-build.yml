@@ -47,7 +47,6 @@ jobs:
           & "$env:GDK_WIN\bin\make.exe" -f "$env:GDK_WIN\makefile.gen" release
           if ($LASTEXITCODE -ne 0) { throw 'SGDK build failed.' }
           if (-not (Test-Path 'out\rom.bin')) { throw 'Build finished without producing out/rom.bin.' }
-          # Replace SGDK's placeholder cartridge titles with the actual game title.
           $rom = [System.IO.File]::ReadAllBytes('out/rom.bin')
           $title = [System.Text.Encoding]::ASCII.GetBytes('FOREST WORLD')
           foreach ($offset in @(0x120, 0x150)) {
@@ -66,16 +65,7 @@ jobs:
           $header = [System.Text.Encoding]::ASCII.GetString($rom, 0x100, 0x10)
           if ($header -notlike 'SEGA MEGA DRIVE*') { throw "Invalid Mega Drive header: $header" }
           $title = [System.Text.Encoding]::ASCII.GetString($rom, 0x120, 0x30).Trim()
-          # SGDK supplies the standard cartridge header; validate its signature and report title.
           Write-Host "Validated $($rom.Length) bytes; title: $title"
-
-      - name: List build outputs for crash diagnosis
-        shell: pwsh
-        working-directory: forest-world
-        run: |
-          Get-ChildItem -Path 'out' -Recurse -File | ForEach-Object {
-            Write-Host ("{0} ({1} bytes)" -f $_.FullName, $_.Length)
-          }
 
       - name: Package ROM ZIP
         shell: pwsh
@@ -103,5 +93,32 @@ jobs:
         with:
           name: forest-world-rom
           path: forest-world/out/forest-world-rom.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  disassemble:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download linker diagnostics
+        uses: actions/download-artifact@v4
+        with:
+          name: forest-world-diagnostics
+
+      - name: Install Motorola 68000 disassembler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y binutils-m68k-linux-gnu
+
+      - name: Disassemble crash region
+        run: |
+          m68k-linux-gnu-objdump -d --start-address=0x9eaa --stop-address=0xa57a rom.out > joy-reset-disassembly.txt
+          cat joy-reset-disassembly.txt
+
+      - name: Upload disassembly
+        uses: actions/upload-artifact@v4
+        with:
+          name: forest-world-disassembly
+          path: joy-reset-disassembly.txt
           if-no-files-found: error
           retention-days: 30
