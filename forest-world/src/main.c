@@ -13,14 +13,25 @@ static u16 shownScore = 0xFFFF;
 static u8 shownLives = 0xFF;
 static u8 gameOverDrawn = FALSE;
 static u8 horizontalRepeat = 0;
-static const s16 floorRows[FLOOR_COUNT] = { FLOOR_0, FLOOR_1, FLOOR_2 };
 static const s16 ladderXs[3] = { 8, 20, 32 };
+
+static void resetEnemy(Enemy *e, s16 x, s16 floor, s8 direction)
+{
+    e->x = x;
+    e->floor = floor;
+    e->direction = direction;
+    e->alive = TRUE;
+    e->moveTimer = 0;
+    e->hp = 2;
+    e->hurtTimer = 0;
+    e->knockback = 0;
+}
 
 static void resetGame(void)
 {
     player.x = 4; player.floor = 0; player.cooldown = 0; player.invulnerable = 0;
-    enemies[0].x = 27; enemies[0].floor = 0; enemies[0].direction = -1; enemies[0].alive = TRUE; enemies[0].moveTimer = 0;
-    enemies[1].x = 35; enemies[1].floor = 1; enemies[1].direction = -1; enemies[1].alive = TRUE; enemies[1].moveTimer = 0;
+    resetEnemy(&enemies[0], 27, 0, -1);
+    resetEnemy(&enemies[1], 35, 1, -1);
     score = 0; lives = 3; gameOver = FALSE; attackFlash = 0; facingLeft = FALSE; animationTick = 0;
     horizontalRepeat = 0; previousButtons = 0; gameOverDrawn = FALSE;
 }
@@ -69,22 +80,36 @@ static void movePlayer(u16 buttons)
     if (player.x > SCREEN_COLS - 2) player.x = SCREEN_COLS - 2;
 }
 
+/* A kick damages rather than instantly deleting a beetle.
+   Two clean hits defeat it; the first hit gives visible knockback time. */
 static void attack(void)
 {
     s16 i;
     if (player.cooldown) return;
-    attackFlash = 7; player.cooldown = 16;
+    attackFlash = 7;
+    player.cooldown = 18;
+
     for (i = 0; i < ENEMY_COUNT; i++)
-        if (enemies[i].alive && enemies[i].floor == player.floor)
+    {
+        Enemy *e = &enemies[i];
+        s16 delta;
+        if (!e->alive || e->floor != player.floor || e->hurtTimer) continue;
+        delta = e->x - player.x;
+        if ((!facingLeft && delta >= 0 && delta <= 3) ||
+            (facingLeft && delta <= 0 && delta >= -3))
         {
-            s16 delta = enemies[i].x - player.x;
-            if ((!facingLeft && delta >= 0 && delta <= 3) ||
-                (facingLeft && delta <= 0 && delta >= -3))
+            if (e->hp) e->hp--;
+            e->hurtTimer = 14;
+            e->knockback = facingLeft ? 1 : -1;
+            e->moveTimer = 0;
+            score += 50;
+            if (!e->hp)
             {
-                enemies[i].alive = FALSE;
+                e->alive = FALSE;
                 score += 100;
             }
         }
+    }
 }
 
 static void updateEnemies(void)
@@ -94,18 +119,35 @@ static void updateEnemies(void)
     {
         Enemy *e = &enemies[i];
         if (!e->alive) continue;
-        if (e->moveTimer) e->moveTimer--;
+
+        if (e->hurtTimer)
+        {
+            e->hurtTimer--;
+            if (!e->moveTimer)
+            {
+                e->x += e->knockback;
+                e->moveTimer = 2;
+                if (e->x < 2) e->x = 2;
+                if (e->x > SCREEN_COLS - 3) e->x = SCREEN_COLS - 3;
+            }
+            else e->moveTimer--;
+        }
+        else if (e->moveTimer) e->moveTimer--;
         else
         {
-            e->moveTimer = 9; e->x += e->direction;
+            e->moveTimer = 9;
+            e->x += e->direction;
             if (e->x < 2) { e->x = 2; e->direction = 1; }
             if (e->x > SCREEN_COLS - 3) { e->x = SCREEN_COLS - 3; e->direction = -1; }
         }
-        if (!player.invulnerable && e->floor == player.floor &&
+
+        if (!e->hurtTimer && !player.invulnerable && e->floor == player.floor &&
             e->x - player.x <= 1 && e->x - player.x >= -1)
         {
             if (lives) lives--;
-            player.invulnerable = 90; player.x = 4; player.floor = 0;
+            player.invulnerable = 90;
+            player.x = 4;
+            player.floor = 0;
             if (!lives) gameOver = TRUE;
         }
     }
@@ -156,6 +198,7 @@ int main(bool hardReset)
             if (pressed & BUTTON_UP) { movePlayer(BUTTON_UP); animationTick = 0; }
             if (pressed & BUTTON_DOWN) { movePlayer(BUTTON_DOWN); animationTick = 0; }
             if (pressed & BUTTON_A) attack();
+
             updateEnemies();
             if (player.cooldown) player.cooldown--;
             if (player.invulnerable) player.invulnerable--;
@@ -164,8 +207,8 @@ int main(bool hardReset)
             if (!enemies[0].alive && !enemies[1].alive)
             {
                 score += 500;
-                enemies[0].alive = TRUE; enemies[0].x = 27; enemies[0].floor = 0; enemies[0].direction = -1; enemies[0].moveTimer = 0;
-                enemies[1].alive = TRUE; enemies[1].x = 35; enemies[1].floor = 1; enemies[1].direction = -1; enemies[1].moveTimer = 0;
+                resetEnemy(&enemies[0], 27, 0, -1);
+                resetEnemy(&enemies[1], 35, 1, -1);
             }
         }
 
