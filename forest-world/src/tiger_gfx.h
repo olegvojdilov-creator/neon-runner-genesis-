@@ -2,7 +2,8 @@
 #define FOREST_WORLD_TIGER_GFX_H
 
 /* Eight 32x32 4bpp Mega Drive poses.
- * 0-5: readable six-phase run cycle; 6: climb; 7: kick.
+ * 0-2: three distinct locomotion poses; 3-5 are legacy duplicate poses.
+ * 6: climb; 7: kick.
  * Palette: 0 transparent, 5 shadow, 6 orange, 7 outline/stripes,
  * 8 cream muzzle/belly, 9 nose. Tiles are stored row-major.
  */
