@@ -3,14 +3,8 @@ name: Build FOREST WORLD ROM
 on:
   push:
     branches: [forest-world]
-    paths:
-      - 'forest-world/**'
-      - '.github/workflows/forest-world-build.yml'
   pull_request:
     branches: [forest-world]
-    paths:
-      - 'forest-world/**'
-      - '.github/workflows/forest-world-build.yml'
   workflow_dispatch:
 
 permissions:
@@ -54,10 +48,29 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'SGDK build failed.' }
           if (-not (Test-Path 'out\rom.bin')) { throw 'Build finished without producing out/rom.bin.' }
 
+      - name: Validate ROM header
+        shell: pwsh
+        working-directory: forest-world
+        run: |
+          $rom = [System.IO.File]::ReadAllBytes('out/rom.bin')
+          if ($rom.Length -lt 0x200) { throw 'ROM is too small to contain a Mega Drive header.' }
+          $header = [System.Text.Encoding]::ASCII.GetString($rom, 0x100, 0x10)
+          if ($header -notlike 'SEGA MEGA DRIVE*') { throw "Invalid Mega Drive header: $header" }
+          $title = [System.Text.Encoding]::ASCII.GetString($rom, 0x120, 0x30).Trim()
+          if ($title -notlike '*FOREST WORLD*') { throw "Unexpected ROM title: $title" }
+          Write-Host "Validated $($rom.Length) bytes; title: $title"
+
+      - name: Package ROM ZIP
+        shell: pwsh
+        working-directory: forest-world
+        run: |
+          Compress-Archive -Path 'out/rom.bin' -DestinationPath 'out/forest-world-rom.zip' -Force
+          if (-not (Test-Path 'out/forest-world-rom.zip')) { throw 'ROM ZIP was not created.' }
+
       - name: Upload ROM
         uses: actions/upload-artifact@v4
         with:
           name: forest-world-rom
-          path: forest-world/out/rom.bin
+          path: forest-world/out/forest-world-rom.zip
           if-no-files-found: error
           retention-days: 30
