@@ -15,7 +15,7 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
     else if (buttons & (BUTTON_UP | BUTTON_DOWN)) frame = 6;
     else if (walking)
     {
-        /* Four individually authored poses; alternate legs every 4px travelled. */
+        /* Six authored poses; the gait cycles through contact, passing and lift phases. */
         frame = (animationTick >> 1) % 6;
         if (frame == 1 || frame == 4) py--;
         else if (frame == 2 || frame == 5) py++;
