@@ -4,20 +4,21 @@
 /* Level and presentation graphics. Source tiles are temporary prototype art;
    these arrays will be replaced by indexed PNG resources via SGDK ResComp. */
 
-/* 16x16 forest beetle enemy, four contiguous 8x8 tiles. Palette 1. */
+/* 16x16 beetle: clear silhouette, visible head, shell, antennae and legs.
+   Four 8x8 tiles in row-major order; palette 1. */
 static const u32 forestEnemyTiles[4 * 8] = {
-    /* upper-left: antenna and shell */
-    0x00000000,0x00022000,0x00233200,0x02333320,
-    0x23333332,0x23333332,0x02333320,0x00222200,
+    /* upper-left */
+    0x00000000,0x00002000,0x00023000,0x00234400,
+    0x02344440,0x23444440,0x23444440,0x02333300,
     /* upper-right */
-    0x00000000,0x00022000,0x00233200,0x02333320,
-    0x23333332,0x23333332,0x02333320,0x00222200,
-    /* lower-left: legs and glowing eye */
-    0x00000000,0x00000000,0x02000020,0x02000020,
-    0x02000020,0x00200020,0x00022000,0x00000000,
+    0x00000000,0x00000200,0x00002300,0x00023440,
+    0x00234444,0x02344444,0x02344444,0x00233330,
+    /* lower-left */
+    0x02000020,0x02000020,0x00200020,0x00020020,
+    0x00022000,0x00200000,0x02000000,0x00000000,
     /* lower-right */
-    0x00000000,0x00000000,0x02000020,0x02000020,
-    0x02000020,0x02000200,0x00022000,0x00000000
+    0x02000020,0x02000020,0x02000020,0x02000200,
+    0x00022000,0x00000200,0x00000020,0x00000000
 };
 
 /* Each 8x8 pattern is hand-authored 4bpp pixel art. */
