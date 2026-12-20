@@ -24,7 +24,7 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
            airborne peak, descent, contact and recovery. */
         if (frame == 1 || frame == 3) py--;
         else if (frame == 2) py -= 2;
-        else if (frame == 5) py++;
+        else if (frame == 4) py++;
     }
 
     VDP_clearSprites();
