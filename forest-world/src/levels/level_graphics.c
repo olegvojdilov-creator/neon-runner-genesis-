@@ -21,25 +21,26 @@ static const u32 forestEnemyTiles[4 * 8] = {
     0x00022000,0x00000200,0x00000020,0x00000000
 };
 
-/* Each 8x8 pattern is hand-authored 4bpp pixel art. */
+/* Hand-authored 4bpp forest tiles. Each row is eight palette indices,
+   packed left-to-right; the patterns are designed for Genesis tile hardware. */
 static const u32 worldTiles[T_COUNT][8] = {
- {0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111},
- {0x00000000,0x00111000,0x01122110,0x11222211,0x12222221,0x01111110,0x00000000,0x00000000},
- {0x00222200,0x02233220,0x22333322,0x23322332,0x22222222,0x22332222,0x23333222,0x22222222},
- {0x44444444,0x44454444,0x44554444,0x44444444,0x54444444,0x44455444,0x44454444,0x44444444},
- {0x33333333,0x23232323,0x33323333,0x33333333,0x32333323,0x33333333,0x33323333,0x33333333},
- {0x55555555,0x55545555,0x55555555,0x54555555,0x55555555,0x55555545,0x55555555,0x55555555},
- {0x66000066,0x66000066,0x66666666,0x66000066,0x66000066,0x66666666,0x66000066,0x66000066},
- {0x000DD000,0x00DDDDD0,0x0DD0DD00,0x0DDDDDD0,0x00DDDD00,0x000DD000,0x00D00D00,0x00000000},
- {0x000AA000,0x00AAAA00,0x0AAAAAA0,0x0AAAAAA0,0x0AAAAAA0,0x00AAAA00,0x000AA000,0x00000000},
- {0x0000A000,0x000A0000,0x00A00000,0x0A000000,0x00000000,0x00000000,0x00000000,0x00000000},
- {0xBBBBBBBB,0xBCCCCCCB,0xBCBBBBBC,0xBCBBBBBC,0xBCCCCCCB,0xBBBBBBBB,0xBBBBBBBB,0xBBBBBBBB},
- {0x00001000,0x00111100,0x00010000,0x00001000,0x00111100,0x00001000,0x00000000,0x00000000},
- {0x11111111,0x11111111,0x11121111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111},
- {0x22222222,0x22332222,0x23333222,0x33322332,0x22333322,0x22233222,0x23333322,0x22222222},
- {0x44444444,0x55444444,0x44444444,0x44454444,0x44444444,0x44444455,0x44444444,0x45444444},
- {0x33333333,0x33323333,0x23333332,0x33333333,0x33323333,0x33333333,0x32333323,0x33333333},
- {0x55555555,0x55555555,0x55545555,0x55555555,0x55555555,0x55555545,0x55555555,0x55545555}
+ /* sky: bright upper air */       {0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111},
+ /* cloud */                       {0x00000000,0x00011000,0x00122110,0x01222221,0x12222222,0x01222221,0x00111110,0x00000000},
+ /* canopy: sunlit leaves */       {0x00222200,0x02233220,0x22333322,0x23322332,0x33333333,0x22333222,0x23333332,0x02222220},
+ /* trunk: bark grain */           {0x44444444,0x44454444,0x44554444,0x44444444,0x54444444,0x44455444,0x44454444,0x54444444},
+ /* grass top */                   {0x33333333,0x23232323,0x33323333,0x33333333,0x32333323,0x33333333,0x33323333,0x33333333},
+ /* rich soil */                   {0x55555555,0x55545555,0x55555555,0x54555555,0x55555555,0x55555545,0x55555555,0x55545555},
+ /* ladder */                      {0x66000066,0x66000066,0x66666666,0x66000066,0x66000066,0x66666666,0x66000066,0x66000066},
+ /* enemy marker */                {0x000DD000,0x00DDDDD0,0x0DD0DD00,0x0DDDDDD0,0x00DDDD00,0x000DD000,0x00D00D00,0x00000000},
+ /* orb */                         {0x000AA000,0x00AAAA00,0x0AAAAAA0,0x0AAAAAA0,0x0AAAAAA0,0x00AAAA00,0x000AA000,0x00000000},
+ /* glow */                        {0x0000A000,0x000A0000,0x00A00000,0x0A000000,0x00000000,0x00000000,0x00000000,0x00000000},
+ /* stone */                       {0xBBBBBBBB,0xBCCCCCCB,0xBCBBBBBC,0xBCBBBBBC,0xBCCCCCCB,0xBBBBBBBB,0xBBBBBBBB,0xBBBBBBBB},
+ /* star / flower */               {0x00001000,0x00111100,0x00010000,0x00001000,0x00111100,0x00001000,0x00000000,0x00000000},
+ /* distant sky haze */            {0x11111111,0x11111111,0x11121111,0x11111111,0x11111111,0x11111111,0x11111111,0x11111111},
+ /* shaded canopy */               {0x22222222,0x22332222,0x23333222,0x33322332,0x22333322,0x22233222,0x23333322,0x22222222},
+ /* shaded trunk */                {0x44444444,0x55444444,0x44444444,0x44454444,0x44444444,0x44444455,0x44444444,0x45444444},
+ /* alternate grass */             {0x33333333,0x33323333,0x23333332,0x33333333,0x33323333,0x33333333,0x32333323,0x33333333},
+ /* alternate soil */              {0x55555555,0x55555555,0x55545555,0x55555555,0x55555555,0x55555545,0x55555555,0x55545555}
 };
 
 static void setPalette(void)
@@ -102,24 +103,51 @@ void drawWorld(void)
     VDP_clearPlane(BG_A, TRUE);
     VDP_clearPlane(BG_B, TRUE);
 
-    /* Bright sky, layered canopy and distant trunks. */
+    /* Open blue-green sky, then distant canopy silhouettes. */
     for (y = 0; y < SCREEN_ROWS; y++)
-        for (x = 0; x < SCREEN_COLS; x++) tileAt(x, y, T_SKY);
+        for (x = 0; x < SCREEN_COLS; x++)
+            tileAt(x, y, (y < 5 && ((x + y) % 11 == 0)) ? T_SKY_SHADE : T_SKY);
 
+    /* Far forest: broken canopy line, scattered cloud wisps and trunks. */
     for (x = 0; x < SCREEN_COLS; x++)
     {
-        if ((x % 9) < 7) { tileAt(x, 3, (x & 1) ? T_LEAF : T_LEAF_SHADE); tileAt(x, 4, T_LEAF); }
-        if ((x % 13) == 3) tileAt(x, 1, T_CLOUD);
-        if ((x % 11) == 5)
-            for (y = 5; y < FLOOR_2 - 1; y++) tileAt(x, y, ((y + x) & 1) ? T_TRUNK : T_TRUNK_SHADE);
+        u16 canopy = (x % 10);
+        if (canopy < 8)
+        {
+            tileAt(x, 3, (canopy == 0 || canopy == 7) ? T_LEAF_SHADE : T_LEAF);
+            if ((x % 3) != 0) tileAt(x, 4, T_LEAF_SHADE);
+        }
+        if ((x % 15) == 4 || (x % 15) == 5) tileAt(x, 1, T_CLOUD);
+        if ((x % 9) == 2 || (x % 9) == 3)
+        {
+            for (y = 5; y < FLOOR_2 - 1; y++)
+                tileAt(x, y, ((x + y) & 1) ? T_TRUNK_SHADE : T_TRUNK);
+        }
     }
 
-    /* Three chunky walkable decks with soil undersides. */
+    /* Mid-distance foliage islands give the playfield depth. */
+    for (x = 2; x < SCREEN_COLS; x += 7)
+    {
+        tileAt(x, 6, T_LEAF_SHADE);
+        tileAt(x + 1, 6, T_LEAF);
+        tileAt(x + 2, 6, T_LEAF_SHADE);
+        tileAt(x + 1, 5, T_LEAF);
+    }
+
+    /* Three walkable forest decks, with alternating grass and soil grain. */
     drawPlatform(FLOOR_2);
     drawPlatform(FLOOR_1);
     drawPlatform(FLOOR_0);
 
-    /* Ladders are continuous between adjacent decks. */
+    /* Exposed roots and little grass tufts break the straight platform edge. */
+    for (x = 4; x < SCREEN_COLS; x += 8)
+    {
+        tileAt(x, FLOOR_2 + 1, T_TRUNK_SHADE);
+        tileAt(x + 3, FLOOR_1 - 1, T_GRASS_ALT);
+        tileAt(x + 5, FLOOR_0 - 1, T_GRASS);
+    }
+
+    /* Continuous ladders between the three decks. */
     for (y = FLOOR_2 + 2; y < FLOOR_1; y++) tileAt(20, y, T_LADDER);
     for (y = FLOOR_1 + 2; y < FLOOR_0; y++)
     {
@@ -128,17 +156,19 @@ void drawWorld(void)
     }
     for (y = FLOOR_2 + 2; y < FLOOR_1; y++) tileAt(32, y, T_LADDER);
 
-    /* HUD strip: solid dark backing and readable score/lives. */
+    /* Foreground foliage accents and collectible glints. */
+    tileAt(4, FLOOR_2 - 1, T_LEAF);
+    tileAt(5, FLOOR_2 - 1, T_STAR);
+    tileAt(14, FLOOR_1 - 1, T_LEAF_SHADE);
+    tileAt(15, FLOOR_1 - 1, T_STAR);
+    tileAt(34, FLOOR_1 - 1, T_ORB);
+    tileAt(35, FLOOR_1 - 1, T_GLOW);
+    tileAt(27, FLOOR_0 - 1, T_LEAF);
+
+    /* HUD remains readable above the scenery. */
     for (x = 0; x < SCREEN_COLS; x++) tileAt(x, 0, T_STONE);
     VDP_drawText("FOREST WORLD", 1, 0);
     VDP_drawText("SCORE", 24, 0);
     VDP_drawText("LIVES", 1, 1);
     VDP_drawText("MOVE  CLIMB  A:KICK", 18, 1);
-
-    /* Small environmental details and animated-object stand-ins. */
-    tileAt(5, FLOOR_2 - 1, T_STONE);
-    tileAt(34, FLOOR_1 - 1, T_ORB);
-    tileAt(35, FLOOR_1 - 1, T_GLOW);
-
 }
-
