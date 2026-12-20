@@ -32,7 +32,7 @@ static void resetEnemy(Enemy *e, s16 x, s16 floor, s8 direction)
 
 static void resetGame(void)
 {
-    player.x = 4; player.floor = 0; player.cooldown = 0; player.invulnerable = 0;
+    player.x = 4; player.floor = 0; player.cooldown = 0; player.invulnerable = 0; player.knockback = 0; player.hitFlash = 0;
     resetEnemy(&enemies[0], 27, 0, -1);
     resetEnemy(&enemies[1], 35, 1, -1);
     score = 0; lives = 3; gameOver = FALSE; attackFlash = 0; facingLeft = FALSE; animationTick = 0;
@@ -145,8 +145,8 @@ static void updateEnemies(void)
                 {
                     if (lives) lives--;
                     player.invulnerable = 90;
-                    player.x = 4;
-                    player.floor = 0;
+                    player.knockback = (gap < 0) ? 1 : -1;
+                    player.hitFlash = 12;
                     e->attackCooldown = 55;
                     if (!lives) gameOver = TRUE;
                 }
@@ -294,8 +294,16 @@ int main(bool hardReset)
             if (pressed & BUTTON_A) attack();
 
             updateEnemies();
+            if (player.knockback && player.invulnerable > 72)
+            {
+                player.x += player.knockback;
+                if (player.x < 1) player.x = 1;
+                if (player.x > SCREEN_COLS - 2) player.x = SCREEN_COLS - 2;
+            }
+            if (player.hitFlash) player.hitFlash--;
             if (player.cooldown) player.cooldown--;
             if (player.invulnerable) player.invulnerable--;
+            else player.knockback = 0;
             if (attackFlash) attackFlash--;
 
             if (!enemies[0].alive && !enemies[1].alive)
