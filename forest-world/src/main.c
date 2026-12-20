@@ -233,7 +233,7 @@ static void drawActors(u16 buttons)
         if (!enemies[i].alive) continue;
         ex = enemies[i].x * 8 - 4;
         ey = (floorRows[enemies[i].floor] - 1) * 8 - 8;
-        VDP_setSprite(count++, ex, ey, SPRITE_SIZE(1, 1),
+        VDP_setSprite(count++, ex, ey, SPRITE_SIZE(2, 2),
             TILE_ATTR_FULL(PAL1, TRUE, FALSE, enemies[i].direction > 0, GFX_BASE + 80));
     }
     VDP_updateSprites(count, DMA);
