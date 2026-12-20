@@ -6,7 +6,7 @@ void drawActors(const Player *player, const Enemy *enemies, u16 buttons, u8 faci
 {
     u16 frame = 0;
     const s16 floorRows[FLOOR_COUNT] = { FLOOR_0, FLOOR_1, FLOOR_2 };
-    s16 px = (player->x * 8) - 16;
+    s16 px = player->pixelX - 16;
     s16 py = (floorRows[player->floor] - 1) * 8 - 24;
     u16 count = 0;
     s16 i;
