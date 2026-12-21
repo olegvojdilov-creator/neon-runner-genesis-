@@ -75,6 +75,11 @@ static void movePlayer(u16 buttons)
         if ((buttons & BUTTON_UP) && player.floor < FLOOR_COUNT - 1 &&
             (i == 2 || (i == 0 && player.floor == 0) || (i == 1 && player.floor == 1)))
         {
+            /* Center the 32px tiger on the ladder before vertical travel.
+               The coarse tile-column test alone allowed a 2px-step approach
+               to start climbing up to 12px off-center. */
+            player.pixelX = ladderXs[i] * 8;
+            player.x = ladderXs[i];
             player.targetFloor = player.floor + 1;
             player.climbing = TRUE;
             break;
@@ -82,6 +87,9 @@ static void movePlayer(u16 buttons)
         if ((buttons & BUTTON_DOWN) && player.floor > 0 &&
             (i == 2 || (i == 0 && player.floor == 1) || (i == 1 && player.floor == 2)))
         {
+            /* Use the same exact ladder center when descending. */
+            player.pixelX = ladderXs[i] * 8;
+            player.x = ladderXs[i];
             player.targetFloor = player.floor - 1;
             player.climbing = TRUE;
             break;
