@@ -37,7 +37,7 @@ Act 1 is ready for an internal playtest when it has:
 
 ## Act 1 current prototype layout implementation
 
-The code prototype uses world-space horizontal positions and a camera offset that follows FOREST after a short lead distance. The test route is extended to 120 character columns, with collectible orbs and Z TVs distributed beyond the initial screen. A first raised platform spans world columns 42–54 at text row 18; the player can land on it while descending from above. A first ground gap spans world columns 68–75: the floor is not drawn there, and falling too far into it costs a life. A checkpoint marker sits at world column 60; reaching it while grounded activates it, and later falls respawn FOREST there instead of at the level start. The patrol enemy is reset to its starting position after a fall. This remains a text-rendered prototype: reaching the Forest Gate at world column 116 while grounded triggers a LEVEL CLEAR screen with a Start-to-replay prompt. Proper tilemap rendering and emulator validation are still outstanding.
+The current SGDK prototype uses world-space horizontal positions and a camera offset that follows FOREST after a short lead distance. The test route is 120 character columns long, with collectible orbs and Z TVs distributed beyond the initial screen. A raised platform spans world columns 42–54 at tile row 18; a ground gap spans columns 68–75; a checkpoint sits at column 60; and the Forest Gate at column 116 triggers the Act 1 clear/replay screen. The current rendering pass uses a colored VDP tilemap for the sky, canopy, trunks and ground, plus an embedded 32×32 Mega Drive hardware-sprite version of FOREST with initial run, airborne and kick poses. A successful ROM has been launched in MD.emu and shown to boot, display FOREST, accept movement/jump input and scroll the scenery. That demonstration does not yet verify all collision edges, collectibles, enemy combat, checkpoint recovery or the Act 1 finish.
 
 ## Act 1 build and validation checklist
 
@@ -46,10 +46,11 @@ The code prototype uses world-space horizontal positions and a camera offset tha
 - [ ] Controller input works as documented.
 - [ ] FOREST cannot fall through solid ground.
 - [ ] Jump and spring arcs are consistent at 50/60 Hz.
-- [ ] Camera does not reveal uninitialized map data.
+- [ ] Camera does not reveal uninitialized map data during the full route.
 - [ ] Collectibles cannot be collected repeatedly.
-- [ ] Damage, checkpoint and stage-clear behavior are deterministic (implemented but still needs emulator testing).
+- [ ] Damage, checkpoint and stage-clear behavior are deterministic under focused emulator testing.
 - [ ] No borrowed copyrighted art, music or level layouts are present.
+- [ ] Replace the embedded 32×32 placeholder character art with the approved 256×128 FOREST sheet after validating its frame alignment and hardware-sprite composition.
 
 
 ## Deep Green Forest — Act 2: ZLOVATNIK boss finale
